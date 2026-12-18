@@ -221,6 +221,10 @@ const quals = [
 <Base title={title} description={description}>
   <div id="scene" aria-hidden="true"><Scene client:only="react" /></div>
 
+  <button type="button" class="motion-toggle" role="switch" aria-checked="true" aria-label="Animations" title="Turn animations off" data-lite-toggle>
+    <span class="sw" aria-hidden="true"><i></i></span><span class="lbl" aria-hidden="true">Motion</span>
+  </button>
+
   <nav class="dock" aria-label="Main">
     <a href="#top" class="mark" aria-label="Gurk Studio, back to top">
       <img class="mark-icon" src="/brand/gurk-studio-icon-dark.svg" alt="" width="26" height="26" />
@@ -546,7 +550,6 @@ const quals = [
       <div class="foot">
         <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au</span>
         <span>Built by Gurk Studio</span>
-        <button type="button" data-lite-toggle>Turn animations off</button>
       </div>
     </div>
   </footer>
