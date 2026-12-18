@@ -114,7 +114,7 @@ $$('[data-lite-toggle]').forEach((b) =>
     if (next) {
       ScrollTrigger.getAll().forEach((t) => t.kill());
       gsap.killTweensOf('*');
-      gsap.set('[data-reveal],[data-intro],.hero h1 .ln > span,.words .w,.svc,.skill,.work,.wd > span,.diff,.big .ch,.photo,.work .art svg,.ticker', { clearProps: 'all' });
+      gsap.set('[data-reveal],[data-intro],.hero h1 .ln > span,.words .w,.svc,.skill,.work,.wd > span,.diff,.big .ch,.photo,.work .art svg', { clearProps: 'all' });
     }
     syncLiteButtons();
   }),
@@ -323,17 +323,6 @@ if (!isLite()) {
       scrollTrigger: { trigger: el.parentElement, start: 'top 70%', end: 'bottom 60%', scrub: true },
     });
   });
-
-  // The ticker leans and speeds up with your scrolling
-  {
-    const tick = document.querySelector<HTMLElement>('.ticker');
-    if (tick) {
-      const skew = gsap.quickTo(tick, 'skewX', { duration: 0.4, ease: 'power3' });
-      ScrollTrigger.create({
-        onUpdate: (self) => skew(gsap.utils.clamp(-12, 12, self.getVelocity() / -300)),
-      });
-    }
-  }
 
   // Project drawings float at their own pace
   $$('.work .art svg, .photo').forEach((el) => {
