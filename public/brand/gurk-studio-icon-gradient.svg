@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Gurk Studio icon"><title>Gurk Studio icon</title>
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79cff"/><stop offset="1" stop-color="#5a32b8"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2178"/><stop offset="1" stop-color="#160f2a"/></linearGradient>
+<radialGradient id="face" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#7d52ec"/><stop offset=".6" stop-color="#4a2a9c"/><stop offset="1" stop-color="#25174d"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".5" stop-color="#ffc845"/><stop offset="1" stop-color="#d98b17"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9ccff"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.6" flood-color="#0d0918" flood-opacity=".6"/></filter>
+<filter id="ground" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<ellipse cx="64" cy="120" rx="40" ry="5" fill="#0d0918" opacity=".35" filter="url(#ground)"/>
+<polygon points="64.00,16.00 109.03,42.00 109.03,94.00 64.00,120.00 18.97,94.00 18.97,42.00" fill="url(#side)"/>
+<polygon points="64.00,6.00 109.03,32.00 109.03,84.00 64.00,110.00 18.97,84.00 18.97,32.00" fill="url(#rim)"/>
+<polygon points="64.00,6.00 109.03,32.00 102.11,36.00 64.00,14.00" fill="#ffffff" fill-opacity="0.22"/><polygon points="109.03,32.00 109.03,84.00 102.11,80.00 102.11,36.00" fill="#ffffff" fill-opacity="0.08"/><polygon points="109.03,84.00 64.00,110.00 64.00,102.00 102.11,80.00" fill="#000000" fill-opacity="0.18"/><polygon points="64.00,110.00 18.97,84.00 25.89,80.00 64.00,102.00" fill="#000000" fill-opacity="0.32"/><polygon points="18.97,84.00 18.97,32.00 25.89,36.00 25.89,80.00" fill="#000000" fill-opacity="0.12"/><polygon points="18.97,32.00 64.00,6.00 64.00,14.00 25.89,36.00" fill="#ffffff" fill-opacity="0.3"/>
+<polygon points="64.00,14.00 102.11,36.00 102.11,80.00 64.00,102.00 25.89,80.00 25.89,36.00" fill="url(#face)"/>
+<polygon points="64.00,21.00 96.04,39.50 96.04,76.50 64.00,95.00 31.96,76.50 31.96,39.50" fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M64 14 L102 36 L64 36 L26 36 Z" fill="url(#shine)" opacity=".0"/>
+<polygon points="25.89,36.00 64.00,14.00 102.11,36.00 64,58" fill="url(#shine)"/>
+<g transform="translate(0 -6)"><path filter="url(#ds)" transform="translate(45.00 82.56)" d="M20.59921875 0.6703125Q14.4375 0.6703125 10.248046875 -1.72734375Q6.05859375 -4.125 3.91875 -8.417578124999999Q1.77890625 -12.710156249999999 1.77890625 -18.4078125Q1.77890625 -24.131249999999998 3.91875 -28.5140625Q6.05859375 -32.896875 10.10625 -35.34609375Q14.153906249999999 -37.7953125 19.903125 -37.7953125Q23.796093749999997 -37.7953125 27.096093749999998 -36.570703125Q30.39609375 -35.34609375 32.767968749999994 -32.8453125Q35.13984375 -30.34453125 36.22265625 -26.47734375L28.1015625 -24.517968749999998Q27.30234375 -27.8953125 25.162499999999998 -29.480859375Q23.022656249999997 -31.06640625 19.98046875 -31.06640625Q16.809375 -31.06640625 14.61796875 -29.506640625Q12.4265625 -27.946875 11.292187499999999 -25.085156249999997Q10.157812499999999 -22.2234375 10.157812499999999 -18.253125Q10.157812499999999 -14.798437499999999 11.1375 -12.026953124999999Q12.1171875 -9.25546875 14.398828125 -7.65703125Q16.68046875 -6.05859375 20.521874999999998 -6.05859375Q22.55859375 -6.05859375 24.77578125 -6.664453125Q26.99296875 -7.270312499999999 28.6171875 -9.0234375V-13.81875H17.91796875V-20.264062499999998H36.196875V-5.671875Q33.90234375 -2.96484375 31.079296874999997 -1.5984375Q28.256249999999998 -0.23203125 25.49765625 0.21914062499999998Q22.7390625 0.6703125 20.59921875 0.6703125Z" fill="url(#g)"/></g>
+</svg>
