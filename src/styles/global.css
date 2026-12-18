@@ -124,13 +124,6 @@ main, footer { position: relative; z-index: 1; }
 .lite-art i.e { background: transparent; }
 @media (max-width: 899px) { .lite .lite-art { top: 18vh; right: 50%; transform: translateX(50%) rotate(-8deg); grid-template-columns: repeat(9, 22px); } }
 
-/* ---------- Ticker band ---------- */
-.band { background: var(--jac-solid); color: #fff; overflow: hidden; padding: 22px 0; }
-.ticker { display: flex; width: max-content; animation: tick 38s linear infinite; }
-.ticker span { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2.6vw, 32px); white-space: nowrap; padding-right: 1.2em; }
-.ticker span::after { content: "✦"; color: var(--sun); margin-left: 1.2em; font-size: .7em; vertical-align: middle; }
-@keyframes tick { to { transform: translateX(-50%); } }
-
 /* ---------- Sections ---------- */
 section.block { padding: clamp(80px, 12vw, 160px) 0; }
 .h2 { font-size: clamp(32px, 4.6vw, 60px); margin: 0 0 22px; max-width: 16ch; }
@@ -227,10 +220,8 @@ footer { background: #16121f; color: #eeeaf7; padding: 90px 0 140px; overflow: h
 
 /* Before scripts run, everything shows. Motion classes are added by script. */
 @media (prefers-reduced-motion: reduce) {
-  .ticker { animation: none; }
   html { scroll-behavior: auto; }
 }
-.lite .ticker { animation-duration: 90s; }
 
 /* What I bring */
 .skill-grid { display: grid; gap: 18px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); perspective: 1200px; }
