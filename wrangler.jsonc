@@ -10,11 +10,13 @@
   },
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
+    // Where contact form messages go. Must be a verified destination address
+    // in Cloudflare Email Routing for gurkstudio.com.au.
+    "CONTACT_TO": "gurkcollectibles@gmail.com",
     // Sender address on gurkstudio.com.au (needs Email Routing or Email Sending on the domain).
     "CONTACT_FROM": "website@gurkstudio.com.au"
   },
-  // CONTACT_TO (where messages go, a verified destination address) is set in
-  // the Cloudflare dashboard; keep_vars stops deploys from wiping it.
+  // keep_vars keeps any extra variables added in the Cloudflare dashboard.
   "keep_vars": true,
   "observability": { "enabled": true }
 }
