@@ -97,7 +97,11 @@ $$('[data-formation]').forEach((el) => {
 
 /* ---------- Lite mode switch ---------- */
 function syncLiteButtons() {
-  $$('[data-lite-toggle]').forEach((b) => (b.textContent = isLite() ? 'Turn animations on' : 'Turn animations off'));
+  $$('[data-lite-toggle]').forEach((b) => {
+    const on = !isLite();
+    b.setAttribute('aria-checked', String(on));
+    b.setAttribute('title', on ? 'Turn animations off' : 'Turn animations on');
+  });
 }
 syncLiteButtons();
 $$('[data-lite-toggle]').forEach((b) =>

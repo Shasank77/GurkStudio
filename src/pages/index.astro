@@ -212,10 +212,14 @@ const quals = [
 <Base title={title} description={description}>
   <div id="scene" aria-hidden="true"><Scene client:only="react" /></div>
 
+  <button type="button" class="motion-toggle" role="switch" aria-checked="true" aria-label="Animations" title="Turn animations off" data-lite-toggle>
+    <span class="sw" aria-hidden="true"><i></i></span><span class="lbl" aria-hidden="true">Motion</span>
+  </button>
+
   <nav class="dock" aria-label="Main">
     <a href="#top" class="mark" aria-label="Gurk Studio, back to top">
-      <span class="logo-cube" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="hide-sm">Gurk Studio</span>
+      <img class="mark-icon" src="/brand/gurk-studio-icon-dark.svg" alt="" width="26" height="26" />
+      <img class="mark-word hide-sm" src="/brand/gurk-studio-wordmark-dark.svg" alt="" width="96" height="15" />
     </a>
     <a href="#about">About</a>
     <a href="#research" class="hide-sm">Research</a>
@@ -575,11 +579,11 @@ const quals = [
 
   <footer>
     <div class="wrap">
+      <img class="foot-logo" src="/brand/gurk-studio-lockup-dark.svg" alt="Gurk Studio" width="741" height="132" loading="lazy" />
       <p class="big">Built<br />to <em>fit.</em></p>
       <div class="foot">
         <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au</span>
         <span>Built by Gurk Studio</span>
-        <button type="button" data-lite-toggle>Turn animations off</button>
       </div>
     </div>
   </footer>
