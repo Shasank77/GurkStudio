@@ -25,6 +25,5 @@ Deploy (Cloudflare Workers Builds)
 
 Contact form setup (once)
 1. Cloudflare dashboard > Email Service > Email Routing: turn it on for gurkstudio.com.au, and add and verify your Gmail as a destination address.
-2. Workers & Pages > gurk-studio-web > Settings > Variables and secrets: add `CONTACT_TO` = that verified Gmail.
-3. `CONTACT_FROM` (website@gurkstudio.com.au) is set in wrangler.jsonc.
+2. `CONTACT_TO` (gurkcollectibles@gmail.com) and `CONTACT_FROM` (website@gurkstudio.com.au) are set in wrangler.jsonc.
 Until then the form answers "Sorry, that didn't send".
