@@ -58,11 +58,11 @@ $$('[data-formation]').forEach((el) => {
   });
 }
 
-/* ---------- Contact form (not connected yet) ---------- */
+/* ---------- Contact form: posts to the Worker at /api/contact ---------- */
 {
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = document.getElementById('form-status');
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!status) return;
     const name = (form.querySelector('#f-name') as HTMLInputElement).value.trim();
@@ -72,8 +72,26 @@ $$('[data-formation]').forEach((el) => {
       status.className = 'form-note';
       return;
     }
-    status.textContent = `Thanks, ${name}. This is a preview, so the form isn't connected yet and nothing was sent.`;
-    status.className = 'form-done';
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (button) button.disabled = true;
+    status.textContent = 'Sending...';
+    status.className = 'form-note';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      status.textContent = `Thanks, ${name}. Your message is on its way to me, and I'll get back to you soon.`;
+      status.className = 'form-done';
+      form.reset();
+    } catch {
+      status.textContent = "Sorry, that didn't send. Please try again in a minute.";
+      status.className = 'form-note';
+    } finally {
+      if (button) button.disabled = false;
+    }
   });
 }
 
