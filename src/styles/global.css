@@ -107,13 +107,6 @@ main, footer { position: relative; z-index: 1; }
 .lite-art i.e { background: transparent; }
 @media (max-width: 899px) { .lite .lite-art { top: 18vh; right: 50%; transform: translateX(50%) rotate(-8deg); grid-template-columns: repeat(9, 22px); } }
 
-/* ---------- Ticker band ---------- */
-.band { background: var(--jac-solid); color: #fff; overflow: hidden; padding: 22px 0; }
-.ticker { display: flex; width: max-content; animation: tick 38s linear infinite; }
-.ticker span { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2.6vw, 32px); white-space: nowrap; padding-right: 1.2em; }
-.ticker span::after { content: "✦"; color: var(--sun); margin-left: 1.2em; font-size: .7em; vertical-align: middle; }
-@keyframes tick { to { transform: translateX(-50%); } }
-
 /* ---------- Sections ---------- */
 section.block { padding: clamp(80px, 12vw, 160px) 0; }
 .h2 { font-size: clamp(32px, 4.6vw, 60px); margin: 0 0 22px; max-width: 16ch; }
@@ -177,6 +170,8 @@ section.block { padding: clamp(80px, 12vw, 160px) 0; }
 }
 .photo::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgb(255 255 255 / .06) 0 14px, transparent 14px 28px); }
 .photo span { position: relative; font-weight: 600; }
+.photo.avatar { padding: 0; place-items: end center; }
+.photo.avatar svg { position: relative; width: 100%; height: 100%; display: block; }
 .quals { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; }
 .quals li { display: flex; gap: 12px; align-items: baseline; }
 .quals li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--sun); transform: translateY(-1px); }
@@ -210,10 +205,8 @@ footer { background: #16121f; color: #eeeaf7; padding: 90px 0 140px; overflow: h
 
 /* Before scripts run, everything shows. Motion classes are added by script. */
 @media (prefers-reduced-motion: reduce) {
-  .ticker { animation: none; }
   html { scroll-behavior: auto; }
 }
-.lite .ticker { animation-duration: 90s; }
 
 /* What I bring */
 .skill-grid { display: grid; gap: 18px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); perspective: 1200px; }
