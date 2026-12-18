@@ -1,0 +1,554 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.tsx';
+
+const title = 'Gurk Studio · Websites, data and apps for Clarence Valley businesses';
+const description =
+  'Gurk Studio builds websites, data dashboards and small apps for small businesses in Grafton and the Clarence Valley, each one shaped to how that business really works.';
+
+const ticker = [
+  'Business websites',
+  'Booking and order pages',
+  'Online shops',
+  'Dashboards from your spreadsheets',
+  'Small apps',
+  'Updates and care',
+];
+
+const services = [
+  {
+    f: 1,
+    name: 'Websites',
+    text: 'A clear site that tells people what you do and how to reach you. It works well on phones, loads fast and is easy for you to keep up to date.',
+    chips: ['Business websites', 'Booking and order pages', 'Online shops with card payments'],
+    icon: 'site',
+  },
+  {
+    f: 2,
+    name: 'Data dashboards and reports',
+    text: 'The spreadsheets you already keep, turned into one simple screen that shows your sales, stock or bookings at a glance. No typing things in twice.',
+    chips: ['Dashboards from spreadsheets', 'Regular reports', 'Stock and sales tracking'],
+    icon: 'chart',
+  },
+  {
+    f: 3,
+    name: 'Small apps',
+    text: 'A phone app or web tool for the one job that slows you down, built in small, tested steps so each new part doesn\u2019t break what already works.',
+    chips: ['Android apps', 'Web tools', 'Forms and checklists'],
+    icon: 'phone',
+  },
+  {
+    f: 4,
+    name: 'Ongoing care',
+    text: 'After launch I stay around for updates, fixes, security and speed checks, and the small changes your business needs as it grows.',
+    chips: ['Updates and fixes', 'Security and speed checks', 'Small changes'],
+    icon: 'heart',
+  },
+];
+
+// Hero slider: one slide for Shasank, then one for each main service.
+const J = '#6a3fd0', JL = '#a68bf5', LI = '#cbbdf7', SUN = '#ffc845', INK = '#16121f', NIGHT = '#1c1530', W = '#ffffff';
+const browser = (x, y, w, h, bar = J) => `
+  <g transform="translate(${x} ${y})">
+    <rect width="${w}" height="${h}" rx="16" fill="${W}"/>
+    <path d="M0 16a16 16 0 0 1 16-16h${w - 32}a16 16 0 0 1 16 16v14H0z" fill="${bar}"/>
+    <circle cx="18" cy="15" r="4.5" fill="${W}" opacity=".8"/><circle cx="33" cy="15" r="4.5" fill="${W}" opacity=".55"/><circle cx="48" cy="15" r="4.5" fill="${W}" opacity=".35"/>
+  </g>`;
+const slideArt = {
+  me: `<svg viewBox="0 0 480 380" role="img" aria-label="A website, a chart and a phone app, drawn together">
+    <g class="a1">${browser(34, 58, 270, 196)}
+      <rect x="58" y="112" width="132" height="16" rx="8" fill="${INK}"/>
+      <rect x="58" y="140" width="190" height="10" rx="5" fill="${LI}"/><rect x="58" y="158" width="160" height="10" rx="5" fill="${LI}"/>
+      <rect x="58" y="190" width="104" height="34" rx="17" fill="${SUN}"/></g>
+    <g class="a2" transform="translate(250 176) rotate(6)">
+      <rect width="176" height="150" rx="18" fill="${SUN}"/>
+      <rect x="22" y="96" width="20" height="32" rx="4" fill="${INK}"/><rect x="52" y="72" width="20" height="56" rx="4" fill="${INK}"/>
+      <rect x="82" y="84" width="20" height="44" rx="4" fill="${INK}"/><rect x="112" y="40" width="20" height="88" rx="4" fill="${W}"/>
+      <rect x="22" y="22" width="70" height="10" rx="5" fill="${INK}" opacity=".35"/></g>
+    <g class="a3" transform="translate(330 30) rotate(-8)">
+      <rect width="104" height="190" rx="22" fill="${INK}"/><rect x="9" y="12" width="86" height="166" rx="15" fill="${LI}"/>
+      <rect x="22" y="34" width="60" height="38" rx="8" fill="${J}"/>
+      <rect x="22" y="84" width="60" height="9" rx="4.5" fill="${W}"/><rect x="22" y="101" width="44" height="9" rx="4.5" fill="${W}"/>
+      <rect x="22" y="140" width="60" height="22" rx="11" fill="${SUN}"/></g>
+  </svg>`,
+  web: `<svg viewBox="0 0 480 380" role="img" aria-label="A small business website with a booking button">
+    <g class="a1">${browser(40, 40, 400, 290, INK)}
+      <rect x="40" y="70" width="400" height="120" fill="${J}"/>
+      <rect x="70" y="100" width="170" height="18" rx="9" fill="${W}"/><rect x="70" y="128" width="130" height="10" rx="5" fill="${LI}"/>
+      <rect x="70" y="150" width="96" height="26" rx="13" fill="${SUN}"/>
+      <circle cx="350" cy="130" r="40" fill="${JL}"/><circle cx="372" cy="112" r="16" fill="${SUN}"/></g>
+    <g class="a2"><rect x="70" y="212" width="104" height="92" rx="12" fill="${LI}"/><rect x="188" y="212" width="104" height="92" rx="12" fill="${LI}"/><rect x="306" y="212" width="104" height="92" rx="12" fill="${LI}"/>
+      <rect x="84" y="280" width="60" height="9" rx="4.5" fill="${J}"/><rect x="202" y="280" width="60" height="9" rx="4.5" fill="${J}"/><rect x="320" y="280" width="60" height="9" rx="4.5" fill="${J}"/></g>
+    <g class="a3" transform="translate(330 250) rotate(-6)"><rect width="128" height="48" rx="24" fill="${SUN}" stroke="${INK}" stroke-width="3"/>
+      <rect x="24" y="19" width="60" height="10" rx="5" fill="${INK}"/><path d="M96 16l10 8-10 8" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>`,
+  data: `<svg viewBox="0 0 480 380" role="img" aria-label="A dashboard with bar charts and a trend line">
+    <g class="a1"><rect x="40" y="44" width="400" height="292" rx="22" fill="#2a2140"/>
+      <rect x="66" y="70" width="120" height="12" rx="6" fill="${LI}" opacity=".5"/>
+      ${[60, 96, 78, 130, 112, 176].map((h, i) => `<rect x="${70 + i * 46}" y="${300 - h}" width="30" height="${h}" rx="6" fill="${i === 5 ? SUN : JL}"/>`).join('')}
+      <path d="M70 300H410" stroke="${LI}" stroke-opacity=".35" stroke-width="2"/></g>
+    <g class="a2"><path d="M85 214L131 182L177 196L223 146L269 160L315 106" fill="none" stroke="${W}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="315" cy="106" r="8" fill="${SUN}" stroke="${W}" stroke-width="3"/></g>
+    <g class="a3" transform="translate(318 58) rotate(5)"><rect width="128" height="76" rx="16" fill="${SUN}"/>
+      <rect x="18" y="18" width="50" height="9" rx="4.5" fill="${INK}" opacity=".4"/>
+      <path d="M22 56l16-16 12 10 22-22" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M62 28h12v12" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>`,
+  app: `<svg viewBox="0 0 480 380" role="img" aria-label="A phone app with a checklist">
+    <g class="a1" transform="translate(150 22)"><rect width="180" height="336" rx="34" fill="${INK}"/><rect x="12" y="16" width="156" height="304" rx="24" fill="${W}"/>
+      <rect x="30" y="40" width="96" height="14" rx="7" fill="${INK}"/>
+      ${[0, 1, 2, 3].map((i) => `<rect x="30" y="${76 + i * 52}" width="120" height="40" rx="10" fill="${i < 2 ? LI : '#f1edf9'}"/>
+        <circle cx="50" cy="${96 + i * 52}" r="9" fill="${i < 2 ? J : W}" stroke="${J}" stroke-width="2"/>
+        ${i < 2 ? `<path d="M45 ${96 + i * 52}l4 4 7-8" fill="none" stroke="${W}" stroke-width="2.5" stroke-linecap="round"/>` : ''}
+        <rect x="68" y="${92 + i * 52}" width="66" height="8" rx="4" fill="${J}" opacity="${i < 2 ? 1 : .35}"/>`).join('')}
+      <rect x="30" y="286" width="120" height="22" rx="11" fill="${SUN}"/></g>
+    <g class="a2" transform="translate(52 96) rotate(-10)"><rect width="104" height="104" rx="22" fill="${J}"/>
+      <rect x="26" y="26" width="22" height="22" rx="5" fill="${W}"/><rect x="56" y="26" width="22" height="22" rx="5" fill="${SUN}"/>
+      <rect x="26" y="56" width="22" height="22" rx="5" fill="${SUN}"/><rect x="56" y="56" width="22" height="22" rx="5" fill="${W}"/></g>
+    <g class="a3" transform="translate(338 210) rotate(8)"><rect width="100" height="100" rx="50" fill="${SUN}"/>
+      <path d="M30 52l14 14 28-30" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>`,
+};
+const slides = [
+  { short: 'Hi', tone: 'purple', art: slideArt.me, kicker: 'Web, data and apps' },
+  { short: 'Websites', tone: 'sun', art: slideArt.web, kicker: 'Websites', title: 'A website that fits how you work.', text: services[0].text },
+  { short: 'Data', tone: 'night', art: slideArt.data, kicker: 'Data', title: 'See your sales and stock at a glance.', text: services[1].text },
+  { short: 'Apps', tone: 'lilac', art: slideArt.app, kicker: 'Apps', title: 'A small app for the job that slows you down.', text: 'A phone app or web tool built in small, tested steps, so each new part doesn\u2019t break what already works.' },
+];
+
+const steps = [
+  { h: 'Look and listen first', p: 'I look at your website, your social pages and how customers find and contact you, and I ask how you work day to day.' },
+  { h: 'Find what matters most', p: 'I look for the one or two changes that will help you most, such as online bookings, a clear menu or a simple way to see your sales.' },
+  { h: 'Build what fits, and only that', p: 'A website, a booking page, a dashboard or a small app. You don\u2019t pay for features you won\u2019t use.' },
+  { h: 'Check it works, then improve it', p: 'After it goes live, we look at whether it did what we wanted, like more bookings or fewer phone calls, and adjust.' },
+];
+
+const approachLine = 'Every student is different. So is every business.';
+
+const work = [
+  {
+    name: 'Gurk Collectibles',
+    kind: 'Online shop',
+    status: 'Live',
+    live: true,
+    text: 'My own collectibles shop. Card payments through Stripe, stock read straight from the spreadsheet I already used, and search and filters for customers.',
+    chips: ['Website', 'Stripe payments', 'Google Sheets', 'Cloudflare'],
+    link: 'https://gurkcollectibles.com.au',
+    linkText: 'Visit gurkcollectibles.com.au',
+    art: 'shop',
+  },
+  {
+    name: 'PasaGhar',
+    kind: 'Games app',
+    status: 'Test builds',
+    text: 'Nepali board games, Ludo and Bagchal, on Android. Friends join online rooms with a code, and the app switches between Nepali and English.',
+    chips: ['Unity', 'Android', 'Online play'],
+    art: 'ludo',
+  },
+  {
+    name: 'Shinysnap',
+    kind: 'Card scanner app',
+    status: 'Early build',
+    text: 'Take a photo of a trading card and the app names it, estimates how well centred it is and shows its value in Australian dollars.',
+    chips: ['React Native', 'Python', 'OpenCV'],
+    art: 'scan',
+  },
+];
+
+const skills = [
+  {
+    name: 'Web design and development',
+    text: 'Bachelor of Web Design and past work as a WordPress developer building client websites. I built and run my own online shop with card payments.',
+    chips: ['Websites', 'Online shops', 'WordPress', 'Stripe'],
+  },
+  {
+    name: 'Data analysis and machine learning',
+    text: 'My research compared six machine learning models on thousands of student records. For a business, that means turning your spreadsheets into clear answers.',
+    chips: ['Dashboards', 'Reports', 'Python', 'Machine learning'],
+  },
+  {
+    name: 'App development',
+    text: 'Master of IT in Software Engineering. I\u2019m building an Android games app in Unity and a card scanner app that reads photos.',
+    chips: ['Android', 'Unity', 'React Native', 'Computer vision'],
+  },
+  {
+    name: '3D, animation and video',
+    text: 'I make two YouTube channels: Gurk Animation, which explains money and events, and Sketchbook of Everything, with sketch-style explainers. I also model in 3D with Blender.',
+    chips: ['Animation', 'Explainer videos', 'Blender'],
+  },
+  {
+    name: 'Running a small business',
+    text: 'I run my own collectibles business on my website and on eBay, so I know what it\u2019s like to juggle stock, orders, prices and customers.',
+    chips: ['Online selling', 'Stock sheets', 'Customer service'],
+  },
+];
+
+const diffs = [
+  {
+    usual: 'Pick a package from a price list.',
+    mine: 'I look at your business first, find the gap, then suggest what fits.',
+    helps: 'You only pay for what you\u2019ll actually use.',
+  },
+  {
+    usual: 'The same template for everyone.',
+    mine: 'Built around how you really work, the way each student in my research got a prediction fitted to them.',
+    helps: 'The website or tool does the job your business needs.',
+  },
+  {
+    usual: 'One person for the website, another for the data, another for the app.',
+    mine: 'Web, data and apps from one person.',
+    helps: 'One conversation, and the pieces connect. My shop\u2019s website reads stock straight from my spreadsheet.',
+  },
+  {
+    usual: 'Someone far away you never meet.',
+    mine: 'Based in Grafton and happy to meet in person.',
+    helps: 'Easy to reach, and I understand the local area.',
+  },
+  {
+    usual: 'Launch it and leave.',
+    mine: 'Check it worked, then improve it.',
+    helps: 'You see results, like more bookings or fewer phone calls.',
+  },
+];
+
+const quals = [
+  'Master by Research in Education: machine learning to predict student performance',
+  'Master of Information Technology in Software Engineering',
+  'Bachelor of Web Design',
+  'Past work as a WordPress developer building client websites',
+];
+---
+<Base title={title} description={description}>
+  <div id="scene" aria-hidden="true"><Scene client:only="react" /></div>
+
+  <nav class="dock" aria-label="Main">
+    <a href="#top" class="mark" aria-label="Gurk Studio, back to top">
+      <span class="logo-cube" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="hide-sm">Gurk Studio</span>
+    </a>
+    <a href="#about">About</a>
+    <a href="#research" class="hide-sm">Research</a>
+    <a href="#services" class="hide-sm">Services</a>
+    <a href="#work">Work</a>
+    <a href="#contact" class="cta" data-magnetic>Let's talk</a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" data-formation="0" data-scene="0">
+      <div class="wrap">
+        <div class="meta" data-intro>
+          <span><span class="dot"></span><b>Gurk Studio</b></span>
+          <span>Grafton, NSW · <b id="clock">local time</b></span>
+        </div>
+        <div class="slider" aria-roledescription="carousel" aria-label="What Gurk Studio does">
+          <div class="track" id="slides" tabindex="0" aria-live="off">
+            {slides.map((s, i) => (
+              <article class={`slide t-${s.tone}`} aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.short}`}>
+                <div class="s-copy">
+                  <p class="kicker">{s.kicker}</p>
+                  {i === 0 ? (
+                    <h1 class="display">
+                      <span class="ln"><span>Hi, I'm</span></span>
+                      <span class="ln"><span>Shasank.</span></span>
+                    </h1>
+                  ) : (
+                    <h2 class="s-title">{s.title}</h2>
+                  )}
+                  <p class="lead">{i === 0
+                    ? 'I run Gurk Studio. I build websites, data tools and apps for small businesses in the Clarence Valley, and every job starts with learning how your business really works.'
+                    : s.text}</p>
+                  <div class="s-btns">
+                    <a class="btn btn-sun" href="#contact" data-magnetic tabindex={i === 0 ? undefined : -1}>Tell me about your business <span aria-hidden="true">→</span></a>
+                    {i === 0
+                      ? <a class="btn btn-ghost" href="#work">See my work</a>
+                      : <a class="btn btn-ghost" href="#services" tabindex="-1">How I can help</a>}
+                  </div>
+                </div>
+                <div class="s-art" set:html={s.art} />
+              </article>
+            ))}
+          </div>
+          <div class="s-ctrl">
+            <button class="s-arrow" type="button" data-dir="-1" aria-label="Previous slide">←</button>
+            <div class="s-dots">
+              {slides.map((s, i) => (
+                <button class={`s-dot${i === 0 ? ' on' : ''}`} type="button" data-go={i} aria-label={`Show slide ${i + 1}: ${s.short}`} aria-current={i === 0 ? 'true' : undefined}>
+                  <span class="s-name">{s.short}</span><span class="s-bar"><i></i></span>
+                </button>
+              ))}
+            </div>
+            <button class="s-arrow" type="button" data-dir="1" aria-label="Next slide">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="band" aria-label="What I make">
+      <div class="ticker" aria-hidden="true">
+        {[...ticker, ...ticker].map((t) => <span>{t}</span>)}
+      </div>
+      <p class="sr-only">{ticker.join(', ')}</p>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="block" data-formation="9" data-scene="0.45">
+      <div class="wrap about">
+        <div class="photo" data-reveal><span>Your photo goes here</span></div>
+        <div>
+          <p class="kicker" data-reveal>About me</p>
+          <h2 class="display h2" data-reveal>Based in Grafton, and easy to talk to.</h2>
+          <p class="lead" data-reveal>
+            Gurk Studio is me. I live in Grafton, so I can meet you in person, see how your business
+            runs and build around it. Gurk is a name you might already know from my collectibles shop.
+          </p>
+          <p class="lead" data-reveal>
+            I like work where the numbers and the people both matter: a shop that sells more, a booking
+            page that saves phone calls, a report that shows what's really going on.
+          </p>
+          <ul class="quals">
+            {quals.map((q) => <li data-reveal>{q}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I bring -->
+    <section id="skills" class="block" data-formation="7" data-scene="0.4">
+      <div class="wrap">
+        <p class="kicker" data-reveal>What I bring</p>
+        <h2 class="display h2" data-reveal>One person for the whole digital job.</h2>
+        <p class="lead" data-reveal>
+          Most small businesses need a bit of everything: a website, numbers that make sense, maybe an app
+          or a video. I can do all of it, so you deal with one person who sees the whole picture.
+        </p>
+        <div class="skill-grid">
+          {skills.map((k) => (
+            <article class="skill" data-tilt>
+              <h3>{k.name}</h3>
+              <p>{k.text}</p>
+              <ul class="chips">{k.chips.map((c) => <li>{c}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research" class="block night" data-formation="5" data-scene="1">
+      <div class="wrap">
+        <div class="approach-copy">
+          <p class="kicker" data-reveal>My research</p>
+          <p class="words" data-words>
+            {approachLine.split(' ').map((w) => <span class="w">{w}</span>)}
+          </p>
+          <p class="lead" data-reveal>
+            For my Master by Research at Excelsia College in Sydney, I studied why university students
+            struggle or drop out. My thesis was <i>Analysing the importance of features in determining
+            student performance for higher education using different machine learning algorithms</i>.
+          </p>
+          <div class="facts">
+            <div class="fact" data-reveal><b data-count="4424">4,424</b><span>student records over ten academic years</span></div>
+            <div class="fact" data-reveal><b data-count="6">6</b><span>machine learning models built and compared</span></div>
+            <div class="fact" data-reveal><b data-count="26">26</b><span>factors that mattered most, out of 35</span></div>
+            <div class="fact" data-reveal><b data-count="78.4" data-dec="1">78.4%</b><span>of predictions right with the best model</span></div>
+          </div>
+          <p class="lead" data-reveal>
+            The strongest warning sign was a student's recent results, not their background, and fewer,
+            better-chosen factors did the job for less cost. The lesson: support works when it fits the
+            person. One plan for everyone misses the people who need help most.
+          </p>
+          <h3 class="sub" data-reveal>How that shapes my work with you</h3>
+          <div class="steps-wrap"><span class="steps-line" aria-hidden="true"></span><ol class="steps">
+            {steps.map((s) => (
+              <li data-reveal><div><h3>{s.h}</h3><p>{s.p}</p></div></li>
+            ))}
+          </ol></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Different -->
+    <section id="different" class="block" data-formation="0" data-scene="1">
+      <div class="wrap">
+        <div class="approach-copy">
+          <p class="kicker" data-reveal>How I'm different</p>
+          <h2 class="display h2" data-reveal>Your business first, the technology second.</h2>
+          <p class="lead" data-reveal>Here's what I do differently, and what it means for you.</p>
+          <div class="diffs">
+            {diffs.map((d) => (
+              <article class="diff" data-reveal>
+                <p class="usual"><small>Often</small>{d.usual}</p>
+                <p class="mine"><small>With me</small>{d.mine}</p>
+                <p class="helps"><small>How it helps you</small>{d.helps}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="block">
+      <div class="wrap">
+        <p class="kicker" data-reveal>How I can help</p>
+        <h2 class="display h2" data-reveal>Four ways I can help your business.</h2>
+        <p class="lead" data-reveal>
+          Same building blocks, different result. A café, a hire company and a dog trainer can all
+          need a website, but what each one needs from it is different.
+        </p>
+        <div class="svc-list">
+          {services.map((s, i) => (
+            <article class="svc" style={`--i:${i}`} data-formation={s.f} data-scene="1">
+              <div class="ico" aria-hidden="true">
+                {s.icon === 'site' && (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--jac)"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
+                )}
+                {s.icon === 'chart' && (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--jac)"><path d="M4 20h16M7 16v-4M12 16V8M17 16V5"/></svg>
+                )}
+                {s.icon === 'phone' && (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--jac)"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>
+                )}
+                {s.icon === 'heart' && (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--jac)"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+                )}
+              </div>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+              <ul class="chips">{s.chips.map((c) => <li>{c}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="block" data-formation="8" data-scene="0.4">
+      <div class="wrap">
+        <p class="kicker" data-reveal>Work</p>
+        <h2 class="display h2" data-reveal>Things I've built for my own businesses.</h2>
+        <p class="lead" data-reveal>Each one solved a real problem I had. Your project gets the same care.</p>
+        <div class="work-grid">
+          {work.map((w) => (
+            <article class="work" data-tilt data-reveal>
+              {w.art === 'shop' && (
+                <div class="art" style="background:#6a3fd0">
+                  <svg viewBox="0 0 240 170" aria-hidden="true">
+                    <rect x="4" y="4" width="232" height="162" rx="14" fill="#f3eefe"/>
+                    <rect x="4" y="4" width="232" height="26" rx="14" fill="#16121f"/>
+                    <rect x="4" y="18" width="232" height="12" fill="#16121f"/>
+                    <circle cx="20" cy="17" r="4" fill="#ffc845"/><circle cx="34" cy="17" r="4" fill="#a68bf5"/>
+                    {[0, 1, 2, 3].map((i) => (
+                      <g>
+                        <rect x={18 + i * 54} y="44" width="46" height="62" rx="8" fill={i === 1 ? '#ffc845' : '#cbbdf7'}/>
+                        <rect x={18 + i * 54} y="112" width="40" height="7" rx="3.5" fill="#16121f" opacity=".7"/>
+                        <rect x={18 + i * 54} y="124" width="24" height="7" rx="3.5" fill="#6a3fd0"/>
+                      </g>
+                    ))}
+                    <rect x="18" y="142" width="90" height="12" rx="6" fill="#6a3fd0"/>
+                  </svg>
+                </div>
+              )}
+              {w.art === 'ludo' && (
+                <div class="art" style="background:#2d2347">
+                  <svg viewBox="0 0 170 170" aria-hidden="true" style="width:56%">
+                    <rect width="170" height="170" rx="16" fill="#f3eefe"/>
+                    <rect x="8" y="8" width="62" height="62" rx="10" fill="#a68bf5"/>
+                    <rect x="100" y="8" width="62" height="62" rx="10" fill="#ffc845"/>
+                    <rect x="8" y="100" width="62" height="62" rx="10" fill="#ffc845"/>
+                    <rect x="100" y="100" width="62" height="62" rx="10" fill="#a68bf5"/>
+                    <path d="M85 70 100 85 85 100 70 85z" fill="#6a3fd0"/>
+                    {[[39, 39], [131, 39], [39, 131], [131, 131]].map(([x, y]) => (
+                      <circle cx={x} cy={y} r="14" fill="#f3eefe"/>
+                    ))}
+                    {[[39, 39], [131, 131]].map(([x, y]) => <circle cx={x} cy={y} r="7" fill="#16121f"/>)}
+                    {[[131, 39], [39, 131]].map(([x, y]) => <circle cx={x} cy={y} r="7" fill="#6a3fd0"/>)}
+                  </svg>
+                </div>
+              )}
+              {w.art === 'scan' && (
+                <div class="art" style="background:#ffc845">
+                  <svg viewBox="0 0 170 190" aria-hidden="true" style="width:50%">
+                    <rect x="20" y="4" width="130" height="182" rx="20" fill="#16121f"/>
+                    <rect x="30" y="16" width="110" height="158" rx="12" fill="#f3eefe"/>
+                    <rect x="48" y="34" width="74" height="104" rx="6" fill="#6a3fd0"/>
+                    <rect x="56" y="42" width="58" height="44" rx="3" fill="#cbbdf7"/>
+                    <path d="M52 30v112M118 30v112M44 38h82M44 134h82" stroke="#ffc845" stroke-width="2" stroke-dasharray="4 3"/>
+                    <rect x="52" y="148" width="66" height="16" rx="8" fill="#16121f"/>
+                    <text x="85" y="160" text-anchor="middle" font-size="10" font-family="sans-serif" font-weight="700" fill="#ffc845">55 / 45</text>
+                  </svg>
+                </div>
+              )}
+              <div class="body">
+                <span class={w.live ? 'tag live' : 'tag'}>{w.status}</span>
+                <h3>{w.name}</h3>
+                <p><b>{w.kind}.</b> {w.text}</p>
+                <ul class="chips">{w.chips.map((c) => <li>{c}</li>)}</ul>
+                {w.link && (
+                  <a class="more" href={w.link} target="_blank" rel="noopener">{w.linkText} →</a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="shot-note">Drawings for now. Real screenshots will go here.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="block" data-formation="0" data-scene="1">
+      <div class="wrap contact">
+        <div>
+          <p class="kicker" data-reveal>Contact</p>
+          <h2 class="display h2" data-reveal>Tell me about your business.</h2>
+          <p class="lead" data-reveal>
+            What do you do, and what's slowing you down? I'll come back with a first idea that fits,
+            and we can talk it over on the phone or in person in Grafton.
+          </p>
+          <ul class="details" data-reveal>
+            <li><small>Email</small><span class="todo">Email address to be added</span></li>
+            <li><small>Phone</small><span class="todo">Phone number to be added</span></li>
+            <li><small>Where</small><span>Grafton and the Clarence Valley, NSW</span></li>
+          </ul>
+        </div>
+        <form class="card" id="contact-form" novalidate data-reveal>
+          <div class="row2">
+            <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required /></label>
+            <label for="f-biz">Business name<input id="f-biz" name="business" autocomplete="organization" /></label>
+          </div>
+          <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required /></label>
+          <label for="f-need">What could help?
+            <select id="f-need" name="need">
+              <option>Not sure yet</option>
+              <option>A website</option>
+              <option>A booking or order page</option>
+              <option>A dashboard or report</option>
+              <option>A small app</option>
+              <option>Help with what I already have</option>
+            </select>
+          </label>
+          <label for="f-msg">Tell me a bit about your business<textarea id="f-msg" name="message"></textarea></label>
+          <button class="btn btn-sun" type="submit" data-magnetic style="justify-self:start">Send <span aria-hidden="true">→</span></button>
+          <p class="form-note" id="form-status" role="status">This form isn't connected yet, so nothing is sent.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="big">Built<br />to <em>fit.</em></p>
+      <div class="foot">
+        <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au</span>
+        <span>Built by Gurk Studio</span>
+        <button type="button" data-lite-toggle>Turn animations off</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/motion.ts';
+  </script>
+</Base>

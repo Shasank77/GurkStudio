@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#6a3fd0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%23a68bf5'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%23ffc845'/%3E%3Crect x='2' y='17' width='13' height='13' rx='3' fill='%236a3fd0'/%3E%3Crect x='17' y='17' width='13' height='13' rx='3' fill='%23a68bf5'/%3E%3C/svg%3E" />
+    <script is:inline>
+      // Lite mode: no 3D and calm motion for slow phones, people who ask the
+      // system for less motion, or anyone who turns it on in the footer.
+      (function () {
+        var d = document.documentElement, lite = false, saved = null;
+        try { saved = localStorage.getItem('gurk-lite'); } catch (e) {}
+        if (saved === '1') lite = true;
+        else if (saved !== '0') {
+          var mq = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var c = navigator.connection || {};
+          var weak = (navigator.deviceMemory && navigator.deviceMemory < 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
+          lite = !!(mq || c.saveData || weak);
+        }
+        try {
+          var cv = document.createElement('canvas');
+          if (!(cv.getContext('webgl2') || cv.getContext('webgl'))) { lite = true; d.classList.add('no-webgl'); }
+        } catch (e) { lite = true; }
+        if (lite) d.classList.add('lite');
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
