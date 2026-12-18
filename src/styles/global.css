@@ -69,10 +69,9 @@ main, footer { position: relative; z-index: 1; }
 .dock .cta:hover { background: #ffd56e; }
 @media (max-width: 640px) { .dock .hide-sm { display: none; } .dock a { padding: 10px 12px; } }
 
-.logo-cube { width: 22px; height: 22px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
-.logo-cube i { background: #a68bf5; border-radius: 2px; }
-.logo-cube i:nth-child(2) { background: var(--sun); }
-.logo-cube i:nth-child(3) { background: #6a3fd0; }
+.mark-icon { width: 26px; height: 26px; display: block; }
+.mark-word { height: 15px; width: auto; display: block; }
+.foot-logo { display: block; width: min(320px, 70vw); height: auto; margin: 0 0 40px; }
 
 /* ---------- Buttons ---------- */
 .btn {
