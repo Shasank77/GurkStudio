@@ -177,6 +177,12 @@ const shopStat = '';
 
 const pricingNote = 'Fixed quotes after a free 20-minute chat. No surprises.';
 
+const bizUses = [
+  { h: 'Spot who might not come back', p: 'From your own sales or booking records, see which customers or regulars are drifting away while there is still time to win them back.' },
+  { h: 'Track only what matters', p: 'Find the two or three numbers that really move your business, and stop collecting the rest.' },
+  { h: 'See it at a glance', p: 'A simple dashboard or one-page report like the one above, so you can read your week in seconds.' },
+];
+
 const approachLine = 'Every student is different. So is every business.';
 
 const work = [
@@ -429,40 +435,39 @@ const quals = [
     <section id="research" class="block night" data-formation="5" data-scene="1">
       <div class="wrap">
         <div class="approach-copy">
-          <p class="kicker" data-reveal>My research</p>
+          <p class="kicker" data-reveal>Data skills, on show</p>
           <p class="words" data-words>
             {approachLine.split(' ').map((w) => <span class="w">{w}</span>)}
           </p>
           <p class="lead" data-reveal>
-            For my Master by Research at Excelsia College in Sydney, I studied why university students
-            struggle or drop out. My thesis was <i>Analysing the importance of features in determining
-            student performance for higher education using different machine learning algorithms</i>.
+            Preparing data, picking what matters, building and testing models, and showing the answer
+            so anyone can read it in seconds. Here are all four on one of my own projects.
           </p>
-          <figure class="info" aria-label="Thesis results: 4,424 student records from 2008 to 2018, 34 factors narrowed to 26, six models compared, and the best model, Extra Trees, right 78.4% of the time.">
+          <figure class="info" aria-label="Data skills on one project: 4,424 records over ten years, 34 factors narrowed to the 26 that mattered, six models tested, and the best one right 78.4% of the time at spotting who needed help.">
             <span class="info-flow" aria-hidden="true"><i></i></span>
             <div class="info-step" data-info>
-              <p class="info-k">1 · The data</p>
+              <p class="info-k">1 · Prepare the data</p>
               <b class="info-n" data-count="4424">4,424</b>
-              <p class="info-t">student records</p>
-              <div class="info-years" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i></i>)}</div>
-              <p class="info-s">from 2008 to 2018</p>
+              <p class="info-t">records</p>
+              <div class="info-years" aria-hidden="true">{Array.from({ length: 10 }, () => <i></i>)}</div>
+              <p class="info-s">ten years of history</p>
             </div>
             <div class="info-step" data-info>
-              <p class="info-k">2 · The factors</p>
+              <p class="info-k">2 · Pick what matters</p>
               <b class="info-n"><span data-count="26">26</span><small> of 34</small></b>
               <p class="info-t">factors kept</p>
               <div class="info-dots" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i class={i < 26 ? 'on' : ''}></i>)}</div>
-              <p class="info-s">the ones that mattered most</p>
+              <p class="info-s">only the ones that mattered</p>
             </div>
             <div class="info-step" data-info>
-              <p class="info-k">3 · The models</p>
+              <p class="info-k">3 · Build and test models</p>
               <b class="info-n" data-count="6">6</b>
               <p class="info-t">models compared</p>
-              <div class="info-models" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i class={i === 5 ? 'win' : ''}>{i === 5 ? 'Extra Trees' : ''}</i>)}</div>
-              <p class="info-s">Extra Trees came out on top</p>
+              <div class="info-models" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i class={i === 5 ? 'win' : ''}>{i === 5 ? 'Best one kept' : ''}</i>)}</div>
+              <p class="info-s">the best one wins</p>
             </div>
             <div class="info-step info-result" data-info>
-              <p class="info-k">4 · The result</p>
+              <p class="info-k">4 · Show the answer</p>
               <div class="info-ring">
                 <svg viewBox="0 0 120 120" aria-hidden="true">
                   <circle class="track" cx="60" cy="60" r="52" />
@@ -470,20 +475,25 @@ const quals = [
                 </svg>
                 <b class="info-n" data-count="78.4" data-dec="1">78.4%</b>
               </div>
-              <p class="info-t">of predictions right</p>
-              <p class="info-s">with the best model</p>
+              <p class="info-t">right</p>
+              <p class="info-s">at spotting who needed help</p>
             </div>
             <figcaption class="info-cap" data-info>
               <span class="info-pin" aria-hidden="true"></span>
-              <span>Strongest warning sign: a student's <b>recent results</b>. Keeping fees up to date came second, and background details like age or nationality barely mattered.</span>
+              <span>Biggest warning sign: <b>recent results</b>. Background details barely mattered, so there was less to collect.</span>
             </figcaption>
           </figure>
-          <p class="takeaway" data-reveal>Help works best when it fits the person, and the same is true for a business.</p>
-          <p class="lead" data-reveal>
-            The strongest warning sign was a student's recent results, not their background, and fewer,
-            better-chosen factors did the job for less cost. One plan for everyone misses the people who
-            need help most.
+          <h3 class="sub" data-reveal>What that means for your business</h3>
+          <div class="biz">
+            {bizUses.map((u) => (
+              <article class="biz-card" data-reveal><h4>{u.h}</h4><p>{u.p}</p></article>
+            ))}
+          </div>
+          <p class="credit" data-reveal>
+            The project: my Master by Research at Excelsia College, Sydney, on why university students
+            struggle or drop out, using 4,424 student records.
           </p>
+          <p class="takeaway" data-reveal>Help works best when it fits the person, and the same is true for a business.</p>
           <h3 class="sub" data-reveal>How that shapes my work with you</h3>
           <div class="steps-wrap"><span class="steps-line" aria-hidden="true"></span><ol class="steps">
             {steps.map((s) => (
