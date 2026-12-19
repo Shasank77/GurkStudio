@@ -596,7 +596,9 @@ const quals = [
             <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required /></label>
           </div>
           <label for="c-url">Your website address<input id="c-url" name="site_url" type="url" inputmode="url" placeholder="https://" required /></label>
-          <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="c-website">Leave this empty<input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore /></label>
+          </div>
           <button class="btn btn-ghost" type="submit" style="justify-self:start">Check my website <span aria-hidden="true">→</span></button>
           <p class="form-note" id="check-status" role="status"></p>
         </form>

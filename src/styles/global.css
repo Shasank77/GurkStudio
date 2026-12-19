@@ -362,7 +362,6 @@ form.check { gap: 12px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sun
 form.check h3 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0; }
 form.check p { margin: 0; color: var(--muted); }
 .check-tag { justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--sun); color: #16121f !important; }
-.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .quotes { display: grid; gap: 14px; }
 .quotes blockquote { margin: 0; padding: 20px 22px; border-radius: 20px; background: var(--card); }
 .quotes blockquote p { margin: 0 0 8px; font-size: 17px; }
