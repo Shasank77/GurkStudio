@@ -617,7 +617,9 @@ const quals = [
             </select>
           </label>
           <!-- Honeypot: hidden from people, bots fill it and the Worker drops the message -->
-          <label aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-website">Leave this empty<input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore /></label>
+          </div>
           <label for="f-msg">Tell me a bit about your business<textarea id="f-msg" name="message"></textarea></label>
           <button class="btn btn-sun" type="submit" data-magnetic style="justify-self:start">Send <span aria-hidden="true">→</span></button>
           <p class="form-note" id="form-status" role="status">Your message comes straight to me.</p>
