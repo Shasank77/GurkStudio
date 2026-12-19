@@ -58,6 +58,17 @@ $$('[data-formation]').forEach((el) => {
   });
 }
 
+/* ---------- Form confirmation ---------- */
+function showDone(el: HTMLElement, heading: string, text: string) {
+  el.replaceChildren();
+  const b = document.createElement('b');
+  b.textContent = heading;
+  const p = document.createElement('span');
+  p.textContent = text;
+  el.append(b, p);
+  el.className = 'form-done';
+}
+
 /* ---------- Contact form: posts to the Worker at /api/contact ---------- */
 {
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
@@ -83,8 +94,7 @@ $$('[data-formation]').forEach((el) => {
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       if (!res.ok) throw new Error(String(res.status));
-      status.textContent = `Thanks, ${name}. Your message is on its way to me, and I'll get back to you soon.`;
-      status.className = 'form-done';
+      showDone(status, 'Message sent', `Thanks, ${name}. I'll reply to ${email} within 1 business day, and we can set up a free 20-minute chat if it helps.`);
       form.reset();
     } catch {
       status.textContent = "Sorry, that didn't send. Please try again in a minute.";
@@ -127,8 +137,7 @@ $$('[data-formation]').forEach((el) => {
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      status.textContent = `Thanks, ${name}. I'll take a look at your website and send you 3 quick suggestions.`;
-      status.className = 'form-done';
+      showDone(status, 'Website check requested', `Thanks, ${name}. I'll look at ${url} and email 3 quick suggestions to ${email} within 1 business day.`);
       form.reset();
     } catch {
       status.textContent = "Sorry, that didn't send. Please try again in a minute.";

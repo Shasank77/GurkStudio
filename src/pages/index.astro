@@ -6,6 +6,27 @@ const title = 'Gurk Studio · Websites, data and apps for Clarence Valley busine
 const description =
   'Gurk Studio builds websites, data dashboards and small apps for small businesses in Grafton and the Clarence Valley, each one shaped to how that business really works.';
 
+// Structured data so search engines know this is a local service in Grafton.
+// No street address, phone or email yet: add them here once they're public.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://gurkstudio.com.au/#business',
+  name: 'Gurk Studio',
+  description,
+  url: 'https://gurkstudio.com.au/',
+  logo: 'https://gurkstudio.com.au/brand/gurk-studio-favicon-512.png',
+  image: 'https://gurkstudio.com.au/og-image.png',
+  founder: { '@type': 'Person', name: 'Shasank Ghimire' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Grafton', addressRegion: 'NSW', postalCode: '2460', addressCountry: 'AU' },
+  areaServed: [
+    { '@type': 'City', name: 'Grafton, NSW' },
+    { '@type': 'AdministrativeArea', name: 'Clarence Valley, NSW' },
+  ],
+  knowsAbout: ['Web design', 'Website development', 'Data dashboards', 'Data analysis', 'App development'],
+  sameAs: ['https://www.youtube.com/channel/UCAbdzmQ48pWI5TW4AaNeGZg'],
+};
+
 const services = [
   {
     f: 1,
@@ -253,7 +274,7 @@ const quals = [
   'Past work as a WordPress developer building client websites',
 ];
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} jsonLd={jsonLd}>
   <div id="scene" aria-hidden="true"><Scene client:only="react" /></div>
 
   <button type="button" class="motion-toggle" role="switch" aria-checked="true" aria-label="Animations" title="Turn animations off" data-lite-toggle>
@@ -610,6 +631,7 @@ const quals = [
           <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required /></label>
           <label for="f-need">What could help?
             <select id="f-need" name="need">
+              <option value="" selected disabled>Select an option…</option>
               <option>Not sure yet</option>
               <option>A website</option>
               <option>A booking or order page</option>
@@ -624,7 +646,7 @@ const quals = [
           </div>
           <label for="f-msg">Tell me a bit about your business<textarea id="f-msg" name="message"></textarea></label>
           <button class="btn btn-sun" type="submit" data-magnetic style="justify-self:start">Send <span aria-hidden="true">→</span></button>
-          <p class="form-note" id="form-status" role="status">Your message comes straight to me.</p>
+          <p class="form-note" id="form-status" role="status">Your message comes straight to me. <a href="/privacy/">How I handle your details</a>.</p>
         </form>
         {testimonials.length > 0 && (
           <div class="quotes" data-reveal>
@@ -644,7 +666,7 @@ const quals = [
       <p class="big">Built<br />to <em>fit.</em></p>
       <div class="foot">
         <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au</span>
-        <span>Built by Gurk Studio</span>
+        <span><a href="/privacy/">Privacy</a> · Built by Gurk Studio</span>
       </div>
     </div>
   </footer>
