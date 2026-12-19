@@ -120,6 +120,16 @@ const steps = [
   { h: 'Check it works, then improve it', p: 'After it goes live, we look at whether it did what we wanted, like more bookings or fewer phone calls, and adjust.' },
 ];
 
+const outcomes = [
+  { h: 'More bookings', p: 'A site that makes it easy to book, order or get in touch.' },
+  { h: 'No double-entry', p: 'Your website, sheets and reports read from the same place.' },
+  { h: 'Less time on admin', p: 'Small tools that take the repeat jobs off your plate.' },
+];
+
+const helpWho = ['Cafés and food businesses', 'Tradies and builders', 'Local shops and makers', 'Hire businesses', 'Farms and market stalls'];
+
+const pricingNote = 'Fixed quotes after a free 20-minute chat. No surprises.';
+
 const approachLine = 'Every student is different. So is every business.';
 
 const work = [
@@ -128,6 +138,8 @@ const work = [
     kind: 'Online shop',
     status: 'Live',
     live: true,
+    problem: 'Updating stock twice, once in my sheet and again on the shop.',
+    result: 'The live site reads stock straight from Google Sheets.',
     text: 'My own collectibles shop. Card payments through Stripe, stock read straight from the spreadsheet I already used, and search and filters for customers.',
     chips: ['Website', 'Stripe payments', 'Google Sheets', 'Cloudflare'],
     link: 'https://gurkcollectibles.com.au',
@@ -138,6 +150,8 @@ const work = [
     name: 'PasaGhar',
     kind: 'Games app',
     status: 'Test builds',
+    problem: 'No simple way to play Nepali board games online with friends.',
+    result: 'Online rooms friends join with a code, in Nepali or English.',
     text: 'Nepali board games, Ludo and Bagchal, on Android. Friends join online rooms with a code, and the app switches between Nepali and English.',
     chips: ['Unity', 'Android', 'Online play'],
     art: 'ludo',
@@ -146,6 +160,8 @@ const work = [
     name: 'Shinysnap',
     kind: 'Card scanner app',
     status: 'Early build',
+    problem: 'Checking a card\u2019s centring and value by hand is slow.',
+    result: 'One photo gives the card\u2019s name, centring and value in AUD.',
     text: 'Take a photo of a trading card and the app names it, estimates how well centred it is and shows its value in Australian dollars.',
     chips: ['React Native', 'Python', 'OpenCV'],
     art: 'scan',
@@ -155,26 +171,31 @@ const work = [
 const skills = [
   {
     name: 'Web design and development',
+    outcome: 'More enquiries and bookings from your website.',
     text: 'Bachelor of Web Design and past work as a WordPress developer building client websites. I built and run my own online shop with card payments.',
     chips: ['Websites', 'Online shops', 'WordPress', 'Stripe'],
   },
   {
     name: 'Data analysis and machine learning',
+    outcome: 'No typing things in twice, and your numbers at a glance.',
     text: 'My research compared six machine learning models on thousands of student records. For a business, that means turning your spreadsheets into clear answers.',
     chips: ['Dashboards', 'Reports', 'Python', 'Machine learning'],
   },
   {
     name: 'App development',
+    outcome: 'Less time on admin for the jobs you repeat every day.',
     text: 'Master of IT in Software Engineering. I\u2019m building an Android games app in Unity and a card scanner app that reads photos.',
     chips: ['Android', 'Unity', 'React Native', 'Computer vision'],
   },
   {
     name: '3D, animation and video',
+    outcome: 'Short videos that show people what you do.',
     text: 'I make two YouTube channels: Gurk Animation, which explains money and events, and Sketchbook of Everything, with sketch-style explainers. I also model in 3D with Blender.',
     chips: ['Animation', 'Explainer videos', 'Blender'],
   },
   {
     name: 'Running a small business',
+    outcome: 'Advice from someone who runs a small business too.',
     text: 'I run my own collectibles business on my website and on eBay, so I know what it\u2019s like to juggle stock, orders, prices and customers.',
     chips: ['Online selling', 'Stock sheets', 'Customer service'],
   },
@@ -182,29 +203,28 @@ const skills = [
 
 const diffs = [
   {
-    usual: 'Pick a package from a price list.',
-    mine: 'I look at your business first, find the gap, then suggest what fits.',
-    helps: 'You only pay for what you\u2019ll actually use.',
+    h: 'Fitted to your business',
+    instead: 'Instead of a package or a template',
+    p: 'I look at how you work first, find the gap, then build only what fits.',
+    helps: 'You pay for what you\u2019ll actually use.',
   },
   {
-    usual: 'The same template for everyone.',
-    mine: 'Built around how you really work, the way each student in my research got a prediction fitted to them.',
-    helps: 'The website or tool does the job your business needs.',
+    h: 'Web, data and apps in one',
+    instead: 'Instead of three different people',
+    p: 'One person builds the website, the reports and the app, so the pieces connect.',
+    helps: 'One conversation, and no typing things in twice.',
   },
   {
-    usual: 'One person for the website, another for the data, another for the app.',
-    mine: 'Web, data and apps from one person.',
-    helps: 'One conversation, and the pieces connect. My shop\u2019s website reads stock straight from my spreadsheet.',
+    h: 'Here in Grafton',
+    instead: 'Instead of someone far away',
+    p: 'Happy to meet in person and see how your business runs.',
+    helps: 'Easy to reach, and I know the local area.',
   },
   {
-    usual: 'Someone far away you never meet.',
-    mine: 'Based in Grafton and happy to meet in person.',
-    helps: 'Easy to reach, and I understand the local area.',
-  },
-  {
-    usual: 'Launch it and leave.',
-    mine: 'Check it worked, then improve it.',
-    helps: 'You see results, like more bookings or fewer phone calls.',
+    h: 'Checked after launch',
+    instead: 'Instead of launch and leave',
+    p: 'After it goes live we look at whether it worked, then improve it.',
+    helps: 'You see results, like more bookings or fewer calls.',
   },
 ];
 
@@ -321,12 +341,16 @@ const quals = [
           Most small businesses need a bit of everything: a website, numbers that make sense, maybe an app
           or a video. I can do all of it, so you deal with one person who sees the whole picture.
         </p>
+        <ul class="outcomes" aria-label="What it means for your business">
+          {outcomes.map((o) => <li data-reveal><b>{o.h}</b><span>{o.p}</span></li>)}
+        </ul>
         <div class="skill-grid">
           {skills.map((k) => (
             <article class="skill" data-tilt>
+              <p class="outcome">{k.outcome}</p>
               <h3>{k.name}</h3>
               <p>{k.text}</p>
-              <ul class="chips">{k.chips.map((c) => <li>{c}</li>)}</ul>
+              <ul class="badges" aria-label="Skills and tools">{k.chips.map((c) => <li>{c}</li>)}</ul>
             </article>
           ))}
         </div>
@@ -352,10 +376,11 @@ const quals = [
             <div class="fact" data-reveal><b data-count="26">26</b><span>factors that mattered most, out of 35</span></div>
             <div class="fact" data-reveal><b data-count="78.4" data-dec="1">78.4%</b><span>of predictions right with the best model</span></div>
           </div>
+          <p class="takeaway" data-reveal>Help works best when it fits the person, and the same is true for a business.</p>
           <p class="lead" data-reveal>
             The strongest warning sign was a student's recent results, not their background, and fewer,
-            better-chosen factors did the job for less cost. The lesson: support works when it fits the
-            person. One plan for everyone misses the people who need help most.
+            better-chosen factors did the job for less cost. One plan for everyone misses the people who
+            need help most.
           </p>
           <h3 class="sub" data-reveal>How that shapes my work with you</h3>
           <div class="steps-wrap"><span class="steps-line" aria-hidden="true"></span><ol class="steps">
@@ -375,11 +400,13 @@ const quals = [
           <h2 class="display h2" data-reveal>Your business first, the technology second.</h2>
           <p class="lead" data-reveal>Here's what I do differently, and what it means for you.</p>
           <div class="diffs">
-            {diffs.map((d) => (
+            {diffs.map((d, i) => (
               <article class="diff" data-reveal>
-                <p class="usual"><small>Often</small>{d.usual}</p>
-                <p class="mine"><small>With me</small>{d.mine}</p>
-                <p class="helps"><small>How it helps you</small>{d.helps}</p>
+                <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{d.h}</h3>
+                <p class="usual">{d.instead}</p>
+                <p>{d.p}</p>
+                <p class="helps">{d.helps}</p>
               </article>
             ))}
           </div>
@@ -396,6 +423,11 @@ const quals = [
           Same building blocks, different result. A café, a hire company and a dog trainer can all
           need a website, but what each one needs from it is different.
         </p>
+        <div class="who" data-reveal>
+          <p class="who-h">Who I help</p>
+          <ul class="who-list">{helpWho.map((w) => <li>{w}</li>)}</ul>
+        </div>
+        <p class="price-note" data-reveal><b>How pricing works:</b> {pricingNote}</p>
         <div class="svc-list">
           {services.map((s, i) => (
             <article class="svc" style={`--i:${i}`} data-formation={s.f} data-scene="1">
@@ -482,8 +514,12 @@ const quals = [
               <div class="body">
                 <span class={w.live ? 'tag live' : 'tag'}>{w.status}</span>
                 <h3>{w.name}</h3>
+                <dl class="pr">
+                  <div><dt>Problem</dt><dd>{w.problem}</dd></div>
+                  <div><dt>{w.live ? 'Result' : 'Result so far'}</dt><dd>{w.result}</dd></div>
+                </dl>
                 <p><b>{w.kind}.</b> {w.text}</p>
-                <ul class="chips">{w.chips.map((c) => <li>{c}</li>)}</ul>
+                <ul class="badges" aria-label="Built with">{w.chips.map((c) => <li>{c}</li>)}</ul>
                 {w.link && (
                   <a class="more" href={w.link} target="_blank" rel="noopener">{w.linkText} →</a>
                 )}
@@ -505,6 +541,7 @@ const quals = [
             What do you do, and what's slowing you down? I'll come back with a first idea that fits,
             and we can talk it over on the phone or in person in Grafton.
           </p>
+          <p class="price-note" data-reveal><b>How pricing works:</b> {pricingNote}</p>
           <ul class="details" data-reveal>
             <li><small>Email</small><span class="todo">Email address to be added</span></li>
             <li><small>Phone</small><span class="todo">Phone number to be added</span></li>
