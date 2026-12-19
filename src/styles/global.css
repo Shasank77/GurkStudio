@@ -233,7 +233,22 @@ textarea { min-height: 130px; resize: vertical; }
   position: absolute; left: -9999px; top: auto; width: 1px; height: 1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; pointer-events: none;
 }
-.form-done { background: color-mix(in srgb, var(--sun) 30%, var(--card)); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.form-done { display: grid; gap: 4px; background: color-mix(in srgb, var(--sun) 30%, var(--card)); border-radius: 14px; padding: 14px 16px; font-size: 15px; border-left: 4px solid var(--sun); }
+.form-done b { font-size: 16px; }
+.form-note a { color: var(--jac); }
+.foot a { color: inherit; }
+.foot a:hover { color: var(--sun); }
+select:invalid, select option[value=""] { color: var(--muted); }
+
+/* Privacy page */
+.legal { padding: clamp(60px, 9vw, 110px) 0 120px; }
+.legal .wrap { max-width: 760px; }
+.legal h1 { font-size: clamp(34px, 5vw, 56px); margin: 0 0 16px; }
+.legal h2 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 40px 0 10px; }
+.legal p, .legal li { color: var(--muted); }
+.legal ul { padding-left: 20px; }
+.legal .back { display: inline-flex; margin-bottom: 36px; font-weight: 600; color: var(--jac); text-decoration: none; }
+.legal .back:hover { text-decoration: underline; }
 .details { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; }
 .details li { display: grid; gap: 2px; }
 .details small { color: var(--muted); font-size: 14px; }
