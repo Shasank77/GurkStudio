@@ -95,6 +95,50 @@ $$('[data-formation]').forEach((el) => {
   });
 }
 
+/* ---------- Free website check: same Worker, sent as a short enquiry ---------- */
+{
+  const form = document.getElementById('check-form') as HTMLFormElement | null;
+  const status = document.getElementById('check-status');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status) return;
+    const name = (form.querySelector('#c-name') as HTMLInputElement).value.trim();
+    const email = (form.querySelector('#c-email') as HTMLInputElement).value.trim();
+    let url = (form.querySelector('#c-url') as HTMLInputElement).value.trim();
+    if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+    if (!name || !/^\S+@\S+\.\S+$/.test(email) || !/^https?:\/\/[^\s.]+\.\S+/i.test(url)) {
+      status.textContent = 'Please add your name, a valid email and your website address.';
+      status.className = 'form-note';
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (button) button.disabled = true;
+    status.textContent = 'Sending...';
+    status.className = 'form-note';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name, email,
+          need: 'Free 15-minute website check',
+          message: `Website to check: ${url}`,
+          website: (form.querySelector('input[name="website"]') as HTMLInputElement | null)?.value ?? '',
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      status.textContent = `Thanks, ${name}. I'll take a look at your website and send you 3 quick suggestions.`;
+      status.className = 'form-done';
+      form.reset();
+    } catch {
+      status.textContent = "Sorry, that didn't send. Please try again in a minute.";
+      status.className = 'form-note';
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+}
+
 /* ---------- Lite mode switch ---------- */
 function syncLiteButtons() {
   $$('[data-lite-toggle]').forEach((b) => {
