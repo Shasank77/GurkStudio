@@ -2,6 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.tsx';
 
+// Contact details shown on the page. Leave a value empty to hide it.
+const contact = {
+  email: 'gurkcollectibles@gmail.com',
+  phone: '', // e.g. '0452 324 727'
+  abn: '', // e.g. '12 345 678 901'
+};
+const telHref = 'tel:' + contact.phone.replace(/\s+/g, '').replace(/^0/, '+61');
+
 const title = 'Gurk Studio · Websites, data and apps for Clarence Valley businesses';
 const description =
   'Gurk Studio builds websites, data dashboards and small apps for small businesses in Grafton and the Clarence Valley, each one shaped to how that business really works.';
@@ -546,8 +554,8 @@ const quals = [
             and we can talk it over on the phone or in person in Grafton.
           </p>
           <ul class="details" data-reveal>
-            <li><small>Email</small><span class="todo">Email address to be added</span></li>
-            <li><small>Phone</small><span class="todo">Phone number to be added</span></li>
+            {contact.email && <li><small>Email</small><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+            {contact.phone && <li><small>Phone</small><a href={telHref}>{contact.phone}</a></li>}
             <li><small>Where</small><span>Grafton and the Clarence Valley, NSW</span></li>
           </ul>
         </div>
@@ -582,7 +590,7 @@ const quals = [
       <img class="foot-logo" src="/brand/gurk-studio-lockup-dark.svg" alt="Gurk Studio" width="741" height="132" loading="lazy" />
       <p class="big">Built<br />to <em>fit.</em></p>
       <div class="foot">
-        <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au</span>
+        <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au{contact.abn && ` · ABN ${contact.abn}`}</span>
         <span>Built by Gurk Studio</span>
       </div>
     </div>
