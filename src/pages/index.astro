@@ -100,6 +100,12 @@ const slideArt = {
       <path d="M30 52l14 14 28-30" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
   </svg>`,
 };
+const tabIcon = {
+  Hi: '<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6 7-2.5 0-4-1.5-5.5-4L3 12a1.5 1.5 0 0 1 2.5-1.5L7 12"/>',
+  Websites: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/>',
+  Data: '<path d="M4 20h16M7 16v-4M12 16V8M17 16V5"/>',
+  Apps: '<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/>',
+};
 const slides = [
   { short: 'Hi', tone: 'purple', art: slideArt.me, kicker: 'Web, data and apps' },
   { short: 'Websites', tone: 'sun', art: slideArt.web, kicker: 'Websites', title: 'A website that fits how you work.', text: services[0].text },
@@ -213,7 +219,8 @@ const quals = [
   <div id="scene" aria-hidden="true"><Scene client:only="react" /></div>
 
   <button type="button" class="motion-toggle" role="switch" aria-checked="true" aria-label="Animations" title="Turn animations off" data-lite-toggle>
-    <span class="sw" aria-hidden="true"><i></i></span><span class="lbl" aria-hidden="true">Motion</span>
+    <span class="sw" aria-hidden="true"><i></i></span>
+    <span class="tip" aria-hidden="true" data-tip-on="Animations on" data-tip-off="Animations off"></span>
   </button>
 
   <nav class="dock" aria-label="Main">
@@ -235,6 +242,7 @@ const quals = [
         <div class="meta" data-intro>
           <span class="meta-brand"><img class="meta-logo" src="/brand/gurk-studio-icon-gradient.svg" alt="" width="38" height="38" /><b>Gurk Studio</b></span>
           <span>Grafton, NSW · <b id="clock">local time</b></span>
+          <span class="status"><span class="dot" aria-hidden="true"></span><b>Open for local projects</b> · Replies within 1 business day</span>
         </div>
         <div class="slider" aria-roledescription="carousel" aria-label="What Gurk Studio does">
           <div class="track" id="slides" tabindex="0" aria-live="off">
@@ -269,7 +277,7 @@ const quals = [
             <div class="s-dots">
               {slides.map((s, i) => (
                 <button class={`s-dot${i === 0 ? ' on' : ''}`} type="button" data-go={i} aria-label={`Show slide ${i + 1}: ${s.short}`} aria-current={i === 0 ? 'true' : undefined}>
-                  <span class="s-name">{s.short}</span><span class="s-bar"><i></i></span>
+                  <span class="s-name"><svg class="s-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={tabIcon[s.short]} />{s.short}</span><span class="s-bar"><i></i></span>
                 </button>
               ))}
             </div>

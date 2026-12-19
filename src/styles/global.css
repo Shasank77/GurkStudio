@@ -8,7 +8,7 @@
   --ground: light-dark(#efecf6, #110e19);
   --card: light-dark(#ffffff, #1b1627);
   --ink: light-dark(#16121f, #eeeaf7);
-  --muted: light-dark(#5b5470, #a9a1bd);
+  --muted: light-dark(#4f4866, #b9b1cd);
   --line: light-dark(#d9d3e8, #2d2640);
   --jac: light-dark(#6a3fd0, #a68bf5);
   --jac-solid: #6a3fd0;
@@ -65,24 +65,35 @@ main, footer { position: relative; z-index: 1; }
 .dock a { text-decoration: none; padding: 10px 14px; border-radius: 999px; font-size: 15px; white-space: nowrap; transition: background .2s; }
 .dock a:hover, .dock a.on { background: rgb(255 255 255 / .1); }
 .dock .mark { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 600; font-size: 14px; }
-/* Animations on/off switch, fixed on the right edge, vertically centred */
+/* Animations on/off switch, fixed on the right edge, vertically centred.
+   Kept quiet until hovered or focused, with a small label that says what it does. */
 .motion-toggle {
-  position: fixed; right: max(12px, env(safe-area-inset-right)); top: 50%; z-index: 30;
+  position: fixed; right: max(10px, env(safe-area-inset-right)); top: 50%; z-index: 30;
   transform: translateY(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  padding: 12px 8px; border: 0; border-radius: 999px;
-  background: rgb(22 18 31 / .92); color: #f3eefe;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 10px 40px rgb(22 18 31 / .25);
-  font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 7px; border: 0; border-radius: 999px;
+  background: rgb(22 18 31 / .55); color: #f3eefe;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgb(22 18 31 / .18);
+  opacity: .7; transition: opacity .2s, background .2s;
+  font: inherit; cursor: pointer;
 }
-.motion-toggle:hover { background: #2d2640; }
-.motion-toggle .lbl { writing-mode: vertical-rl; transform: rotate(180deg); }
+.motion-toggle:hover, .motion-toggle:focus-visible { opacity: 1; background: rgb(22 18 31 / .92); }
 .motion-toggle:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
-.motion-toggle .sw { position: relative; width: 20px; height: 36px; border-radius: 999px; background: #3a2f58; transition: background .2s; }
-.motion-toggle .sw i { position: absolute; left: 3px; bottom: 3px; width: 14px; height: 14px; border-radius: 50%; background: #f3eefe; transition: transform .2s; }
-.motion-toggle[aria-checked="true"] .sw { background: var(--sun); }
-.motion-toggle[aria-checked="true"] .sw i { transform: translateY(-16px); background: #16121f; }
+.motion-toggle .sw { position: relative; width: 16px; height: 30px; border-radius: 999px; background: #3a2f58; transition: background .2s; }
+.motion-toggle .sw i { position: absolute; left: 2px; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: #f3eefe; transition: transform .2s; }
+.motion-toggle[aria-checked="true"] .sw { background: #a68bf5; }
+.motion-toggle[aria-checked="true"] .sw i { transform: translateY(-14px); background: #16121f; }
+.motion-toggle .tip {
+  position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%);
+  padding: 6px 10px; border-radius: 8px; background: #16121f; color: #f3eefe;
+  font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity .2s, transform .2s;
+}
+.motion-toggle[aria-checked="true"] .tip::before { content: attr(data-tip-on); }
+.motion-toggle[aria-checked="false"] .tip::before { content: attr(data-tip-off); }
+.motion-toggle:hover .tip, .motion-toggle:focus-visible .tip { opacity: 1; transform: translate(0, -50%); }
+@media (hover: none) { .motion-toggle { opacity: .85; } }
 .dock .cta { background: var(--sun); color: #16121f; font-weight: 600; margin-left: 4px; }
 .dock .cta:hover { background: #ffd56e; }
 @media (max-width: 640px) { .dock .hide-sm { display: none; } .dock a { padding: 10px 12px; } }
@@ -103,12 +114,14 @@ main, footer { position: relative; z-index: 1; }
 .btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--jac); }
 
 /* ---------- Hero ---------- */
-.hero { min-height: 100svh; display: grid; align-items: center; padding: 72px 0 112px; }
+.hero { min-height: 100svh; display: grid; align-items: center; padding: 72px 0 clamp(150px, 20vh, 200px); }
 .hero h1 { font-size: clamp(40px, 6.6vw, 96px); margin: 0 0 22px; max-width: 11ch; }
 .hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
 .hero h1 .ln > span { display: inline-block; }
 .hero .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 15px; color: var(--muted); }
 .hero .meta b { color: var(--ink); font-weight: 600; }
+.hero .status { display: inline-flex; align-items: center; gap: 6px; }
+.hero .status .dot { margin-right: 2px; }
 .meta-brand { display: inline-flex; align-items: center; gap: 10px; }
 .meta-logo { width: 38px; height: 38px; filter: drop-shadow(0 6px 10px rgb(106 63 208 / .35)); transition: transform .3s; }
 .meta-brand:hover .meta-logo { transform: translateY(-2px) rotate(-6deg); }
@@ -223,7 +236,7 @@ textarea { min-height: 130px; resize: vertical; }
 footer { background: #16121f; color: #eeeaf7; padding: 90px 0 140px; overflow: hidden; }
 .big { font-family: var(--display); font-weight: 700; font-size: clamp(54px, 13vw, 200px); line-height: .95; letter-spacing: -0.04em; margin: 0 0 48px; }
 .big em { font-style: normal; color: var(--sun); }
-.foot { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; color: #a9a1bd; font-size: 15px; border-top: 1px solid #2d2640; padding-top: 26px; }
+.foot { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; color: #b9b1cd; font-size: 15px; border-top: 1px solid #2d2640; padding-top: 26px; }
 .foot button { font: inherit; color: #eeeaf7; background: #2d2640; border: 0; border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
 .foot button:hover { background: #3a2f58; }
 
@@ -279,8 +292,15 @@ footer { background: #16121f; color: #eeeaf7; padding: 90px 0 140px; overflow: h
 .t-lilac .s-art { background: #cbbdf7; }
 .s-ctrl { display: flex; align-items: center; gap: 12px; margin-top: 26px; }
 .s-dots { display: flex; gap: 8px; flex: 1; }
-.s-dot { flex: 1; min-height: 44px; border: 0; background: none; padding: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: left; cursor: pointer; color: var(--muted); font: 500 14px/1 var(--font-sans); }
+.s-dot { flex: 1; min-height: 44px; border: 0; background: none; padding: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: left; cursor: pointer; color: var(--muted); font: 500 14px/1 var(--font-sans); transition: color .2s, transform .15s; }
+.s-name { display: inline-flex; align-items: center; gap: 6px; }
+.s-ico { flex: none; opacity: .7; transition: opacity .2s, color .2s, transform .25s; }
+.s-dot:hover { color: var(--ink); }
+.s-dot:hover .s-ico { opacity: 1; }
+.s-dot:active { transform: scale(.97); }
 .s-dot.on { color: var(--ink); font-weight: 600; }
+.s-dot.on .s-ico { opacity: 1; color: var(--jac); transform: scale(1.12); }
+.s-dot.on .s-bar { box-shadow: 0 0 0 1px color-mix(in srgb, var(--jac) 55%, transparent); }
 .s-bar { display: block; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .s-bar i { display: block; height: 100%; width: 100%; background: var(--jac); transform: scaleX(0); transform-origin: left; }
 .s-dot.done .s-bar i, .s-dot.on.held .s-bar i { transform: scaleX(1); }
@@ -295,5 +315,5 @@ footer { background: #16121f; color: #eeeaf7; padding: 90px 0 140px; overflow: h
   .slider { display: flex; flex-direction: column; }
   .s-ctrl { order: -1; margin: 0 0 14px; }
 }
-@media (max-width: 520px) { .s-name { font-size: 12px; } .s-arrow { width: 44px; height: 44px; } }
+@media (max-width: 520px) { .s-name { font-size: 12px; gap: 4px; } .s-ico { width: 13px; height: 13px; } .s-arrow { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
