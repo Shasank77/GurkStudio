@@ -522,6 +522,31 @@ const quals = [
       </div>
     </section>
 
+    <!-- Free website check -->
+    <section id="check" class="block" data-formation="0" data-scene="0.8">
+      <div class="wrap contact">
+        <div>
+          <p class="kicker" data-reveal><span class="check-tag">Free</span> Website check</p>
+          <h2 class="display h2" id="check-title" data-reveal>Not ready for a full project?</h2>
+          <p class="lead" data-reveal>Send me your current website and I'll reply with 3 quick suggestions. It's a free 15-minute website check, with no obligation.</p>
+        </div>
+        <div class="contact-side">
+          <form class="card check" id="check-form" novalidate data-reveal aria-labelledby="check-title">
+            <div class="row2">
+              <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name" required /></label>
+              <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required /></label>
+            </div>
+            <label for="c-url">Your website address<input id="c-url" name="site_url" type="url" inputmode="url" placeholder="https://" required /></label>
+            <div class="hp-field" aria-hidden="true">
+              <label for="c-website">Leave this empty<input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore /></label>
+            </div>
+            <button class="btn btn-ghost" type="submit" style="justify-self:start">Check my website <span aria-hidden="true">→</span></button>
+            <p class="form-note" id="check-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- Work -->
     <section id="work" class="block" data-formation="8" data-scene="0.4">
       <div class="wrap">
@@ -618,21 +643,6 @@ const quals = [
           </ul>
         </div>
         <div class="contact-side">
-        <form class="card check" id="check-form" novalidate data-reveal aria-labelledby="check-h">
-          <p class="check-tag">Free</p>
-          <h3 id="check-h">Not ready for a full project?</h3>
-          <p>Send me your current website and I'll reply with 3 quick suggestions. A free 15-minute website check.</p>
-          <div class="row2">
-            <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name" required /></label>
-            <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required /></label>
-          </div>
-          <label for="c-url">Your website address<input id="c-url" name="site_url" type="url" inputmode="url" placeholder="https://" required /></label>
-          <div class="hp-field" aria-hidden="true">
-            <label for="c-website">Leave this empty<input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore /></label>
-          </div>
-          <button class="btn btn-ghost" type="submit" style="justify-self:start">Check my website <span aria-hidden="true">→</span></button>
-          <p class="form-note" id="check-status" role="status"></p>
-        </form>
         <form class="card" id="contact-form" novalidate data-reveal>
           <div class="row2">
             <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required /></label>
