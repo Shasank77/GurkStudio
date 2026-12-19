@@ -340,3 +340,25 @@ footer { background: #16121f; color: #eeeaf7; padding: 90px 0 140px; overflow: h
 }
 @media (max-width: 520px) { .s-name { font-size: 12px; gap: 4px; } .s-ico { width: 13px; height: 13px; } .s-arrow { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+
+/* Trust: profile links, shop proof, free website check, quotes */
+.plinks { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 15px; }
+.plinks a { color: var(--jac); font-weight: 600; text-decoration: none; }
+.plinks a:hover { text-decoration: underline; }
+.plinks .todo, .online .todo { color: var(--muted); font-style: italic; font-weight: 400; }
+.skill:first-child .plinks a { color: #fff; }
+.online { margin-top: 26px; }
+.online a { text-decoration: none; }
+.online a:hover { color: var(--jac); }
+.online small { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.work .proof { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.contact-side { display: grid; gap: 18px; align-content: start; }
+form.check { gap: 12px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sun) 70%, transparent); }
+form.check h3 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0; }
+form.check p { margin: 0; color: var(--muted); }
+.check-tag { justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--sun); color: #16121f !important; }
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.quotes { display: grid; gap: 14px; }
+.quotes blockquote { margin: 0; padding: 20px 22px; border-radius: 20px; background: var(--card); }
+.quotes blockquote p { margin: 0 0 8px; font-size: 17px; }
+.quotes footer { font-size: 14px; color: var(--muted); }

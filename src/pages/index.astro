@@ -128,6 +128,22 @@ const outcomes = [
 
 const helpWho = ['Cafés and food businesses', 'Tradies and builders', 'Local shops and makers', 'Hire businesses', 'Farms and market stalls'];
 
+// Links to my channels and profiles. A link left empty shows as "link to be added".
+const profiles = [
+  { name: 'Sketchbook of Everything', where: 'YouTube', url: 'https://www.youtube.com/channel/UCAbdzmQ48pWI5TW4AaNeGZg' },
+  { name: 'Gurk Animation', where: 'YouTube', url: '' },
+  { name: 'LinkedIn', where: 'Profile', url: '' },
+];
+
+// What clients say. Empty for now, so nothing shows on the page.
+// Add real quotes only, with the person's OK, like:
+// { quote: 'Short quote in their words.', name: 'First name', business: 'Business, Town' },
+const testimonials: { quote: string; name: string; business: string }[] = [];
+
+// Proof that the shop is real. Leave empty until you copy a figure from your
+// own eBay seller page, for example the number of items sold and your feedback score.
+const shopStat = '';
+
 const pricingNote = 'Fixed quotes after a free 20-minute chat. No surprises.';
 
 const approachLine = 'Every student is different. So is every business.';
@@ -142,6 +158,7 @@ const work = [
     result: 'The live site reads stock straight from Google Sheets.',
     text: 'My own collectibles shop. Card payments through Stripe, stock read straight from the spreadsheet I already used, and search and filters for customers.',
     chips: ['Website', 'Stripe payments', 'Google Sheets', 'Cloudflare'],
+    proof: 'A real shop I run myself, on my own website and on eBay.',
     link: 'https://gurkcollectibles.com.au',
     linkText: 'Visit gurkcollectibles.com.au',
     art: 'shop',
@@ -192,6 +209,7 @@ const skills = [
     outcome: 'Short videos that show people what you do.',
     text: 'I make two YouTube channels: Gurk Animation, which explains money and events, and Sketchbook of Everything, with sketch-style explainers. I also model in 3D with Blender.',
     chips: ['Animation', 'Explainer videos', 'Blender'],
+    links: true,
   },
   {
     name: 'Running a small business',
@@ -328,6 +346,16 @@ const quals = [
           <ul class="quals">
             {quals.map((q) => <li data-reveal>{q}</li>)}
           </ul>
+          <div class="online" data-reveal>
+            <p class="who-h">Find me online</p>
+            <ul class="who-list">
+              {profiles.map((l) => (
+                <li>{l.url
+                  ? <a href={l.url} target="_blank" rel="noopener">{l.name} <small>{l.where}</small></a>
+                  : <span class="todo">{l.name}: link to be added</span>}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -350,6 +378,15 @@ const quals = [
               <p class="outcome">{k.outcome}</p>
               <h3>{k.name}</h3>
               <p>{k.text}</p>
+              {k.links && (
+                <ul class="plinks">
+                  {profiles.filter((l) => l.where === 'YouTube').map((l) => (
+                    <li>{l.url
+                      ? <a href={l.url} target="_blank" rel="noopener">Watch {l.name} →</a>
+                      : <span class="todo">{l.name}: link to be added</span>}</li>
+                  ))}
+                </ul>
+              )}
               <ul class="badges" aria-label="Skills and tools">{k.chips.map((c) => <li>{c}</li>)}</ul>
             </article>
           ))}
@@ -519,6 +556,7 @@ const quals = [
                   <div><dt>{w.live ? 'Result' : 'Result so far'}</dt><dd>{w.result}</dd></div>
                 </dl>
                 <p><b>{w.kind}.</b> {w.text}</p>
+                {w.proof && <p class="proof"><span class="dot" aria-hidden="true"></span>{w.proof}{shopStat && <> · <b>{shopStat}</b></>}</p>}
                 <ul class="badges" aria-label="Built with">{w.chips.map((c) => <li>{c}</li>)}</ul>
                 {w.link && (
                   <a class="more" href={w.link} target="_blank" rel="noopener">{w.linkText} →</a>
@@ -548,6 +586,20 @@ const quals = [
             <li><small>Where</small><span>Grafton and the Clarence Valley, NSW</span></li>
           </ul>
         </div>
+        <div class="contact-side">
+        <form class="card check" id="check-form" novalidate data-reveal aria-labelledby="check-h">
+          <p class="check-tag">Free</p>
+          <h3 id="check-h">Not ready for a full project?</h3>
+          <p>Send me your current website and I'll reply with 3 quick suggestions. A free 15-minute website check.</p>
+          <div class="row2">
+            <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name" required /></label>
+            <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required /></label>
+          </div>
+          <label for="c-url">Your website address<input id="c-url" name="site_url" type="url" inputmode="url" placeholder="https://" required /></label>
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <button class="btn btn-ghost" type="submit" style="justify-self:start">Check my website <span aria-hidden="true">→</span></button>
+          <p class="form-note" id="check-status" role="status"></p>
+        </form>
         <form class="card" id="contact-form" novalidate data-reveal>
           <div class="row2">
             <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required /></label>
@@ -570,6 +622,14 @@ const quals = [
           <button class="btn btn-sun" type="submit" data-magnetic style="justify-self:start">Send <span aria-hidden="true">→</span></button>
           <p class="form-note" id="form-status" role="status">Your message comes straight to me.</p>
         </form>
+        {testimonials.length > 0 && (
+          <div class="quotes" data-reveal>
+            {testimonials.map((t) => (
+              <blockquote><p>“{t.quote}”</p><footer>{t.name}, {t.business}</footer></blockquote>
+            ))}
+          </div>
+        )}
+        </div>
       </div>
     </section>
   </main>
