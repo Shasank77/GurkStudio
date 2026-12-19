@@ -34,7 +34,11 @@ const jsonLd = {
     { '@type': 'AdministrativeArea', name: 'Clarence Valley, NSW' },
   ],
   knowsAbout: ['Web design', 'Website development', 'Data dashboards', 'Data analysis', 'App development'],
-  sameAs: ['https://www.youtube.com/channel/UCAbdzmQ48pWI5TW4AaNeGZg'],
+  sameAs: [
+    'https://www.youtube.com/channel/UCAbdzmQ48pWI5TW4AaNeGZg',
+    'https://www.youtube.com/@GurkAnimated',
+    'https://www.linkedin.com/in/shasank-ghimire-8856b159/',
+  ],
 };
 
 const services = [
@@ -162,8 +166,8 @@ const helpWho = ['Cafés and food businesses', 'Tradies and builders', 'Local sh
 // Links to my channels and profiles. A link left empty shows as "link to be added".
 const profiles = [
   { name: 'Sketchbook of Everything', where: 'YouTube', url: 'https://www.youtube.com/channel/UCAbdzmQ48pWI5TW4AaNeGZg' },
-  { name: 'Gurk Animation', where: 'YouTube', url: '' },
-  { name: 'LinkedIn', where: 'Profile', url: '' },
+  { name: 'Gurk Animation', where: 'YouTube', url: 'https://www.youtube.com/@GurkAnimated' },
+  { name: 'LinkedIn', where: 'Profile', url: 'https://www.linkedin.com/in/shasank-ghimire-8856b159/' },
 ];
 
 // What clients say. Empty for now, so nothing shows on the page.
@@ -640,6 +644,7 @@ const quals = [
             {contact.email && <li><small>Email</small><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
             {contact.phone && <li><small>Phone</small><a href={telHref}>{contact.phone}</a></li>}
             <li><small>Where</small><span>Grafton and the Clarence Valley, NSW</span></li>
+            <li><small>Find me on</small><span><a href="https://www.linkedin.com/in/shasank-ghimire-8856b159/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@GurkAnimated" target="_blank" rel="noopener">YouTube</a></span></li>
           </ul>
         </div>
         <div class="contact-side">
@@ -686,7 +691,7 @@ const quals = [
       <p class="big">Built<br />to <em>fit.</em></p>
       <div class="foot">
         <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au{contact.abn && ` · ABN ${contact.abn}`}</span>
-        <span><a href="/privacy/">Privacy</a> · Built by Gurk Studio</span>
+        <span><a href="https://www.linkedin.com/in/shasank-ghimire-8856b159/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@GurkAnimated" target="_blank" rel="noopener">YouTube</a> · <a href="/privacy/">Privacy</a> · Built by Gurk Studio</span>
       </div>
     </div>
   </footer>
