@@ -375,6 +375,7 @@ footer { background: #16121f; color: #eeeaf7; padding: 90px 0 140px; overflow: h
 .work .proof { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
 .contact-side { display: grid; gap: 18px; align-content: start; }
 form.check { gap: 12px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sun) 70%, transparent); }
+#check .kicker .check-tag { margin-right: 8px; vertical-align: middle; }
 form.check h3 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0; }
 form.check p { margin: 0; color: var(--muted); }
 .check-tag { justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--sun); color: #16121f !important; }
