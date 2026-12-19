@@ -438,20 +438,20 @@ const quals = [
             struggle or drop out. My thesis was <i>Analysing the importance of features in determining
             student performance for higher education using different machine learning algorithms</i>.
           </p>
-          <figure class="info" aria-label="Thesis results: 4,424 student records over ten years, 35 factors narrowed to 26, six models compared, and the best model, Extra Trees, right 78.4% of the time.">
+          <figure class="info" aria-label="Thesis results: 4,424 student records from 2008 to 2018, 34 factors narrowed to 26, six models compared, and the best model, Extra Trees, right 78.4% of the time.">
             <span class="info-flow" aria-hidden="true"><i></i></span>
             <div class="info-step" data-info>
               <p class="info-k">1 · The data</p>
               <b class="info-n" data-count="4424">4,424</b>
               <p class="info-t">student records</p>
-              <div class="info-years" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i title={`Year ${i + 1}`}></i>)}</div>
-              <p class="info-s">across ten academic years</p>
+              <div class="info-years" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i></i>)}</div>
+              <p class="info-s">from 2008 to 2018</p>
             </div>
             <div class="info-step" data-info>
               <p class="info-k">2 · The factors</p>
-              <b class="info-n"><span data-count="26">26</span><small> of 35</small></b>
+              <b class="info-n"><span data-count="26">26</span><small> of 34</small></b>
               <p class="info-t">factors kept</p>
-              <div class="info-dots" aria-hidden="true">{Array.from({ length: 35 }, (_, i) => <i class={i < 26 ? 'on' : ''}></i>)}</div>
+              <div class="info-dots" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i class={i < 26 ? 'on' : ''}></i>)}</div>
               <p class="info-s">the ones that mattered most</p>
             </div>
             <div class="info-step" data-info>
@@ -475,7 +475,7 @@ const quals = [
             </div>
             <figcaption class="info-cap" data-info>
               <span class="info-pin" aria-hidden="true"></span>
-              Strongest warning sign: a student's <b>recent results</b>, not their background.
+              <span>Strongest warning sign: a student's <b>recent results</b>. Keeping fees up to date came second, and background details like age or nationality barely mattered.</span>
             </figcaption>
           </figure>
           <p class="takeaway" data-reveal>Help works best when it fits the person, and the same is true for a business.</p>
