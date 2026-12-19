@@ -2,12 +2,20 @@
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.tsx';
 
+// Contact details shown on the page. Leave a value empty to hide it.
+const contact = {
+  email: 'gurkcollectibles@gmail.com',
+  phone: '', // e.g. '0452 324 727'
+  abn: '53 572 749 891',
+};
+const telHref = 'tel:' + contact.phone.replace(/\s+/g, '').replace(/^0/, '+61');
+
 const title = 'Gurk Studio · Websites, data and apps for Clarence Valley businesses';
 const description =
   'Gurk Studio builds websites, data dashboards and small apps for small businesses in Grafton and the Clarence Valley, each one shaped to how that business really works.';
 
 // Structured data so search engines know this is a local service in Grafton.
-// No street address, phone or email yet: add them here once they're public.
+// Email and phone come from the contact block above. No street address is shown.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -18,6 +26,8 @@ const jsonLd = {
   logo: 'https://gurkstudio.com.au/brand/gurk-studio-favicon-512.png',
   image: 'https://gurkstudio.com.au/og-image.png',
   founder: { '@type': 'Person', name: 'Shasank Ghimire' },
+  ...(contact.email ? { email: contact.email } : {}),
+  ...(contact.phone ? { telephone: contact.phone } : {}),
   address: { '@type': 'PostalAddress', addressLocality: 'Grafton', addressRegion: 'NSW', postalCode: '2460', addressCountry: 'AU' },
   areaServed: [
     { '@type': 'City', name: 'Grafton, NSW' },
@@ -602,8 +612,8 @@ const quals = [
           </p>
           <p class="price-note" data-reveal><b>How pricing works:</b> {pricingNote}</p>
           <ul class="details" data-reveal>
-            <li><small>Email</small><span class="todo">Email address to be added</span></li>
-            <li><small>Phone</small><span class="todo">Phone number to be added</span></li>
+            {contact.email && <li><small>Email</small><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+            {contact.phone && <li><small>Phone</small><a href={telHref}>{contact.phone}</a></li>}
             <li><small>Where</small><span>Grafton and the Clarence Valley, NSW</span></li>
           </ul>
         </div>
@@ -665,7 +675,7 @@ const quals = [
       <img class="foot-logo" src="/brand/gurk-studio-lockup-dark.svg" alt="Gurk Studio" width="741" height="132" loading="lazy" />
       <p class="big">Built<br />to <em>fit.</em></p>
       <div class="foot">
-        <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au</span>
+        <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au{contact.abn && ` · ABN ${contact.abn}`}</span>
         <span><a href="/privacy/">Privacy</a> · Built by Gurk Studio</span>
       </div>
     </div>
