@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import KinrootFooter from '../../components/KinrootFooter.astro';
+
+const title = 'Delete a Kinroot account · Gurk Studio';
+const description = 'How to delete your Kinroot account and your household\u2019s data, in the app or by email.';
+const email = 'admin@gurkstudio.com.au';
+---
+<Base title={title} description={description}>
+  <main class="legal">
+    <div class="wrap">
+      <a class="back" href="/kinroot/">← Back to Kinroot</a>
+      <h1 class="display">Delete a Kinroot account</h1>
+      <p class="lead">Kinroot is made by Gurk Studio (Shasank Ghimire, Grafton, NSW). You can delete your Kinroot account and your household&rsquo;s data in two ways.</p>
+
+      <h2>In the app</h2>
+      <ol>
+        <li>Open Kinroot and go to <b>Me</b>.</li>
+        <li>Tap <b>Delete account</b> and confirm.</li>
+      </ol>
+
+      <h2>By email</h2>
+      <p>If you can&rsquo;t use the app, email <a href={`mailto:${email}?subject=Delete%20my%20Kinroot%20account`}>{email}</a> from the email address you sign in to Kinroot with, and ask us to delete your account. We need the request to come from that address so we know it&rsquo;s you. We&rsquo;ll reply to let you know when it&rsquo;s done.</p>
+
+      <h2>What gets deleted</h2>
+      <p>Deleting your account deletes your own data and removes you from your household:</p>
+      <ul>
+        <li>Your name and email address.</li>
+        <li>Your jobs, shifts, pay rates and income estimates.</li>
+        <li>Your own routines, events and workouts.</li>
+        <li>Your place in the household.</li>
+      </ul>
+      <p>If other adults share your household, the household stays for them. That includes shared items, such as shopping lists, and any kids or pets you added. Your name is removed from the shared items.</p>
+      <p>If you&rsquo;re the primary account holder, you can choose who takes over with <b>Make primary</b> before you delete your account. If you don&rsquo;t, Kinroot picks another adult with their own sign-in: first an adult who already has Full access, otherwise the adult who joined first. That person gets Full access.</p>
+      <p>If no other adult is left in the household, deleting your account deletes the whole household, including its kids and pets, any invite email addresses and everything in it. If a teen in the household has their own sign-in, the app warns you before it goes ahead.</p>
+      <p>Events from your phone&rsquo;s own calendar were never uploaded to us, so there&rsquo;s nothing of them to delete. They stay in your phone&rsquo;s calendar.</p>
+
+      <h2>When it&rsquo;s deleted</h2>
+      <p>If you delete your account in the app, your data is deleted straight away when you confirm. If you ask by email, we delete it within 30 days of checking that the request came from your sign-in address, and we&rsquo;ll email you once it&rsquo;s done.</p>
+      <p>Deleting your account can&rsquo;t be undone.</p>
+
+      <h2>Good to know</h2>
+      <ul>
+        <li>Uninstalling the app doesn&rsquo;t delete your account. Use the steps above.</li>
+        <li>If you paid for a plan through Google Play or the App Store, cancel the subscription there too. They keep their own payment records.</li>
+      </ul>
+      <p>For more about how Kinroot handles your information, see the <a href="/kinroot/privacy/">Kinroot privacy policy</a>.</p>
+    </div>
+  </main>
+  <KinrootFooter />
+</Base>

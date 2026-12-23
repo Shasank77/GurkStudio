@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.tsx';
+import KinrootArt from '../components/KinrootArt.astro';
 
 // Contact details shown on the page. Leave a value empty to hide it.
 const contact = {
@@ -217,6 +218,18 @@ const work = [
     text: 'Take a photo of a trading card and the app names it, estimates how well centred it is and shows its value in Australian dollars.',
     chips: ['React Native', 'Python', 'OpenCV'],
     art: 'scan',
+  },
+  {
+    name: 'Kinroot',
+    kind: 'Family life app',
+    status: 'Testing now',
+    problem: 'Shifts, kids\u2019 routines, birthdays and shopping lists all live in different places.',
+    result: 'One app for the household\u2019s week, with a morning brief to start the day.',
+    text: 'For busy households: work hours and income across several jobs, kids\u2019 and dependents\u2019 routines, family events and birthdays, shopping lists and fitness plans. Android first, web later.',
+    chips: ['React Native', 'Expo', 'Android', 'Supabase'],
+    link: '/kinroot/',
+    linkText: 'About Kinroot',
+    art: 'home',
   },
 ];
 
@@ -608,6 +621,11 @@ const quals = [
                   </svg>
                 </div>
               )}
+              {w.art === 'home' && (
+                <div class="art" style="background:#cbbdf7">
+                  <KinrootArt />
+                </div>
+              )}
               <div class="body">
                 <span class={w.live ? 'tag live' : 'tag'}>{w.status}</span>
                 <h3>{w.name}</h3>
@@ -619,7 +637,9 @@ const quals = [
                 {w.proof && <p class="proof"><span class="dot" aria-hidden="true"></span>{w.proof}{shopStat && <> · <b>{shopStat}</b></>}</p>}
                 <ul class="badges" aria-label="Built with">{w.chips.map((c) => <li>{c}</li>)}</ul>
                 {w.link && (
-                  <a class="more" href={w.link} target="_blank" rel="noopener">{w.linkText} →</a>
+                  w.link.startsWith('/')
+                    ? <a class="more" href={w.link}>{w.linkText} →</a>
+                    : <a class="more" href={w.link} target="_blank" rel="noopener">{w.linkText} →</a>
                 )}
               </div>
             </article>
@@ -691,7 +711,7 @@ const quals = [
       <p class="big">Built<br />to <em>fit.</em></p>
       <div class="foot">
         <span>© 2026 Gurk Studio · Grafton, NSW · gurkstudio.com.au{contact.abn && ` · ABN ${contact.abn}`}</span>
-        <span><a href="https://www.linkedin.com/in/shasank-ghimire-8856b159/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@GurkAnimated" target="_blank" rel="noopener">YouTube</a> · <a href="/privacy/">Privacy</a> · Built by Gurk Studio</span>
+        <span><a href="https://www.linkedin.com/in/shasank-ghimire-8856b159/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@GurkAnimated" target="_blank" rel="noopener">YouTube</a> · <a href="/privacy/">Privacy</a> · <a href="/kinroot/">Kinroot</a> · <a href="/kinroot/privacy/">Kinroot privacy</a> · <a href="/kinroot/delete-account/">Delete a Kinroot account</a> · Built by Gurk Studio</span>
       </div>
     </div>
   </footer>
