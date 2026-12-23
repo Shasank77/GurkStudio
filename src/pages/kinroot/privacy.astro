@@ -5,6 +5,7 @@ import KinrootFooter from '../../components/KinrootFooter.astro';
 const title = 'Kinroot privacy policy · Gurk Studio';
 const description = 'How the Kinroot app collects, stores and deletes your household\u2019s information, in plain English.';
 const effective = '1 January 2027';
+const updated = '24 December 2026';
 const email = 'hello@gurkstudio.com.au';
 ---
 <Base title={title} description={description}>
@@ -26,14 +27,32 @@ const email = 'hello@gurkstudio.com.au';
         <li><b>Your household:</b> the household members and dependents, such as kids and pets, that an adult adds.</li>
         <li><b>Invites:</b> if you invite someone to your household by email, we store that email address only so the invite appears when they sign in with it.</li>
         <li><b>Work and income:</b> your jobs, shifts, pay rates and the income estimates the app works out from them.</li>
-        <li><b>Family life:</b> routines, events, birthdays, shopping lists and workouts.</li>
+        <li><b>Family life:</b> routines, events, birthdays and shopping lists.</li>
+        <li><b>Tasks:</b> the tasks assigned to household members.</li>
+        <li><b>Health information:</b> what adults enter in My Health, and any active minutes added to a family challenge. See <a href="#health-information">Health information</a> below.</li>
+        <li><b>Reminder choices:</b> the choices you make about your reminders.</li>
       </ul>
+      <p>Your location (country), currency and tax details are saved only on your device.</p>
 
       <h2>Why we use it</h2>
       <p>We use this information only to run Kinroot for you: to show your household&rsquo;s week, estimate income, send the reminders you set up and put together your morning brief. We also use your email address to send you sign-in codes and to reply when you contact us.</p>
 
       <h2>Your phone&rsquo;s calendar</h2>
       <p>If you let Kinroot read your phone&rsquo;s own calendar, those events are shown on your device only. They are never uploaded to our servers. You can turn this off at any time in your phone&rsquo;s settings.</p>
+
+      <h2 id="health-information">Health information</h2>
+      <p>The Health tab has My Health, which is for adults, and family challenges. In My Health, adults can enter:</p>
+      <ul>
+        <li>Workouts.</li>
+        <li>A daily energy level: High, Steady or Low.</li>
+        <li>Daily habits, such as water, stretching and sleep.</li>
+        <li>A sleep window based on their shifts.</li>
+      </ul>
+      <p>My Health is private to each person. Other household members, including the primary account holder, can&rsquo;t see it.</p>
+      <p>With your permission, Kinroot can read your steps, sleep and active minutes from Apple Health or Android Health Connect. This data stays on your phone. It is not uploaded, sold or used for ads. The one exception to it staying on your phone is if you choose to share your active minutes in a family challenge. Then the number of minutes is uploaded so your household can see it.</p>
+      <p>You can turn off Kinroot&rsquo;s access to Apple Health or Health Connect at any time in your phone&rsquo;s settings.</p>
+      <p>Family challenges use active minutes only. You choose whether to share your own minutes with your household. There are no weight or calorie figures and no rankings.</p>
+      <p>Kinroot does not give medical advice. It does not store medicine records, medical records or Medicare numbers.</p>
 
       <h2>Where it&rsquo;s stored</h2>
       <p>Your household&rsquo;s information is stored with Supabase, in its Sydney region, in Australia.</p>
@@ -54,18 +73,18 @@ const email = 'hello@gurkstudio.com.au';
       <h2>Children and teens</h2>
       <p>Kinroot is made for adults. Children don&rsquo;t create accounts, and Kinroot doesn&rsquo;t ask a teen for their age. An adult can add kids and pets to the household as dependents.</p>
       <p>Each household has a primary account holder. They decide what every other person with a sign-in can see and do: everything shared in the household, or only their own items and the shopping list.</p>
-      <p>An adult in the household can invite a teenager to join with their own sign-in. A teen&rsquo;s access is set by the primary account holder. Kinroot keeps the teen&rsquo;s email for sign-in, the name, colour and birthday an adult entered, and what the teen adds themselves. Their own work log is private to them, and events from their phone&rsquo;s calendar stay on their phone.</p>
+      <p>An adult in the household can invite a teenager to join with their own sign-in. A teen&rsquo;s access is set by the primary account holder. Kinroot keeps the teen&rsquo;s email for sign-in, the name, colour and birthday an adult entered, and what the teen adds themselves. Their own work log is private to them, and events from their phone&rsquo;s calendar stay on their phone. Teens with their own sign-in can see family challenges in the Health tab, but not My Health.</p>
       <p>Before deleting their account, the primary account holder can choose who takes over with <b>Make primary</b>. If they don&rsquo;t, Kinroot picks another adult with their own sign-in: first an adult who already has Full access, otherwise the adult who joined first. That person gets Full access.</p>
 
       <h2>Payments</h2>
       <p>If Kinroot offers paid plans later, you&rsquo;ll pay through Google Play or the App Store. We never see or store your card details.</p>
 
       <h2>How long we keep it</h2>
-      <p>We keep your information while your account is open, so the app keeps working for your household. When you delete your account in the app, we delete your own data and your place in the household straight away. If you ask us by email, we do it within 30 days. The household, its shared items and any kids or pets you added stay for the other adults, with your name removed from shared items. When no other adult is left in a household after an account is deleted, we delete the whole household, including its kids and pets and any invite email addresses.</p>
+      <p>We keep your information while your account is open, so the app keeps working for your household. When you delete your account in the app, we delete your own data and your place in the household straight away. If you ask us by email, we do it within 30 days. Health information you entered in the app is deleted when your account is deleted. The household, its shared items and any kids or pets you added stay for the other adults, with your name removed from shared items. When no other adult is left in a household after an account is deleted, we delete the whole household, including its kids and pets and any invite email addresses.</p>
       <p>See <a href="/kinroot/delete-account/">how to delete a Kinroot account</a> for the steps and what gets deleted.</p>
 
       <h2>Your choices</h2>
-      <p>You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it. Email <a href={`mailto:${email}`}>{email}</a> from the address you sign in with, so we know the request comes from you. Many details can also be changed or removed in the app itself.</p>
+      <p>You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it. Email <a href={`mailto:${email}`}>{email}</a> from the address you sign in with, so we know the request comes from you. Many details can also be changed or removed in the app itself. If you delete your account, the health information you entered in the app is deleted too.</p>
 
       <h2>Complaints</h2>
       <p>If you&rsquo;re unhappy with how we&rsquo;ve handled your information, please email us first at <a href={`mailto:${email}`}>{email}</a> and we&rsquo;ll look into it.</p>
@@ -73,7 +92,7 @@ const email = 'hello@gurkstudio.com.au';
 
       <h2>Changes to this policy</h2>
       <p>This policy may change, for example when Kinroot adds features or comes to Google Play. When it does, we&rsquo;ll post the new version on this page and change the date below.</p>
-      <p>Effective {effective}.</p>
+      <p>Last updated {updated}. Effective {effective}.</p>
     </div>
   </main>
   <KinrootFooter />
