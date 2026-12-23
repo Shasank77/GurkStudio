@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import KinrootFooter from '../../components/KinrootFooter.astro';
+
+const title = 'Kinroot privacy policy · Gurk Studio';
+const description = 'How the Kinroot app collects, stores and deletes your household\u2019s information, in plain English.';
+const effective = '1 January 2027';
+const email = 'hello@gurkstudio.com.au';
+---
+<Base title={title} description={description}>
+  <main class="legal">
+    <div class="wrap">
+      <a class="back" href="/kinroot/">← Back to Kinroot</a>
+      <h1 class="display">Kinroot privacy policy</h1>
+      <p class="lead">This policy explains, in plain English, what the Kinroot app collects, why, where it&rsquo;s kept and how you can see, fix or delete it. It takes effect on {effective}.</p>
+
+      <h2>Who we are</h2>
+      <p>Kinroot is made by Shasank Ghimire, trading as Gurk Studio, in Grafton, NSW, Australia. When this policy says &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;, it means Gurk Studio.</p>
+      <p>For anything about your privacy, email <a href={`mailto:${email}`}>{email}</a>.</p>
+      <p>We follow the Australian Privacy Principles in the Privacy Act 1988 and the Google Play rules for user data.</p>
+
+      <h2>What we collect</h2>
+      <p>We only collect what you or the adults in your household put into the app:</p>
+      <ul>
+        <li><b>Your sign-in details:</b> your name and email address.</li>
+        <li><b>Your household:</b> the household members and dependents, such as kids and pets, that an adult adds.</li>
+        <li><b>Work and income:</b> your jobs, shifts, pay rates and the income estimates the app works out from them.</li>
+        <li><b>Family life:</b> routines, events, birthdays, shopping lists and workouts.</li>
+      </ul>
+
+      <h2>Why we use it</h2>
+      <p>We use this information only to run Kinroot for you: to show your household&rsquo;s week, estimate income, send the reminders you set up and put together your morning brief. We also use your email address to send you sign-in codes and to reply when you contact us.</p>
+
+      <h2>Your phone&rsquo;s calendar</h2>
+      <p>If you let Kinroot read your phone&rsquo;s own calendar, those events are shown on your device only. They are never uploaded to our servers. You can turn this off at any time in your phone&rsquo;s settings.</p>
+
+      <h2>Where it&rsquo;s stored</h2>
+      <p>Your household&rsquo;s information is stored with Supabase, in its Sydney region, in Australia.</p>
+      <p>Two other services help the app work:</p>
+      <ul>
+        <li><b>Resend</b> sends the sign-in codes to your email address, so it handles your email address and the code.</li>
+        <li><b>Expo</b> delivers push reminders to your phone, so it handles the reminder and a code that identifies your phone for notifications.</li>
+      </ul>
+      <p>Resend and Expo are companies based outside Australia, and they may handle this information outside Australia. We use them only to send sign-in codes and reminders.</p>
+
+      <h2>What we don&rsquo;t do</h2>
+      <ul>
+        <li>No ads.</li>
+        <li>We don&rsquo;t sell your data or share it for marketing.</li>
+        <li>We don&rsquo;t track you across other apps or websites.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>Kinroot is made for adults. Children don&rsquo;t create accounts or sign in. An adult can add a child as a dependent, and only the adult who added that child can see or delete the child&rsquo;s details.</p>
+
+      <h2>Payments</h2>
+      <p>If Kinroot offers paid plans later, you&rsquo;ll pay through Google Play or the App Store. We never see or store your card details.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep your information while your account is open, so the app keeps working for your household. When you delete your account, we delete your household&rsquo;s data. Some copies may stay in short-term backups for a limited time until those backups are replaced.</p>
+      <p>See <a href="/kinroot/delete-account/">how to delete a Kinroot account</a> for the steps and what gets deleted.</p>
+
+      <h2>Your choices</h2>
+      <p>You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it. Email <a href={`mailto:${email}`}>{email}</a> from the address you sign in with, so we know the request comes from you. Many details can also be changed or removed in the app itself.</p>
+
+      <h2>Complaints</h2>
+      <p>If you&rsquo;re unhappy with how we&rsquo;ve handled your information, please email us first at <a href={`mailto:${email}`}>{email}</a> and we&rsquo;ll look into it.</p>
+      <p>If you&rsquo;re still not happy with our answer, you can complain to the Office of the Australian Information Commissioner (OAIC) at <a href="https://www.oaic.gov.au/privacy/privacy-complaints" target="_blank" rel="noopener">oaic.gov.au</a> or on 1300 363 992.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>This policy may change, for example when Kinroot adds features or comes to Google Play. When it does, we&rsquo;ll post the new version on this page and change the date below.</p>
+      <p>Effective {effective}.</p>
+    </div>
+  </main>
+  <KinrootFooter />
+</Base>

@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import KinrootArt from '../../components/KinrootArt.astro';
+import KinrootFooter from '../../components/KinrootFooter.astro';
+
+const title = 'Kinroot · Gurk Studio';
+const description = 'Kinroot is a family life app for busy households: work hours and income, kids\u2019 routines, family events, shopping lists, fitness plans and a morning brief.';
+
+const features = [
+  { name: 'Work and income', text: 'Hours, shifts and pay across several jobs, with an estimate of what you\u2019ll earn.' },
+  { name: 'Routines', text: 'Daily routines for kids and other dependents in your care.' },
+  { name: 'Family events', text: 'Events and birthdays for the whole household in one place.' },
+  { name: 'Shopping lists', text: 'Lists the household can keep up to date.' },
+  { name: 'Fitness plans', text: 'Workouts and plans next to the rest of your week.' },
+  { name: 'Morning brief', text: 'A short summary of the day ahead each morning.' },
+];
+const chips = ['React Native', 'Expo', 'Android', 'Supabase'];
+---
+<Base title={title} description={description}>
+  <main class="legal app-page">
+    <div class="wrap">
+      <a class="back" href="/#work">← Back to Gurk Studio</a>
+      <article class="work">
+        <div class="art" style="background:#cbbdf7">
+          <KinrootArt />
+        </div>
+        <div class="body">
+          <span class="tag">Testing now</span>
+          <h1 class="display">Kinroot</h1>
+          <dl class="pr">
+            <div><dt>Problem</dt><dd>Shifts, kids&rsquo; routines, birthdays and shopping lists all live in different places.</dd></div>
+            <div><dt>Result so far</dt><dd>One app for the household&rsquo;s week, with a morning brief to start the day.</dd></div>
+          </dl>
+          <p><b>Family life app.</b> Kinroot is for busy households. It keeps the week in one place, so the adults in a family can see what&rsquo;s coming and who needs what.</p>
+          <ul class="badges" aria-label="Built with">{chips.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </article>
+
+      <h2>What it does</h2>
+      <ul class="feature-list">
+        {features.map((f) => <li><b>{f.name}:</b> {f.text}</li>)}
+      </ul>
+
+      <h2>Where it&rsquo;s up to</h2>
+      <p>Testing starts on 1 January 2027, on Android first. A web version will follow, and Kinroot will come to Google Play after testing.</p>
+
+      <h2>Privacy and your account</h2>
+      <p>No ads, no selling your data and no tracking across other apps.</p>
+      <ul>
+        <li><a href="/kinroot/privacy/">Kinroot privacy policy</a></li>
+        <li><a href="/kinroot/delete-account/">How to delete a Kinroot account</a></li>
+      </ul>
+    </div>
+  </main>
+  <KinrootFooter />
+</Base>

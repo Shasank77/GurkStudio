@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import KinrootFooter from '../../components/KinrootFooter.astro';
+
+const title = 'Delete a Kinroot account · Gurk Studio';
+const description = 'How to delete your Kinroot account and your household\u2019s data, in the app or by email.';
+const email = 'admin@gurkstudio.com.au';
+---
+<Base title={title} description={description}>
+  <main class="legal">
+    <div class="wrap">
+      <a class="back" href="/kinroot/">← Back to Kinroot</a>
+      <h1 class="display">Delete a Kinroot account</h1>
+      <p class="lead">Kinroot is made by Gurk Studio (Shasank Ghimire, Grafton, NSW). You can delete your Kinroot account and your household&rsquo;s data in two ways.</p>
+
+      <h2>In the app</h2>
+      <ol>
+        <li>Open Kinroot and go to <b>Me</b>.</li>
+        <li>Tap <b>Account</b>.</li>
+        <li>Tap <b>Delete account</b> and confirm.</li>
+      </ol>
+
+      <h2>By email</h2>
+      <p>If you can&rsquo;t use the app, email <a href={`mailto:${email}?subject=Delete%20my%20Kinroot%20account`}>{email}</a> from the email address you sign in to Kinroot with, and ask us to delete your account. We need the request to come from that address so we know it&rsquo;s you. We&rsquo;ll reply to let you know when it&rsquo;s done.</p>
+
+      <h2>What gets deleted</h2>
+      <p>Deleting your account deletes your household&rsquo;s data:</p>
+      <ul>
+        <li>Your name and email address.</li>
+        <li>The household members and dependents, such as kids and pets, added to your household.</li>
+        <li>Jobs, shifts, pay rates and income estimates.</li>
+        <li>Routines, events, birthdays, shopping lists and workouts.</li>
+      </ul>
+      <p>Events from your phone&rsquo;s own calendar were never uploaded to us, so there&rsquo;s nothing of them to delete. They stay in your phone&rsquo;s calendar.</p>
+
+      <h2>When it&rsquo;s deleted</h2>
+      <p>If you delete your account in the app, your account and household data are deleted when you confirm. If you ask by email, we delete them once we&rsquo;ve checked the request came from your sign-in address.</p>
+      <p>Some copies may stay in short-term backups for a limited time until those backups are replaced. Deleting your account can&rsquo;t be undone.</p>
+
+      <h2>Good to know</h2>
+      <ul>
+        <li>Uninstalling the app doesn&rsquo;t delete your account. Use the steps above.</li>
+        <li>If you paid for a plan through Google Play or the App Store, cancel the subscription there too. They keep their own payment records.</li>
+      </ul>
+      <p>For more about how Kinroot handles your information, see the <a href="/kinroot/privacy/">Kinroot privacy policy</a>.</p>
+    </div>
+  </main>
+  <KinrootFooter />
+</Base>

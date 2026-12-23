@@ -383,3 +383,16 @@ form.check p { margin: 0; color: var(--muted); }
 .quotes blockquote { margin: 0; padding: 20px 22px; border-radius: 20px; background: var(--card); }
 .quotes blockquote p { margin: 0 0 8px; font-size: 17px; }
 .quotes footer { font-size: 14px; color: var(--muted); }
+
+/* ---------- Kinroot app page ---------- */
+.app-page .work { margin-bottom: 8px; }
+.app-page .work h1 { font-size: clamp(32px, 5vw, 48px); margin: 0; }
+.app-page .work .art svg { transform: none; }
+@media (min-width: 760px) {
+  .app-page .work { flex-direction: row; }
+  .app-page .work .art { flex: 0 0 38%; aspect-ratio: auto; }
+}
+.app-page .feature-list li { margin-bottom: 6px; }
+.legal .work .badges li { color: var(--muted); }
+.app-page .badges { padding-left: 0; }
+.legal ol { list-style: decimal; padding-left: 22px; }
