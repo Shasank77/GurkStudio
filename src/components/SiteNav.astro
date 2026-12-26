@@ -1,0 +1,22 @@
+---
+// Floating menu. On inner pages the section links go back to the home page.
+import { telHref, contact } from '../data/site';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const at = home ? '' : '/';
+---
+<nav class="dock" aria-label="Main">
+  <a href={home ? '#top' : '/'} class="mark" aria-label={home ? 'Gurk Studio, back to top' : 'Gurk Studio, home'}>
+    <img class="mark-icon" src="/brand/gurk-studio-icon-gradient.svg" alt="" width="26" height="26" />
+    <img class="mark-word hide-sm" src="/brand/gurk-studio-wordmark-dark.svg" alt="" width="96" height="15" />
+  </a>
+  <a href={`${at}#services`}>Services</a>
+  <a href={`${at}#work`}>Work</a>
+  <a href={`${at}#about`} class="hide-sm">About</a>
+  {contact.phone && (
+    <a href={telHref} class="call only-sm" aria-label={`Call ${contact.phone}`}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v3a1.8 1.8 0 0 1-2 1.8A17.5 17.5 0 0 1 2.7 5 1.8 1.8 0 0 1 4.500 3h3a1.800 1.800 0 0 1 1.800 1.500c.1.900.350 1.800.650 2.600a1.800 1.800 0 0 1-.4 1.900L8.300 10.300a14.400 14.400 0 0 0 5.400 5.400l1.300-1.250a1.800 1.800 0 0 1 1.900-.4c.8.300 1.700.550 2.600.650a1.800 1.800 0 0 1 1.500 1.800z"/></svg>
+    </a>
+  )}
+  <a href={`${at}#contact`} class="cta" data-magnetic>Let's talk</a>
+</nav>

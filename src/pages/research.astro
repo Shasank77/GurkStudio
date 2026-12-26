@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+const facts = [
+  { n: '4,424', t: 'student records over ten academic years' },
+  { n: '6', t: 'machine learning models built and compared' },
+  { n: '26', t: 'factors kept as the ones that mattered most' },
+  { n: '78.4%', t: 'of predictions right with the best model' },
+];
+---
+<Base title="My research: predicting student performance with data · Gurk Studio" description="Shasank Ghimire's Master by Research compared six machine learning models on 4,424 student records, and what it means for small business data.">
+  <SiteNav />
+  <main class="page">
+    <div class="wrap">
+      <a class="back" href="/#about">← Gurk Studio</a>
+      <p class="kicker">My research</p>
+      <h1 class="display">Every student is different. So is every business.</h1>
+      <p class="lead">
+        For my Master by Research at Excelsia College in Sydney, I studied why university students struggle or
+        drop out. My thesis was <i>Analysing the importance of features in determining student performance for
+        higher education using different machine learning algorithms</i>.
+      </p>
+      <div class="night-card">
+        <div class="facts">
+          {facts.map((f) => <div class="fact"><b>{f.n}</b><span>{f.t}</span></div>)}
+        </div>
+      </div>
+      <section class="prose">
+        <h2 class="display">What I found</h2>
+        <p>The strongest warning sign was a student's recent results, not their background. Fewer, better-chosen factors did the job for less cost, and one plan for everyone misses the people who need help most.</p>
+        <h2 class="display">What it means for your business</h2>
+        <p>Help works best when it fits the person, and the same is true for a business. I start with the numbers you already keep, find the few that matter, and leave the rest out.</p>
+        <p><a href="/demo/sales-dashboard/">Try a sample sales dashboard</a> or <a href="/services/dashboards/">read about dashboards and reports</a>.</p>
+      </section>
+    </div>
+  </main>
+  <SiteFooter />
+</Base>
