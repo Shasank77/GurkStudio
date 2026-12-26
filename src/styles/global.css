@@ -468,3 +468,12 @@ label small { font-weight: 400; color: var(--muted); }
   .work .art svg { width: auto !important; height: 82%; max-height: 150px; }
 }
 @media (max-width: 520px) { .seg { display: flex; flex-wrap: nowrap; } .seg button { flex: 1 1 auto; padding: 0 8px; font-size: 14px; } }
+
+/* Sample sites on the home page */
+.samples { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.samples a { display: grid; gap: 2px; text-decoration: none; }
+.samples img { width: 100%; height: auto; border-radius: 18px; margin-bottom: 12px; box-shadow: 0 0 0 1px var(--line); transition: transform .25s; }
+.samples a:hover img { transform: translateY(-4px); }
+.samples b { font-family: var(--display); font-weight: 600; font-size: 18px; }
+.samples b + span { color: var(--muted); }
+.samples + .demo-card { margin-top: 36px; }

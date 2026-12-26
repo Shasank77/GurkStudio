@@ -1,0 +1,142 @@
+---
+import SampleLayout from '../../samples/SampleLayout.astro';
+import DeckScene from '../../samples/DeckScene.astro';
+import '@fontsource-variable/archivo/wdth.css';
+import '../../samples/tradie.css';
+const shows = [
+  'A call button that is always in reach on a phone',
+  'Past jobs as a before and after people can drag',
+  'A quote form that takes photos and the details you need',
+  'Clear answers on where you work and what you don\u2019t do',
+];
+const jobs = [
+  { h: 'New decks', p: 'Hardwood, treated pine or composite, built to suit the block.' },
+  { h: 'Repairs', p: 'Loose boards, rot, wobbly rails and tired stairs.' },
+  { h: 'Pergolas', p: 'Shade over the deck you have, or part of a new one.' },
+  { h: 'Sand and oil', p: 'Bring a grey deck back without replacing it.' },
+];
+const towns = ['Grafton', 'South Grafton', 'Junction Hill', 'Ulmarra', 'Maclean', 'Yamba', 'Iluka', 'Coutts Crossing'];
+const call = 'On your site, this calls you.';
+---
+<SampleLayout title="Your Deck Co: sample tradie website · Gurk Studio" description="A sample website for a deck builder, with a before and after slider and a photo quote form. Not a real business." shows={shows} themeColor="#0f2740">
+  <div class="deck">
+    <header class="top">
+      <a class="logo" href="#home">Your Deck Co</a>
+      <nav aria-label="Deck builder"><a href="#jobs">Jobs</a><a href="#area">Where I work</a><a href="#quote">Quote</a></nav>
+      <button class="ring" type="button" data-sample={call}>Call now</button>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <h1>Decks that last</h1>
+        <div class="ba" id="ba">
+          <DeckScene after />
+          <div class="before"><DeckScene /></div>
+          <span class="tag l">Before</span><span class="tag r">After</span>
+          <span class="line" aria-hidden="true"><i>↔</i></span>
+          <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Drag to compare before and after" />
+        </div>
+        <div class="intro">
+          <p>I build and fix decks and pergolas around Grafton and the Clarence. Send a few photos and I'll tell you what it needs.</p>
+          <div class="acts"><a class="go" href="#quote">Get a quote</a><button class="alt" type="button" data-sample={call}>Call now</button></div>
+        </div>
+      </section>
+
+      <section class="jobs" id="jobs">
+        <h2>What I do</h2>
+        <ul>{jobs.map((j) => <li><h3>{j.h}</h3><p>{j.p}</p></li>)}</ul>
+        <p class="not"><b>Not my thing:</b> fencing, roofing and full renovations. I can point you to someone who does.</p>
+      </section>
+
+      <section class="area" id="area">
+        <div>
+          <h2>Where I work</h2>
+          <p>Up to an hour from Grafton. Tap your town.</p>
+          <div class="towns" role="group" aria-label="Towns">{towns.map((t) => <button type="button" data-town={t} aria-pressed="false">{t}</button>)}<button type="button" data-town="" aria-pressed="false">Somewhere else</button></div>
+          <p class="answer" id="answer" role="status"></p>
+        </div>
+        <dl>
+          <div><dt>Licence</dt><dd>Your number here</dd></div>
+          <div><dt>Insurance</dt><dd>Your cover here</dd></div>
+          <div><dt>Reviews</dt><dd>Your best Google review here</dd></div>
+        </dl>
+      </section>
+
+      <section class="quote" id="quote">
+        <div>
+          <h2>Get a quote</h2>
+          <p>Photos save us both a trip. Three is plenty: the whole deck, the worst part, and how I'd get to it.</p>
+        </div>
+        <form id="q" novalidate>
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div class="pick">{['New deck', 'Repair', 'Pergola', 'Sand and oil'].map((n, i) => <label><input type="radio" name="job" value={n} checked={i === 0} /><span>{n}</span></label>)}</div>
+          </fieldset>
+          <label class="size">Rough size: <output id="size-out">20 m²</output>
+            <input type="range" id="size" min="5" max="80" step="5" value="20" /></label>
+          <div>
+            <label class="drop" for="photos"><b>Add photos</b><span>They stay on your device in this sample</span></label>
+            <input type="file" id="photos" accept="image/*" multiple />
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div class="two">
+            <label>Name<input id="n" autocomplete="off" /></label>
+            <label>Phone<input id="p" type="tel" autocomplete="off" /></label>
+          </div>
+          <label>Town<input id="t" autocomplete="off" /></label>
+          <button class="go" type="submit">Send for a quote</button>
+          <p class="done" id="done" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <button class="float" type="button" data-sample={call}>Call now</button>
+  </div>
+</SampleLayout>
+<script>
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const range = $<HTMLInputElement>('ba-range');
+  const slide = () => $('ba').style.setProperty('--at', `${range.value}%`);
+  range.addEventListener('input', slide);
+  slide();
+
+  document.querySelectorAll<HTMLButtonElement>('[data-town]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-town]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const town = b.dataset.town!;
+    $('answer').textContent = town ? `Yes, I work in ${town}.` : 'Ask me. If it is a bigger job, I may travel.';
+    if (town) $<HTMLInputElement>('t').value = town;
+  }));
+
+  const size = $<HTMLInputElement>('size');
+  size.addEventListener('input', () => { $('size-out').textContent = `${size.value} m²`; });
+
+  // Photos are previewed on the visitor's own device and never uploaded.
+  let photos: { url: string; name: string }[] = [];
+  function drawPhotos() {
+    $('thumbs').replaceChildren(...photos.map((f) => {
+      const fig = document.createElement('figure'), img = document.createElement('img'), x = document.createElement('button');
+      img.src = f.url;
+      img.alt = f.name;
+      x.type = 'button';
+      x.textContent = '×';
+      x.setAttribute('aria-label', `Remove ${f.name}`);
+      x.addEventListener('click', () => { URL.revokeObjectURL(f.url); photos = photos.filter((p) => p !== f); drawPhotos(); });
+      fig.append(img, x);
+      return fig;
+    }));
+  }
+  const input = $<HTMLInputElement>('photos');
+  input.addEventListener('change', () => {
+    const room = 6 - photos.length;
+    photos.push(...[...(input.files ?? [])].filter((f) => f.type.startsWith('image/')).slice(0, room).map((f) => ({ url: URL.createObjectURL(f), name: f.name })));
+    input.value = '';
+    drawPhotos();
+  });
+
+  $('q').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const missing = (['n', 'p'] as const).find((id) => !$<HTMLInputElement>(id).value.trim());
+    if (missing) { $('done').textContent = missing === 'n' ? 'Add your name.' : 'Add a phone number.'; $(missing).focus(); return; }
+    const job = document.querySelector<HTMLInputElement>('input[name="job"]:checked')!.value.toLowerCase();
+    const n = photos.length;
+    $('done').textContent = `Thanks, ${$<HTMLInputElement>('n').value.trim()}. On a real site, your ${job} request (${size.value} m²${n ? `, ${n} photo${n > 1 ? 's' : ''}` : ''}) would now be on the builder's phone. This is a sample, so nothing was sent.`;
+  });
+</script>

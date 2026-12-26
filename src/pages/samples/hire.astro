@@ -1,0 +1,135 @@
+---
+import SampleLayout from '../../samples/SampleLayout.astro';
+import HireArt from '../../samples/HireArt.astro';
+import '@fontsource-variable/bricolage-grotesque';
+import '../../samples/hire.css';
+import { gear } from '../../samples/hire-gear';
+const shows = [
+  'Pick dates first, so people only see what is free',
+  'Prices worked out for them, with a weekly rate',
+  'A deposit instead of a phone call to hold a booking',
+  'Stock and bookings could run from a spreadsheet you keep',
+];
+---
+<SampleLayout title="Your Hire Co: sample hire website · Gurk Studio" description="A sample hire website where people pick dates, see what is free and book with a deposit. Not a real business." shows={shows} themeColor="#f7c600">
+  <div class="hire">
+    <header class="top"><a class="logo" href="#home">Your Hire Co</a><button class="ring" type="button" data-sample="On your site, this calls the shop.">Call the shop</button></header>
+    <main id="home">
+      <section class="hero">
+        <h1>Hire it for the weekend. Bring it back Monday.</h1>
+        <form class="dates" id="dates" aria-label="Choose your dates">
+          <label>Pick up<input type="date" id="from" required /></label>
+          <label>Bring back<input type="date" id="to" required /></label>
+          <p id="span" role="status"></p>
+        </form>
+      </section>
+      <section class="gear" id="gear">
+        <div class="bar">
+          <div class="cats" role="group" aria-label="Type of gear">{['All', 'Building', 'Garden', 'Party'].map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}</div>
+          <p id="count" role="status"></p>
+        </div>
+        <ul class="list">
+          {gear.map((g) => (
+            <li data-id={g.id} data-type={g.types.join(' ')}>
+              <div class="art"><HireArt id={g.id} /></div>
+              <h2>{g.name}</h2>
+              <p>{g.note}</p>
+              <p class="rate"><b>${g.day}</b> a day, <b>${g.week}</b> a week</p>
+              <p class="cost" data-cost></p>
+              <button type="button" class="add" aria-pressed="false" data-add>Add<span class="sr"> {g.name}</span></button>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="how">
+        <h2>What to bring</h2>
+        <ul><li>Your driver licence</li><li>A card for the balance</li><li>A towbar with a 50 mm ball, if you're taking a trailer</li></ul>
+      </section>
+    </main>
+    <form class="tray" id="tray" novalidate hidden>
+      <div><b id="t-items"></b><span id="t-dates"></span></div>
+      <div class="sum"><span>Total <b id="t-total"></b></span><span>Pay now <b id="t-dep"></b></span></div>
+      <button type="submit">Book with deposit</button>
+    </form>
+    <p class="done" id="done" role="status" tabindex="-1"></p>
+  </div>
+</SampleLayout>
+<script>
+  import { gear, costFor } from '../../samples/hire-gear';
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const DAY = 86400000;
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const parse = (s: string) => new Date(`${s}T00:00:00Z`);
+  const nice = (d: Date) => d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  // Today in Grafton, then the next Friday to Monday as a starting point.
+  const today = parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date()));
+  const friday = new Date(today.getTime() + (((5 - today.getUTCDay() + 7) % 7) || 7) * DAY);
+  const from = $<HTMLInputElement>('from'), to = $<HTMLInputElement>('to');
+  from.min = iso(today);
+  from.value = iso(friday);
+  to.value = iso(new Date(friday.getTime() + 3 * DAY));
+  const picked = new Set<string>();
+  let cat = 'All';
+
+  // Made-up bookings: some gear is out on the weekend shown first.
+  const busy: Record<string, [number, number]> = { mixer: [1, 4], marquee: [8, 10], generator: [-5, -2] };
+  const isFree = (id: string, a: Date, b: Date) => {
+    const r = busy[id];
+    if (!r) return true;
+    const s = friday.getTime() + r[0] * DAY, e = friday.getTime() + r[1] * DAY;
+    return b.getTime() < s || a.getTime() > e;
+  };
+  function draw() {
+    to.min = from.value || iso(today);
+    if (from.value && to.value && to.value < from.value) to.value = from.value;
+    const ok = !!from.value && !!to.value && from.value >= from.min;
+    const a = parse(from.value || iso(friday)), b = parse(to.value || from.value || iso(friday));
+    const days = Math.max(1, Math.round((b.getTime() - a.getTime()) / DAY));
+    $('span').textContent = ok ? `${days} day${days > 1 ? 's' : ''}` : 'Choose both dates';
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('[data-id]').forEach((li) => {
+      const g = gear.find((x) => x.id === li.dataset.id)!;
+      const free = isFree(g.id, a, b);
+      if (!free || !ok) picked.delete(g.id);
+      li.hidden = cat !== 'All' && !li.dataset.type!.split(' ').includes(cat);
+      li.classList.toggle('out', !free);
+      if (!li.hidden && free) shown++;
+      li.querySelector('[data-cost]')!.textContent = !ok ? '' : free ? `$${costFor(g, days)} for ${days} day${days > 1 ? 's' : ''}` : 'Booked on these dates';
+      const add = li.querySelector<HTMLButtonElement>('[data-add]')!;
+      add.disabled = !free || !ok;
+      add.setAttribute('aria-pressed', String(picked.has(g.id)));
+      add.firstChild!.textContent = picked.has(g.id) ? 'Added' : 'Add';
+    });
+    $('count').textContent = ok ? `${shown} free for your dates` : '';
+    const items = gear.filter((g) => picked.has(g.id));
+    const total = items.reduce((t, g) => t + costFor(g, days), 0);
+    $('tray').hidden = !items.length;
+    $('t-items').textContent = items.map((g) => g.name).join(', ');
+    $('t-dates').textContent = `${nice(a)} to ${nice(b)}`;
+    $('t-total').textContent = `$${total}`;
+    $('t-dep').textContent = `$${Math.ceil(total * 0.2)}`;
+  }
+  [from, to].forEach((i) => i.addEventListener('change', () => { $('done').textContent = ''; draw(); }));
+  $('dates').addEventListener('submit', (e) => e.preventDefault());
+  document.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.addEventListener('click', () => {
+    cat = b.dataset.cat!;
+    document.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    draw();
+  }));
+  document.querySelectorAll<HTMLElement>('[data-id]').forEach((li) => li.querySelector('[data-add]')!.addEventListener('click', () => {
+    const id = li.dataset.id!;
+    if (picked.has(id)) picked.delete(id); else picked.add(id);
+    $('done').textContent = '';
+    draw();
+  }));
+  $('tray').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const dep = $('t-dep').textContent;
+    const when = $('t-dates').textContent;
+    picked.clear();
+    draw();
+    $('done').textContent = `On a real site, the customer would now pay the ${dep} deposit by card and the gear would be held for ${when}. This is a sample, so nothing was booked or charged.`;
+    $('done').focus();
+  });
+  draw();
+</script>

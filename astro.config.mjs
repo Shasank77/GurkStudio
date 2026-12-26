@@ -6,7 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://gurkstudio.com.au',
-  integrations: [react(), sitemap()],
+  // The sample sites are made-up businesses, so they stay out of the sitemap and search.
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/samples/') })],
   vite: { plugins: [tailwindcss()] },
   build: { inlineStylesheets: 'auto' },
 });

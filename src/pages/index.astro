@@ -6,7 +6,7 @@ import ProjectArt from '../components/ProjectArt.astro';
 import ShopShots from '../components/ShopShots.astro';
 import { art } from '../data/art';
 import { contact, telHref, smsHref, links } from '../data/site';
-import { services, audiences } from '../data/pages';
+import { services, audiences, samples } from '../data/pages';
 
 const title = 'Web design in Grafton and the Clarence Valley · Gurk Studio';
 const description =
@@ -136,7 +136,7 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
           <p class="who-h">Who I help</p>
           <ul class="who-list">
             {audiences.map((a) => <li><a href={`/for/${a.slug}/`}>{a.name} <span aria-hidden="true">→</span></a></li>)}
-            <li>Shops and makers</li><li>Hire businesses</li><li>Farms and market stalls</li>
+            <li><a href="/samples/hire/">Hire businesses <span aria-hidden="true">→</span></a></li><li>Shops and makers</li><li>Farms and market stalls</li>
           </ul>
         </div>
         <div class="svc-list">
@@ -201,6 +201,19 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
             </div>
           </div>
         </article>
+        <h3 class="sub" data-reveal>Sample sites to try</h3>
+        <p class="lead" data-reveal>Made-up businesses, working pages. Order a coffee, drag the deck or book a trailer.</p>
+        <ul class="samples">
+          {samples.map((s) => (
+            <li data-reveal>
+              <a href={`/samples/${s.slug}/`}>
+                <img src={`/images/sample-${s.slug}.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" />
+                <b>{s.name} <span aria-hidden="true">→</span></b>
+                <span>{s.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <a class="demo-card" href="/demo/sales-dashboard/" data-reveal>
           <span class="demo-bars" aria-hidden="true">{[48, 40, 52, 58, 74, 100, 82].map((h) => <i style={`height:${h}%`}></i>)}</span>
           <span><b>Try a sample dashboard</b><span>A café's week on one screen, with made-up sales. Pick a week and have a poke around.</span></span>
