@@ -1,7 +1,8 @@
 // Gurk Studio site: serves the built site in ./dist and handles the
 // contact form at POST /api/contact by emailing the message to CONTACT_TO.
+// Visitors to www.gurkstudio.com.au are sent to the same page without the www.
 
-const MAX = { name: 100, business: 120, email: 200, need: 80, message: 4000 };
+const MAX = { name: 100, business: 120, email: 200, need: 80, phone: 40, reach: 20, heard: 60, message: 4000 };
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -16,8 +17,15 @@ async function handleContact(request, env) {
 
   // Only accept posts from our own pages.
   const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== new URL(request.url).host) {
+  if (origin && (!URL.canParse(origin) || new URL(origin).host !== new URL(request.url).host)) {
     return json({ ok: false, error: "origin" }, 403);
+  }
+
+  // At most 5 messages a minute from one address. Skipped if the limiter isn't set up.
+  if (env.CONTACT_LIMIT) {
+    const key = request.headers.get("cf-connecting-ip") || "unknown";
+    const { success } = await env.CONTACT_LIMIT.limit({ key });
+    if (!success) return json({ ok: false, error: "too_many" }, 429);
   }
 
   let data;
@@ -34,6 +42,9 @@ async function handleContact(request, env) {
   const business = clean(data.business, MAX.business);
   const email = clean(data.email, MAX.email);
   const need = clean(data.need, MAX.need);
+  const phone = clean(data.phone, MAX.phone);
+  const reach = clean(data.reach, MAX.reach);
+  const heard = clean(data.heard, MAX.heard);
   const message = String(data.message ?? "").trim().slice(0, MAX.message);
 
   if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
@@ -51,7 +62,10 @@ async function handleContact(request, env) {
     `Name: ${name}`,
     `Business: ${business || "-"}`,
     `Email: ${email}`,
+    `Phone: ${phone || "-"}`,
+    `Best way to reach them: ${reach || "-"}`,
     `Looking for: ${need || "-"}`,
+    `Heard about me: ${heard || "-"}`,
     ``,
     message || "(no message)",
   ].join("\n");
@@ -76,6 +90,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/contact") return handleContact(request, env);
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4);
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     return env.ASSETS.fetch(request);
   },
 };

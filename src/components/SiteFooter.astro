@@ -1,0 +1,46 @@
+---
+import { contact, links } from '../data/site';
+import { services, audiences } from '../data/pages';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+---
+<footer>
+  <div class="wrap">
+    <img class="foot-logo" src="/brand/gurk-studio-lockup-dark.svg" alt="Gurk Studio" width="741" height="132" loading="lazy" />
+    {home && <p class="big">Built<br />to <em>fit.</em></p>}
+    <div class="foot-cols">
+      <div>
+        <h2>Services</h2>
+        <ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Who I help</h2>
+        <ul>{audiences.map((a) => <li><a href={`/for/${a.slug}/`}>{a.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Have a look</h2>
+        <ul>
+          <li><a href="/work/gurk-collectibles/">Gurk Collectibles case study</a></li>
+          <li><a href="/demo/sales-dashboard/">Sample dashboard</a></li>
+          <li><a href="/research/">My research</a></li>
+          <li><a href="/articles/website-or-facebook/">Website or Facebook?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href={links.gurkAnimation} target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="/kinroot/">Kinroot app</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot">
+      <span>© 2026 Gurk Studio · Grafton, NSW{contact.abn && ` · ABN ${contact.abn}`}</span>
+      {home && (
+        <button type="button" class="foot-motion" role="switch" aria-checked="true" data-lite-toggle>Animations: <b data-lite-label>on</b></button>
+      )}
+    </div>
+  </div>
+</footer>

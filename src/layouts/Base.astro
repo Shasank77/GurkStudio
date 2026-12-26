@@ -3,8 +3,8 @@ import '@fontsource-variable/unbounded';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 
-interface Props { title: string; description: string; jsonLd?: Record<string, unknown> }
-const { title, description, jsonLd } = Astro.props;
+interface Props { title: string; description: string; jsonLd?: Record<string, unknown>; noindex?: boolean }
+const { title, description, jsonLd, noindex = false } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
 ---
@@ -15,7 +15,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Gurk Studio" />
     <meta property="og:locale" content="en_AU" />

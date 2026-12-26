@@ -1,0 +1,39 @@
+---
+// Small drawings for the apps that don't have public screenshots yet.
+import KinrootArt from './KinrootArt.astro';
+interface Props { art: string }
+const { art } = Astro.props;
+---
+  {art === 'ludo' && (
+    <div class="art" style="background:#2d2347">
+      <svg viewBox="0 0 170 170" aria-hidden="true" style="width:56%">
+        <rect width="170" height="170" rx="16" fill="#f3eefe"/>
+        <rect x="8" y="8" width="62" height="62" rx="10" fill="#a68bf5"/>
+        <rect x="100" y="8" width="62" height="62" rx="10" fill="#ffc845"/>
+        <rect x="8" y="100" width="62" height="62" rx="10" fill="#ffc845"/>
+        <rect x="100" y="100" width="62" height="62" rx="10" fill="#a68bf5"/>
+        <path d="M85 70 100 85 85 100 70 85z" fill="#6a3fd0"/>
+        {[[39, 39], [131, 39], [39, 131], [131, 131]].map(([x, y]) => (
+          <circle cx={x} cy={y} r="14" fill="#f3eefe"/>
+        ))}
+        {[[39, 39], [131, 131]].map(([x, y]) => <circle cx={x} cy={y} r="7" fill="#16121f"/>)}
+        {[[131, 39], [39, 131]].map(([x, y]) => <circle cx={x} cy={y} r="7" fill="#6a3fd0"/>)}
+      </svg>
+    </div>
+  )}
+  {art === 'scan' && (
+    <div class="art" style="background:#ffc845">
+      <svg viewBox="0 0 170 190" aria-hidden="true" style="width:50%">
+        <rect x="20" y="4" width="130" height="182" rx="20" fill="#16121f"/>
+        <rect x="30" y="16" width="110" height="158" rx="12" fill="#f3eefe"/>
+        <rect x="48" y="34" width="74" height="104" rx="6" fill="#6a3fd0"/>
+        <rect x="56" y="42" width="58" height="44" rx="3" fill="#cbbdf7"/>
+        <path d="M52 30v112M118 30v112M44 38h82M44 134h82" stroke="#ffc845" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="52" y="148" width="66" height="16" rx="8" fill="#16121f"/>
+        <text x="85" y="160" text-anchor="middle" font-size="10" font-family="sans-serif" font-weight="700" fill="#ffc845">55 / 45</text>
+      </svg>
+    </div>
+  )}
+{art === 'home' && (
+  <div class="art" style="background:#cbbdf7"><KinrootArt /></div>
+)}
