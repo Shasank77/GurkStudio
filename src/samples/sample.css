@@ -1,0 +1,28 @@
+/* Shared by the sample sites: a small reset and the Gurk Studio notices. */
+@import '@fontsource-variable/inter';
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { display: block; }
+.gs-bar, .gs-end, .gs-toast { font-family: "Inter Variable", system-ui, sans-serif; }
+.gs-bar { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 8px max(20px, calc((100vw - 1160px) / 2)); background: #1c1530; color: #eeeaf7; font-size: 14px; }
+.gs-bar a { color: #ffc845; font-weight: 600; text-decoration: none; padding: 8px 0; white-space: nowrap; }
+.gs-end { background: #1c1530; color: #eeeaf7; padding: 64px 20px 72px; font-size: 17px; line-height: 1.6; }
+.gs-in { max-width: 1160px; margin: 0 auto; display: grid; gap: 36px; }
+@media (min-width: 860px) { .gs-in { grid-template-columns: 1.2fr 1fr; gap: 72px; } }
+.gs-end h2 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 12px; }
+.gs-end h3 { font-size: 16px; color: #ffc845; margin-bottom: 10px; }
+.gs-end p { color: #c6bddc; }
+.gs-end li { padding: 9px 0; border-top: 1px solid #3a2f58; }
+.gs-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
+.gs-btns a { color: #eeeaf7; }
+.gs-btns .gs-btn { background: #ffc845; color: #16121f; font-weight: 600; text-decoration: none; padding: 14px 22px; border-radius: 999px; }
+.gs-toast { position: fixed; left: 50%; bottom: 20px; z-index: 50; transform: translate(-50%, 160%); width: max-content; max-width: calc(100vw - 32px); background: #1c1530; color: #fff; padding: 14px 20px; border-radius: 14px; font-size: 15px; box-shadow: 0 10px 40px rgb(0 0 0 / .35); transition: transform .25s; visibility: hidden; }
+.gs-toast.on { transform: translate(-50%, 0); visibility: visible; }
+@media (max-width: 560px) { .gs-long { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gs-toast { transition: none; } }

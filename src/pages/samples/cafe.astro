@@ -1,0 +1,216 @@
+---
+import SampleLayout from '../../samples/SampleLayout.astro';
+import '@fontsource-variable/gabarito';
+import '../../samples/cafe.css';
+const shows = [
+  'A menu in real text, so Google and phones can read it',
+  'Open or closed, worked out from the time right now',
+  'Filters for vegetarian, vegan and gluten free',
+  'Order ahead with a pick-up time and a running total',
+];
+const hours = [
+  ['Monday to Friday', '6:30 am to 2:30 pm'],
+  ['Saturday', '7:00 am to 2:00 pm'],
+  ['Sunday', '7:30 am to 1:00 pm'],
+];
+---
+<SampleLayout title="Your Café: sample café website · Gurk Studio" description="A sample café website with a menu, opening hours and order ahead. Not a real business." shows={shows} themeColor="#bfe0ee">
+  <div class="cafe">
+    <header class="top">
+      <a class="logo" href="#home">Your Café</a>
+      <nav aria-label="Café"><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="words">
+          <p class="open" id="open"><i></i><span>Hours below</span></p>
+          <h1>Good coffee, and eggs all day.</h1>
+          <p class="sub">Breakfast, lunch and cake on the main street. Eat in, or order ahead and skip the queue.</p>
+          <p class="acts"><a class="go" href="#menu">See the menu</a><a class="alt" href="#visit">Find us</a></p>
+        </div>
+        <svg class="table" viewBox="0 0 560 500" role="img" aria-label="A café table from above, with eggs on toast, a flat white and a slice of cake">
+          <g transform="translate(232 252)">
+            <circle r="196" fill="#fff"/><circle r="158" fill="#f1f6f8"/>
+            <g transform="rotate(-14)">
+              <rect x="-112" y="-92" width="150" height="150" rx="34" fill="#c9793a"/><rect x="-101" y="-81" width="128" height="128" rx="26" fill="#f0c078"/>
+              <rect x="-38" y="-46" width="150" height="150" rx="34" fill="#c9793a"/><rect x="-27" y="-35" width="128" height="128" rx="26" fill="#f0c078"/>
+              <path d="M-92-22c-8-40 34-66 66-52 34 14 40 54 14 74-28 22-72 18-80-22z" fill="#fff"/><circle cx="-46" cy="-30" r="22" fill="#ffb21c"/><circle cx="-53" cy="-37" r="6" fill="#ffe08a"/>
+              <path d="M-14 42c-6-38 38-60 70-40 32 18 30 62-2 74-32 12-62 0-68-34z" fill="#fff"/><circle cx="36" cy="38" r="22" fill="#ffb21c"/><circle cx="29" cy="31" r="6" fill="#ffe08a"/>
+            </g>
+            <g fill="#d8412f"><circle cx="-82" cy="92" r="21"/><circle cx="-42" cy="116" r="18"/><circle cx="-108" cy="54" r="16"/></g>
+            <g fill="#fff" opacity=".45"><circle cx="-88" cy="85" r="5"/><circle cx="-47" cy="110" r="4.500"/><circle cx="-112" cy="49" r="4"/></g>
+            <g fill="#3d8b52"><path d="M66-112c26-22 56-10 58 14-26 14-48 10-58-14z"/><path d="M98-80c32-8 52 12 46 36-28 2-46-12-46-36z"/><path d="M52-98c-2-30 20-46 40-38 0 26-14 42-40 38z"/></g>
+          </g>
+          <g transform="translate(462 116)">
+            <circle r="88" fill="#1d2b3a"/><circle r="76" fill="#27394c"/>
+            <rect x="48" y="-13" width="56" height="26" rx="13" fill="#d8412f" transform="rotate(38)"/>
+            <circle r="60" fill="#d8412f"/><circle r="50" fill="#a8683a"/>
+            <path d="M0 34C-34 12-32-22-12-24-4-25 0-16 0-12 0-16 4-25 12-24 32-22 34 12 0 34z" fill="#fbead2"/><path d="M0 20C-18 6-17-10-7-11-2-11 0-6 0-4 0-6 2-11 7-11 17-10 18 6 0 20z" fill="#a8683a"/>
+          </g>
+          <g transform="translate(462 388) rotate(12)">
+            <circle r="84" fill="#ffd05c"/><circle r="66" fill="#ffdc85"/>
+            <path d="M-46 34 0-52 46 34z" fill="#7a4326" stroke="#7a4326" stroke-width="10" stroke-linejoin="round"/><path d="M-30 25 0-32 30 25z" fill="#fff3e3" stroke="#fff3e3" stroke-width="8" stroke-linejoin="round"/>
+            <circle cy="6" r="11" fill="#d8412f"/>
+          </g>
+        </svg>
+      </section>
+
+      <section class="menu" id="menu">
+        <div class="menu-head">
+          <h2>Menu</h2>
+          <div class="chips" role="group" aria-label="Show only">
+            <button type="button" data-diet="v" aria-pressed="false">Vegetarian</button>
+            <button type="button" data-diet="vg" aria-pressed="false">Vegan</button>
+            <button type="button" data-diet="gf" aria-pressed="false">Gluten free</button>
+          </div>
+        </div>
+        <div class="menu-grid">
+          <div id="list"></div>
+          <form class="order" id="order" novalidate>
+            <h3>Order ahead</h3>
+            <p id="empty">Tap + next to anything on the menu.</p>
+            <ul id="basket"></ul>
+            <div id="checkout" hidden>
+              <p class="total"><span>Total</span><b id="total"></b></p>
+              <label>Pick up at<select id="time"></select></label>
+              <label>Your name<input id="who" autocomplete="off" /></label>
+              <button class="go" type="submit">Place order</button>
+            </div>
+            <p class="done" id="done" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="visit" id="visit">
+        <div>
+          <h2>Visit</h2>
+          <p class="addr">1 Your Street<br />Grafton NSW 2460</p>
+          <p class="acts">
+            <button class="go" type="button" data-sample="On your site, this opens directions in the customer's maps app.">Get directions</button>
+            <button class="alt" type="button" data-sample="On your site, this calls the café.">Call us</button>
+          </p>
+        </div>
+        <dl>{hours.map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}<div><dt>Public holidays</dt><dd>Check here first</dd></div></dl>
+      </section>
+    </main>
+    <a class="peek" id="peek" href="#order" hidden></a>
+  </div>
+</SampleLayout>
+<script>
+  type Item = { id: string; name: string; note: string; price: number; diet: string[] };
+  const MENU: { name: string; items: Item[] }[] = [
+    { name: 'Breakfast, all day', items: [
+      { id: 'eggs', name: 'Eggs on toast', note: 'Two eggs your way, sourdough, roast tomato', price: 15, diet: ['v'] },
+      { id: 'avo', name: 'Avocado on toast', note: 'Lime, seeds and chilli on sourdough', price: 17, diet: ['v', 'vg'] },
+      { id: 'roll', name: 'Bacon and egg roll', note: 'Relish or barbecue sauce', price: 12, diet: [] },
+      { id: 'bowl', name: 'Coconut chia bowl', note: 'Mango, passionfruit and toasted coconut', price: 14, diet: ['v', 'vg', 'gf'] },
+    ] },
+    { name: 'Lunch', items: [
+      { id: 'toastie', name: 'Ham and cheese toastie', note: 'With pickles', price: 11, diet: [] },
+      { id: 'salad', name: 'Roast pumpkin salad', note: 'Feta, rocket and pepitas', price: 18, diet: ['v', 'gf'] },
+      { id: 'burger', name: 'Chicken burger', note: 'Slaw and chips', price: 21, diet: [] },
+    ] },
+    { name: 'Coffee and cake', items: [
+      { id: 'flat', name: 'Flat white', note: 'Oat or soy at no extra cost', price: 5, diet: ['v', 'gf'] },
+      { id: 'iced', name: 'Iced long black', note: '', price: 6, diet: ['v', 'vg', 'gf'] },
+      { id: 'choc', name: 'Flourless chocolate cake', note: 'With cream', price: 8, diet: ['v', 'gf'] },
+      { id: 'scone', name: 'Scones', note: 'Two, with jam and cream', price: 9, diet: ['v'] },
+    ] },
+  ];
+  const LABEL: Record<string, string> = { v: 'V', vg: 'VG', gf: 'GF' };
+  const FULL: Record<string, string> = { v: 'vegetarian', vg: 'vegan', gf: 'gluten free' };
+  const all = MENU.flatMap((s) => s.items);
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const make = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const wants = new Set<string>();
+  const basket = new Map<string, number>();
+
+  function drawMenu() {
+    const shown = MENU.map((s) => ({ ...s, items: s.items.filter((i) => [...wants].every((d) => i.diet.includes(d))) })).filter((s) => s.items.length);
+    $('list').replaceChildren(...shown.map((s) => {
+      const sec = make('section');
+      sec.append(make('h3', '', s.name));
+      const ul = make('ul');
+      s.items.forEach((i) => {
+        const li = make('li'), text = make('div'), name = make('p', 'name', i.name);
+        i.diet.forEach((d) => { const t = make('abbr', '', LABEL[d]); t.title = FULL[d]; name.append(' ', t); });
+        text.append(name);
+        if (i.note) text.append(make('p', 'note', i.note));
+        const add = make('button', 'add', '+') as HTMLButtonElement;
+        add.type = 'button';
+        add.setAttribute('aria-label', `Add ${i.name}`);
+        add.addEventListener('click', () => change(i.id, 1));
+        li.append(text, make('b', '', `$${i.price}`), add);
+        ul.append(li);
+      });
+      sec.append(ul);
+      return sec;
+    }));
+  }
+  function change(id: string, by: number) {
+    const n = (basket.get(id) ?? 0) + by;
+    if (n > 0) basket.set(id, n); else basket.delete(id);
+    $('done').textContent = '';
+    drawBasket();
+  }
+  function drawBasket() {
+    $('basket').replaceChildren(...[...basket].map(([id, n]) => {
+      const i = all.find((x) => x.id === id)!;
+      const li = make('li');
+      const less = make('button', '', '−') as HTMLButtonElement, more = make('button', '', '+') as HTMLButtonElement;
+      less.type = more.type = 'button';
+      less.setAttribute('aria-label', `One less ${i.name}`);
+      more.setAttribute('aria-label', `One more ${i.name}`);
+      less.addEventListener('click', () => change(id, -1));
+      more.addEventListener('click', () => change(id, 1));
+      const qty = make('span', 'qty');
+      qty.append(less, make('b', '', String(n)), more);
+      li.append(make('span', '', i.name), qty, make('b', '', `$${i.price * n}`));
+      return li;
+    }));
+    $('empty').hidden = basket.size > 0;
+    $('checkout').hidden = basket.size === 0;
+    const total = [...basket].reduce((t, [id, n]) => t + all.find((x) => x.id === id)!.price * n, 0);
+    const count = [...basket.values()].reduce((a, b) => a + b, 0);
+    $('total').textContent = `$${total}`;
+    // On phones the order sits below the menu, so a bar shows it is filling up.
+    $('peek').hidden = count === 0;
+    $('peek').textContent = `See your order: ${count} item${count === 1 ? '' : 's'}, $${total}`;
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-diet]').forEach((b) => b.addEventListener('click', () => {
+    const d = b.dataset.diet!;
+    if (wants.has(d)) wants.delete(d); else wants.add(d);
+    b.setAttribute('aria-pressed', String(wants.has(d)));
+    drawMenu();
+  }));
+
+  // Open or closed, in Grafton time whatever the visitor's own clock says. Minutes since midnight, Sunday first.
+  const OPEN = [[450, 780], ...Array(5).fill([390, 870]), [420, 840]] as [number, number][];
+  const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', weekday: 'long', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+  const day = DAY.indexOf(parts.weekday), now = Number(parts.hour) * 60 + Number(parts.minute);
+  const clock = (m: number) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  const [from, to] = OPEN[day];
+  const isOpen = now >= from && now < to;
+  const next = now < from ? day : (day + 1) % 7;
+  $('open').classList.toggle('yes', isOpen);
+  $('open').querySelector('span')!.textContent = isOpen ? `Open now until ${clock(to)}` : `Closed now. Opens ${next === day ? 'today' : 'tomorrow'} at ${clock(OPEN[next][0])}`;
+
+  // Pick-up times: every 15 minutes, from 20 minutes away or from opening time.
+  const orderDay = now + 20 < to - 15 ? day : (day + 1) % 7;
+  const [o, c] = OPEN[orderDay];
+  let t = orderDay === day ? Math.max(o + 15, Math.ceil((now + 20) / 15) * 15) : o + 15;
+  for (let n = 0; t <= c - 15 && n < 12; t += 15, n++) $('time').append(new Option(`${orderDay === day ? 'Today' : 'Tomorrow'}, ${clock(t)}`));
+
+  $('order').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const who = $<HTMLInputElement>('who').value.trim();
+    if (!who) { $('done').textContent = 'Add a name for the order.'; $('who').focus(); return; }
+    const when = $<HTMLSelectElement>('time').value;
+    basket.clear();
+    drawBasket();
+    $('done').textContent = `Thanks, ${who}. On a real site your order would now be in the kitchen, ready ${when.replace(/^T/, 't')}. This is a sample, so nothing was sent.`;
+  });
+  new IntersectionObserver((e) => $('peek').classList.toggle('away', e[0].isIntersecting)).observe($('order'));
+  drawMenu();
+</script>
