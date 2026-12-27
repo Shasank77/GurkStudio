@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import KinrootFooter from '../../components/KinrootFooter.astro';
+import { KINROOT_EMAIL as email } from '../../data/kinroot';
 
 const title = 'Delete a Kinroot account · Gurk Studio';
 const description = 'How to delete your Kinroot account and your household\u2019s data, in the app or by email.';
-const email = 'admin@gurkstudio.com.au';
 ---
 <Base title={title} description={description}>
   <main class="legal">
@@ -15,19 +15,23 @@ const email = 'admin@gurkstudio.com.au';
 
       <h2>In the app</h2>
       <ol>
-        <li>Open Kinroot and go to <b>Me</b>.</li>
+        <li>Open Kinroot, go to <b>Me</b> and tap <b>Sign-in and account</b>.</li>
         <li>Tap <b>Delete account</b> and confirm.</li>
       </ol>
 
       <h2>By email</h2>
       <p>If you can&rsquo;t use the app, email <a href={`mailto:${email}?subject=Delete%20my%20Kinroot%20account`}>{email}</a> from the email address you sign in to Kinroot with, and ask us to delete your account. We need the request to come from that address so we know it&rsquo;s you. We&rsquo;ll reply to let you know when it&rsquo;s done.</p>
 
+      <h2 id="health">Delete only your health data</h2>
+      <p>You can keep your account and delete just this part. Open <b>Health</b>, tap <b>Turn off and delete my health data</b> and confirm. Your workouts, energy, habits and sleep settings are deleted for good, and so are minutes your phone added to a family challenge. Minutes you typed into a challenge yourself stay until you remove them there or delete your account.</p>
+
       <h2>What gets deleted</h2>
       <p>Deleting your account deletes your own data and removes you from your household:</p>
       <ul>
         <li>Your name and email address.</li>
         <li>Your jobs, shifts, pay rates and income estimates.</li>
-        <li>Your own routines, events and workouts.</li>
+        <li>Your own routines and events.</li>
+        <li>Your health data: workouts, energy, habits, sleep settings and family challenge minutes.</li>
         <li>Your place in the household.</li>
       </ul>
       <p>If other adults share your household, the household stays for them. That includes shared items, such as shopping lists, and any kids or pets you added. Your name is removed from the shared items.</p>
