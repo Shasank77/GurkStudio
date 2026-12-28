@@ -167,7 +167,7 @@ $$('[data-lite-toggle]').forEach((b) =>
     if (next) {
       ScrollTrigger.getAll().forEach((t) => t.kill());
       gsap.killTweensOf('*');
-      gsap.set('[data-reveal],[data-intro],.hero h1 .ln > span,.words .w,.svc,.skill,.work,.wd > span,.diff,.big .ch,.photo,.work .art svg', { clearProps: 'all' });
+      gsap.set('[data-reveal],[data-intro],.hero h1 .ln > span,.words .w,.svc,.skill,.work,.wd > span,.diff,.big .ch,.photo,.work .art svg,.info-step,.info-flow i,.info-years i,.info-dots i,.info-models i,.info-ring .bar,.info-cap,.info-pin', { clearProps: 'all' });
     }
     syncLiteButtons();
   }),
@@ -331,6 +331,25 @@ if (!isLite()) {
       onUpdate: () => { el.textContent = o.v.toLocaleString('en-AU', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suffix; },
     });
   });
+
+  // Research infographic: flow line, year bars, factor dots, model chips and the result ring
+  {
+    const info = document.querySelector<HTMLElement>('.info');
+    if (info) {
+      $$('[data-info]').forEach((el) => el.removeAttribute('data-reveal'));
+      const tl = gsap.timeline({ scrollTrigger: { trigger: info, start: 'top 80%', once: true } });
+      tl.from('.info-step', { y: 40, opacity: 0, duration: 0.7, stagger: 0.18, ease: 'power3.out' }, 0)
+        .from('.info-flow i', { scaleX: 0, duration: 1.6, ease: 'power2.inOut' }, 0.2)
+        .from('.info-years i', { scaleY: 0, duration: 0.5, stagger: 0.05, ease: 'back.out(2)' }, 0.4)
+        .from('.info-dots i', { scale: 0, duration: 0.3, stagger: { each: 0.02, from: 'start' }, ease: 'back.out(3)' }, 0.6)
+        .from('.info-dots i:not(.on)', { opacity: 0, duration: 0.4 }, 1.4)
+        .from('.info-models i', { y: 12, opacity: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' }, 0.9)
+        .from('.info-models i.win', { scale: 0.6, duration: 0.6, ease: 'elastic.out(1, 0.5)' }, 1.5)
+        .fromTo('.info-ring .bar', { strokeDasharray: '0 100' }, { strokeDasharray: '78.4 100', duration: 1.6, ease: 'power2.out' }, 1.2)
+        .from('.info-cap', { y: 20, opacity: 0, duration: 0.6, ease: 'power3.out' }, 2);
+      gsap.to('.info-pin', { boxShadow: '0 0 0 10px rgba(255,200,69,0)', duration: 1.4, repeat: -1, ease: 'power1.out', delay: 2.4 });
+    }
+  }
 
   // Service cards stack and tilt as the next one slides over (wide screens)
   ScrollTrigger.matchMedia({

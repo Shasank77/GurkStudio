@@ -182,7 +182,13 @@ const shopStat = '';
 
 const pricingNote = 'Fixed quotes after a free 20-minute chat. No surprises.';
 
-const approachLine = 'Every student is different. So is every business.';
+const bizUses = [
+  { h: 'Spot who might not come back', p: 'From your own sales or booking records, see which customers or regulars are drifting away while there is still time to win them back.' },
+  { h: 'Track only what matters', p: 'Find the two or three numbers that really move your business, and stop collecting the rest.' },
+  { h: 'See it at a glance', p: 'A simple dashboard or one-page report like the one above, so you can read your week in seconds.' },
+];
+
+const approachLine = 'Messy data in. Clear answers out.';
 
 const work = [
   {
@@ -315,7 +321,7 @@ const quals = [
       <img class="mark-word hide-sm" src="/brand/gurk-studio-wordmark-dark.svg" alt="" width="96" height="15" />
     </a>
     <a href="#about">About</a>
-    <a href="#research" class="hide-sm">Research</a>
+    <a href="#research" class="hide-sm">Data</a>
     <a href="#services" class="hide-sm">Services</a>
     <a href="#work">Work</a>
     <a href="#contact" class="cta" data-magnetic>Let's talk</a>
@@ -446,27 +452,62 @@ const quals = [
     <section id="research" class="block night" data-formation="5" data-scene="1">
       <div class="wrap">
         <div class="approach-copy">
-          <p class="kicker" data-reveal>My research</p>
+          <p class="kicker" data-reveal>Data skills, on show</p>
           <p class="words" data-words>
             {approachLine.split(' ').map((w) => <span class="w">{w}</span>)}
           </p>
           <p class="lead" data-reveal>
-            For my Master by Research at Excelsia College in Sydney, I studied why university students
-            struggle or drop out. My thesis was <i>Analysing the importance of features in determining
-            student performance for higher education using different machine learning algorithms</i>.
+            Preparing data, picking what matters, building and testing models, and showing the answer
+            so anyone can read it in seconds. Here are all four on one of my own projects.
           </p>
-          <div class="facts">
-            <div class="fact" data-reveal><b data-count="4424">4,424</b><span>student records over ten academic years</span></div>
-            <div class="fact" data-reveal><b data-count="6">6</b><span>machine learning models built and compared</span></div>
-            <div class="fact" data-reveal><b data-count="26">26</b><span>factors that mattered most, out of 35</span></div>
-            <div class="fact" data-reveal><b data-count="78.4" data-dec="1">78.4%</b><span>of predictions right with the best model</span></div>
+          <figure class="info" aria-label="Data skills on one project: 4,424 records over ten years, 34 factors narrowed to the 26 that mattered, six models tested, and the best one right 78.4% of the time at spotting who needed help.">
+            <span class="info-flow" aria-hidden="true"><i></i></span>
+            <div class="info-step" data-info>
+              <p class="info-k">1 · Prepare the data</p>
+              <b class="info-n" data-count="4424">4,424</b>
+              <p class="info-t">records</p>
+              <div class="info-years" aria-hidden="true">{Array.from({ length: 10 }, () => <i></i>)}</div>
+              <p class="info-s">ten years of history</p>
+            </div>
+            <div class="info-step" data-info>
+              <p class="info-k">2 · Pick what matters</p>
+              <b class="info-n"><span data-count="26">26</span><small> of 34</small></b>
+              <p class="info-t">factors kept</p>
+              <div class="info-dots" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i class={i < 26 ? 'on' : ''}></i>)}</div>
+              <p class="info-s">only the ones that mattered</p>
+            </div>
+            <div class="info-step" data-info>
+              <p class="info-k">3 · Build and test models</p>
+              <b class="info-n" data-count="6">6</b>
+              <p class="info-t">models compared</p>
+              <div class="info-models" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i class={i === 5 ? 'win' : ''}>{i === 5 ? 'Best one kept' : ''}</i>)}</div>
+              <p class="info-s">the best one wins</p>
+            </div>
+            <div class="info-step info-result" data-info>
+              <p class="info-k">4 · Show the answer</p>
+              <div class="info-ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="track" cx="60" cy="60" r="52" />
+                  <circle class="bar" cx="60" cy="60" r="52" pathLength="100" style="--p:78.4" />
+                </svg>
+                <b class="info-n" data-count="78.4" data-dec="1">78.4%</b>
+              </div>
+              <p class="info-t">right</p>
+              <p class="info-s">at spotting who needed help</p>
+            </div>
+            <figcaption class="info-cap" data-info>
+              <span class="info-pin" aria-hidden="true"></span>
+              <span>Biggest warning sign: <b>recent results</b>. Background details barely mattered, so there was less to collect.</span>
+            </figcaption>
+          </figure>
+          <h3 class="sub" data-reveal>What that means for your business</h3>
+          <div class="biz">
+            {bizUses.map((u) => (
+              <article class="biz-card" data-reveal><h4>{u.h}</h4><p>{u.p}</p></article>
+            ))}
           </div>
+          <p class="credit" data-reveal><span class="proof">Proof of work</span> Master by Research, Excelsia College, Sydney. Machine learning on 4,424 student records.</p>
           <p class="takeaway" data-reveal>Help works best when it fits the person, and the same is true for a business.</p>
-          <p class="lead" data-reveal>
-            The strongest warning sign was a student's recent results, not their background, and fewer,
-            better-chosen factors did the job for less cost. One plan for everyone misses the people who
-            need help most.
-          </p>
           <h3 class="sub" data-reveal>How that shapes my work with you</h3>
           <div class="steps-wrap"><span class="steps-line" aria-hidden="true"></span><ol class="steps">
             {steps.map((s) => (
