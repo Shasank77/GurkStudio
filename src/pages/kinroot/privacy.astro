@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import KinrootFooter from '../../components/KinrootFooter.astro';
+import { KINROOT_EMAIL as email } from '../../data/kinroot';
 
 const title = 'Kinroot privacy policy · Gurk Studio';
-const description = 'How the Kinroot app collects, stores and deletes your household\u2019s information, in plain English.';
-const effective = '1 January 2027';
-const email = 'hello@gurkstudio.com.au';
+const description = 'What Kinroot collects, who in your household can see it, where it\u2019s kept in Australia and how to delete it, including your health data.';
+const effective = '28 December 2026';
 ---
 <Base title={title} description={description}>
   <main class="legal">
@@ -14,23 +14,51 @@ const email = 'hello@gurkstudio.com.au';
       <h1 class="display">Kinroot privacy policy</h1>
       <p class="lead">This policy explains, in plain English, what the Kinroot app collects, why, where it&rsquo;s kept and how you can see, fix or delete it. It takes effect on {effective}.</p>
 
+      <h2>At a glance</h2>
+      <ul>
+        <li>Your household&rsquo;s information is stored in Sydney, Australia.</li>
+        <li>Other adults in your household can&rsquo;t see your jobs, pay, tax estimate or health details.</li>
+        <li>No ads, no selling your data and no tracking across other apps or websites.</li>
+        <li>You can delete your health data, or your whole account, in the app.</li>
+      </ul>
+
       <h2>Who we are</h2>
       <p>Kinroot is made by Shasank Ghimire, trading as Gurk Studio, in Grafton, NSW, Australia. When this policy says &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;, it means Gurk Studio.</p>
       <p>For anything about your privacy, email <a href={`mailto:${email}`}>{email}</a>.</p>
       <p>We follow the Australian Privacy Principles in the Privacy Act 1988 and the Google Play rules for user data.</p>
 
       <h2>What we collect</h2>
-      <p>We only collect what you or the adults in your household put into the app:</p>
+      <p>We only collect what you or the adults in your household put into the app, and what it needs to reach you:</p>
       <ul>
         <li><b>Your sign-in details:</b> your name and email address.</li>
-        <li><b>Your household:</b> the household members and dependents, such as kids and pets, that an adult adds.</li>
+        <li><b>Your household:</b> the household members and dependents, such as kids and pets, that an adult adds, and the household&rsquo;s country, state and time zone, which set the public holidays.</li>
         <li><b>Invites:</b> if you invite someone to your household by email, we store that email address only so the invite appears when they sign in with it.</li>
         <li><b>Work and income:</b> your jobs, shifts, pay rates and the income estimates the app works out from them.</li>
-        <li><b>Family life:</b> routines, events, birthdays, shopping lists and workouts.</li>
+        <li><b>Family life:</b> routines, events, activities, tasks, birthdays and shopping lists.</li>
+        <li><b>Health, only if you turn it on:</b> workouts, a daily energy check, habits, your usual bedtime and sleep length, and any exercise minutes you add to a family challenge.</li>
+        <li><b>Notifications, in the phone apps:</b> a code that identifies your phone, if you allow them.</li>
       </ul>
 
       <h2>Why we use it</h2>
       <p>We use this information only to run Kinroot for you: to show your household&rsquo;s week, estimate income, send the reminders you set up and put together your morning brief. We also use your email address to send you sign-in codes and to reply when you contact us.</p>
+
+      <h2 id="who-sees-what">Who in your household sees what</h2>
+      <p>Our database checks who you are each time the app asks for something, and only hands over what you&rsquo;re allowed to see. This is called row-level security. It means these limits hold even if someone gets around the app.</p>
+      <ul>
+        <li><b>Only you:</b> your jobs, pay rates, shifts, income and tax estimates, and your health details. Nobody else in the household can see them, including the primary account holder.</li>
+        <li><b>Work times:</b> the primary account holder chooses who can see when people are working. They see the times only, not the job or the pay.</li>
+        <li><b>Days off together:</b> people who can see work times or the calendar can see the dates you&rsquo;ve marked as time off.</li>
+        <li><b>Shared family items:</b> events, activities, routines, tasks and shopping. The primary account holder sets what each person can view or edit.</li>
+        <li><b>Family challenges:</b> exercise minutes you add to a challenge can be seen by the household.</li>
+      </ul>
+
+      <h2 id="health">Health information</h2>
+      <p>Health information is sensitive, so nothing is saved until you turn on My Health, and only adults can use it. We use it only to show you workout times, a sleep window around your shifts and your own habits. Kinroot gives general ideas, not medical advice.</p>
+      <p>When the phone apps are out, you&rsquo;ll be able to let Kinroot read steps, sleep and active minutes from Apple Health or Health Connect. They stay on your phone, unless you choose to add your active minutes to a family challenge.</p>
+      <p>To delete it, open <b>Health</b> and tap <b>Turn off and delete my health data</b>. See <a href="/kinroot/delete-account/#health">what that deletes</a>.</p>
+
+      <h2>Tax details</h2>
+      <p>Your currency, deductions and other tax details are kept on your device, not on our servers.</p>
 
       <h2>Your phone&rsquo;s calendar</h2>
       <p>If you let Kinroot read your phone&rsquo;s own calendar, those events are shown on your device only. They are never uploaded to our servers. You can turn this off at any time in your phone&rsquo;s settings.</p>
@@ -40,9 +68,10 @@ const email = 'hello@gurkstudio.com.au';
       <p>Two other services help the app work:</p>
       <ul>
         <li><b>Resend</b> sends the sign-in codes to your email address, so it handles your email address and the code.</li>
-        <li><b>Expo</b> delivers push reminders to your phone, so it handles the reminder and a code that identifies your phone for notifications.</li>
+        <li><b>Expo</b> hosts the web version. When the phone apps are out, it will also deliver push reminders, so it will handle the reminder and a code that identifies your phone for notifications. Apple or Google then passes the reminder to your phone.</li>
       </ul>
-      <p>Resend and Expo&rsquo;s push notification service are both based in the United States, so this information may be handled in the United States. We use them only to send sign-in codes and reminders.</p>
+      <p>Resend and Expo&rsquo;s push notification service are both based in the United States, so this information may be handled in the United States. We use them only to run Kinroot, send sign-in codes and send reminders.</p>
+      <p>Information is encrypted while it travels between your device and these services.</p>
 
       <h2>What we don&rsquo;t do</h2>
       <ul>
@@ -53,9 +82,20 @@ const email = 'hello@gurkstudio.com.au';
 
       <h2>Children and teens</h2>
       <p>Kinroot is made for adults. Children don&rsquo;t create accounts, and Kinroot doesn&rsquo;t ask a teen for their age. An adult can add kids and pets to the household as dependents.</p>
-      <p>Each household has a primary account holder. They decide what every other person with a sign-in can see and do: everything shared in the household, or only their own items and the shopping list.</p>
+      <p>Each household has a primary account holder. They decide what every other person with a sign-in can see and do with the shared items, area by area. Nobody can use this to see someone else&rsquo;s pay or health details.</p>
       <p>An adult in the household can invite a teenager to join with their own sign-in. A teen&rsquo;s access is set by the primary account holder. Kinroot keeps the teen&rsquo;s email for sign-in, the name, colour and birthday an adult entered, and what the teen adds themselves. Their own work log is private to them, and events from their phone&rsquo;s calendar stay on their phone.</p>
       <p>Before deleting their account, the primary account holder can choose who takes over with <b>Make primary</b>. If they don&rsquo;t, Kinroot picks another adult with their own sign-in: first an adult who already has Full access, otherwise the adult who joined first. That person gets Full access.</p>
+
+      <h2 id="data-safety">Data safety summary</h2>
+      <p>These are the answers we&rsquo;ll give Google Play and the App Store when Kinroot is listed there.</p>
+      <ul>
+        <li><b>Collected and linked to you:</b> name, email address and account ID; pay and shift details; health and fitness entries; calendar events you type in; tasks, routines, lists and notes; and a phone notification code once notifications are on.</li>
+        <li><b>Used for:</b> running the app and your account. Nothing is used for advertising or tracking.</li>
+        <li><b>Shared with other companies for their own use:</b> nothing.</li>
+        <li><b>Optional:</b> everything except your name, email address and account ID.</li>
+        <li><b>Not collected:</b> phone calendar events, steps and sleep read from your phone, tax details and precise location.</li>
+        <li><b>Deletion:</b> in the app, or by email.</li>
+      </ul>
 
       <h2>Payments</h2>
       <p>If Kinroot offers paid plans later, you&rsquo;ll pay through Google Play or the App Store. We never see or store your card details.</p>
