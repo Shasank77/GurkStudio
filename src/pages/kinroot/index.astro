@@ -1,4 +1,5 @@
 ---
+import Arrow from '../../components/Arrow.astro';
 import Base from '../../layouts/Base.astro';
 import KinrootArt from '../../components/KinrootArt.astro';
 import KinrootFooter from '../../components/KinrootFooter.astro';
@@ -31,7 +32,7 @@ const chips = ['React Native', 'Expo', 'Android', 'Supabase'];
 <Base title={title} description={description} jsonLd={jsonLd}>
   <main class="legal app-page">
     <div class="wrap">
-      <a class="back" href="/#work">← Back to Gurk Studio</a>
+      <a class="back" href="/#work"><Arrow back /> Back to Gurk Studio</a>
       <article class="work">
         <div class="art" style="background:#cbbdf7">
           <KinrootArt />
@@ -44,7 +45,7 @@ const chips = ['React Native', 'Expo', 'Android', 'Supabase'];
             <div><dt>Result so far</dt><dd>One app for the household&rsquo;s week, with a morning brief to start the day.</dd></div>
           </dl>
           <p><b>Family life app.</b> Kinroot is for busy households. It keeps the week in one place, so the adults in a family can see what&rsquo;s coming and who needs what.</p>
-          <p><a class="more" href={KINROOT_APP_URL}>Open the web preview →</a></p>
+          <p><a class="more" href={KINROOT_APP_URL}>Open the web preview</a></p>
           <ul class="badges" aria-label="Built with">{chips.map((c) => <li>{c}</li>)}</ul>
         </div>
       </article>

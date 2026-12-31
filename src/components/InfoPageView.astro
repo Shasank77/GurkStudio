@@ -1,5 +1,6 @@
 ---
 // Shared layout for the service pages and the business pages.
+import Arrow from './Arrow.astro';
 import Base from '../layouts/Base.astro';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -20,14 +21,13 @@ const jsonLd = isService ? {
   <SiteNav />
   <main class="page">
     <div class="wrap">
-      <a class="back" href="/">← Gurk Studio</a>
+      <p class="crumbs"><a class="back" href="/"><Arrow back /> Gurk Studio</a><span>{page.name}</span></p>
       <header class="page-top">
         <div>
-          <p class="kicker">{page.name}</p>
           <h1 class="display">{page.heading}</h1>
           <p class="lead">{page.lead}</p>
           <div class="s-btns">
-            <a class="btn btn-sun" href="/#contact">Tell me about your business <span aria-hidden="true">→</span></a>
+            <a class="btn btn-sun" href="/#contact">Tell me about your business</a>
             <a class="btn btn-ghost" href="/#check">Get a free check</a>
           </div>
         </div>
@@ -48,7 +48,7 @@ const jsonLd = isService ? {
         </div>
         <aside class="callout">
           <p>{page.proof.text}</p>
-          <a class="more" href={page.proof.href}>{page.proof.link} →</a>
+          <a class="more" href={page.proof.href}>{page.proof.link}</a>
         </aside>
       </section>
 

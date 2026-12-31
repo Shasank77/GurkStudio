@@ -1,4 +1,5 @@
 ---
+import Arrow from '../../components/Arrow.astro';
 import Base from '../../layouts/Base.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -15,8 +16,7 @@ const jsonLd = {
   <SiteNav />
   <main class="page">
     <div class="wrap">
-      <a class="back" href="/">← Gurk Studio</a>
-      <p class="kicker">A two-minute read</p>
+      <p class="crumbs"><a class="back" href="/"><Arrow back /> Gurk Studio</a><span>A two-minute read</span></p>
       <h1 class="display">{title}</h1>
       <article class="prose">
         <p class="lead">Not always. If your regulars already find you and you're as busy as you want to be, Facebook may be enough. A website starts to pay off when new people are looking for you.</p>

@@ -1,4 +1,5 @@
 ---
+import Arrow from '../components/Arrow.astro';
 import Base from '../layouts/Base.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -104,10 +105,8 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
       <div class="wrap">
         <div class="meta" data-intro>
           <span class="meta-brand"><img class="meta-logo" src="/brand/gurk-studio-icon-gradient.svg" alt="" width="38" height="38" /><b>Gurk Studio</b></span>
-          <span class="status"><span class="dot" aria-hidden="true"></span><b>Open for local projects</b></span>
-          <span class="hide-sm">Replies within 1 business day</span>
         </div>
-        <div class="hero-grid t-purple">
+        <div class="hero-grid">
           <div class="s-copy">
             <h1 class="display">
               <span class="ln"><span>Websites and</span></span>
@@ -117,12 +116,19 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
             </h1>
             <p class="lead" data-intro>I'm Shasank, and I live in Grafton. I build websites, sales dashboards and small apps, shaped to how your business really works.</p>
             <div class="s-btns" data-intro>
-              <a class="btn btn-sun" href="#contact" data-magnetic>Tell me about your business <span aria-hidden="true">→</span></a>
+              <a class="btn btn-sun" href="#contact" data-magnetic>Tell me about your business</a>
               <a class="btn btn-ghost" href="#check">Get a free website check</a>
             </div>
-            {contact.phone && <p class="hero-call" data-intro>Or call or text <a href={telHref}>{contact.phone}</a></p>}
+            {contact.phone && <p class="hero-call" data-intro>Or call or text <a href={telHref}>{contact.phone}</a>. I reply within 1 business day.</p>}
           </div>
-          <div class="s-art" set:html={art.me} />
+          <figure class="hero-work">
+            <div class="hero-screens">
+              <img class="hs-shop" src="/images/gurk-collectibles-desktop.webp" alt="Home page of my online shop, Gurk Collectibles" width="1440" height="669" fetchpriority="high" decoding="async" />
+              <img class="hs-dash" src="/images/hero-dashboard.webp" alt="Chart of a week of café sales, with Saturday the busiest day" width="880" height="484" decoding="async" />
+              <img class="hs-phone" src="/images/hero-cafe-phone.webp" alt="Sample café website on a phone" width="480" height="935" decoding="async" />
+            </div>
+            <figcaption>My own shop, plus a sample café site and sales dashboard.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -130,54 +136,55 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
     <!-- Services -->
     <section id="services" class="block">
       <div class="wrap">
-        <p class="kicker" data-reveal>How I can help</p>
-        <h2 class="display h2" data-reveal>Four ways I can help your business.</h2>
-        <div class="who" data-reveal>
-          <p class="who-h">Who I help</p>
-          <ul class="who-list">
-            {audiences.map((a) => <li><a href={`/for/${a.slug}/`}>{a.name} <span aria-hidden="true">→</span></a></li>)}
-            <li><a href="/samples/hire/">Hire businesses <span aria-hidden="true">→</span></a></li><li>Shops and makers</li><li>Farms and market stalls</li>
-          </ul>
-        </div>
+        <h2 class="display h2">Four ways I can help your business.</h2>
+        <p class="lead who-line">
+          I work with {audiences.map((a) => <><a href={`/for/${a.slug}/`}>{a.name.toLowerCase()}</a>, </>)}<a href="/samples/hire/">hire businesses</a>, shops and makers, farms and market stalls.
+        </p>
         <div class="svc-list">
           {services.map((s, i) => (
             <article class="svc" style={`--i:${i}`} data-formation={s.formation} data-scene="1">
-              <div class="ico" aria-hidden="true">
+              <div class="svc-copy">
+                <h3><span class="ico" aria-hidden="true">
                 {s.icon === 'site' && (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--jac)"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
                 )}
                 {s.icon === 'chart' && (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--jac)"><path d="M4 20h16M7 16v-4M12 16V8M17 16V5"/></svg>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V8M17 16V5"/></svg>
                 )}
                 {s.icon === 'phone' && (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--jac)"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>
                 )}
                 {s.icon === 'heart' && (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--jac)"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
                 )}
-              </div>
-              <h3>{s.name}</h3>
+                </span>{s.name}</h3>
               <p>{s.short}</p>
               <ul class="chips">{s.chips.map((c) => <li>{c}</li>)}</ul>
-              <a class="more" href={`/services/${s.slug}/`} >What's included<span class="sr"> in {s.name.toLowerCase()}</span> →</a>
+              <a class="more" href={`/services/${s.slug}/`} >What's included<span class="sr"> in {s.name.toLowerCase()}</span></a>
+              </div>
+              <div class={`svc-art t-${s.tone}`} aria-hidden="true"><div class="s-art" set:html={s.art} /></div>
             </article>
           ))}
         </div>
 
-        <h3 class="sub" data-reveal>Good places to start</h3>
-        <ul class="packs">
+        <h3 class="sub">Good places to start</h3>
+        <ul class="starts">
           {packages.map((p) => (
-            <li class="mini" data-reveal>
-              <h4>{p.name}</h4>
-              <p>{p.text}</p>
-              <small>{p.who}</small>
+            <li>
+              <div>
+                <h4>{p.name}</h4>
+                <p>{p.text}</p>
+              </div>
+              <span class="starts-who">{p.who}</span>
               {p.from && <b class="from">From {p.from}</b>}
             </li>
           ))}
-          <li class="mini mini-cta" data-reveal>
-            <h4>Not sure?</h4>
-            <p>Tell me what's slowing you down and I'll suggest the smallest thing that would help.</p>
-            <a class="more" href="#contact">Ask me →</a>
+          <li>
+            <div>
+              <h4>Not sure?</h4>
+              <p>Tell me what's slowing you down and I'll suggest the smallest thing that would help.</p>
+              <a class="more" href="#contact">Ask me</a>
+            </div>
           </li>
         </ul>
       </div>
@@ -186,29 +193,30 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
     <!-- Work -->
     <section id="work" class="block" data-formation="8" data-scene="0.4">
       <div class="wrap">
-        <p class="kicker" data-reveal>Work</p>
-        <h2 class="display h2" data-reveal>Real work, starting with my own shop.</h2>
+        <h2 class="display h2">Real work, starting with my own shop.</h2>
         <article class="feature" data-reveal>
           <ShopShots />
           <div class="feature-body">
-            <span class="tag live">Live</span>
-            <h3>Gurk Collectibles</h3>
+            <h3>Gurk Collectibles <span class="tag live">Live</span></h3>
             <p>My own online shop. It takes card payments and reads its stock straight from the spreadsheet I already used, so nothing is typed twice.</p>
-            <p class="proof"><span class="dot" aria-hidden="true"></span><span><a href={links.ebay} target="_blank" rel="noopener">100% positive feedback on eBay</a> and more than 259 orders shipped</span></p>
+            <p class="proof"><span><a href={links.ebay} target="_blank" rel="noopener">100% positive feedback on eBay</a> and more than 259 orders shipped</span></p>
             <div class="s-btns">
               <a class="btn btn-ghost" href="/work/gurk-collectibles/">Read how it works</a>
               <a class="btn btn-ghost" href={links.shop} target="_blank" rel="noopener">Visit the shop</a>
             </div>
           </div>
         </article>
-        <h3 class="sub" data-reveal>Sample sites to try</h3>
-        <p class="lead" data-reveal>Made-up businesses, working pages. Order a coffee, drag the deck or book a trailer.</p>
+        <h3 class="sub">Sample sites to try</h3>
+        <p class="lead">Made-up businesses, working pages. Order a coffee, drag the deck or book a trailer.</p>
         <ul class="samples">
           {samples.map((s) => (
             <li data-reveal>
               <a href={`/samples/${s.slug}/`}>
-                <img src={`/images/sample-${s.slug}.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" />
-                <b>{s.name} <span aria-hidden="true">→</span></b>
+                <picture>
+                  {s.slug === 'cafe' && <source media="(min-width: 900px)" srcset="/images/sample-cafe-large.webp" width="1200" height="1045" />}
+                  <img src={`/images/sample-${s.slug}.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" />
+                </picture>
+                <b>{s.name}</b>
                 <span>{s.text}</span>
               </a>
             </li>
@@ -217,26 +225,25 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
         <a class="demo-card" href="/demo/sales-dashboard/" data-reveal>
           <span class="demo-bars" aria-hidden="true">{[48, 40, 52, 58, 74, 100, 82].map((h) => <i style={`height:${h}%`}></i>)}</span>
           <span><b>Try a sample dashboard</b><span>A café's week on one screen, with made-up sales. Pick a week and have a poke around.</span></span>
-          <span class="demo-go" aria-hidden="true">→</span>
+          <span class="demo-go"><Arrow /></span>
         </a>
 
-        <h3 class="sub" id="apps" data-reveal>Apps I'm building</h3>
+        <h3 class="sub" id="apps">Apps I'm building</h3>
         <div class="work-grid">
           {apps.map((w) => (
             <article class="work" data-tilt data-reveal>
               <ProjectArt art={w.art} />
               <div class="body">
-                <span class="tag">{w.status}</span>
-                <h4>{w.name}</h4>
+                <h4>{w.name} <span class="tag">{w.status}</span></h4>
                 <p><b>{w.kind}.</b> {w.text}</p>
-                {w.link && <a class="more" href={w.link}>{w.linkText} →</a>}
+                {w.link && <a class="more" href={w.link}>{w.linkText}</a>}
               </div>
             </article>
           ))}
         </div>
 
         {testimonials.length > 0 && (
-          <div class="quotes" data-reveal>
+          <div class="quotes">
             {testimonials.map((t) => (
               <blockquote><p>“{t.quote}”</p><footer>{t.name}, {t.business}</footer></blockquote>
             ))}
@@ -247,14 +254,13 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
 
     <!-- Free check -->
     <section id="check" class="block" data-formation="0" data-scene="0.8">
-      <div class="wrap contact">
+      <div class="wrap contact check-panel">
         <div>
-          <p class="kicker" data-reveal><span class="check-tag">Free</span> Website check</p>
-          <h2 class="display h2" id="check-title" data-reveal>See how customers find you online.</h2>
-          <p class="lead" data-reveal>Send me your website or Facebook page. No website yet? Your business name and town is enough. I'll reply with 3 quick suggestions, with no obligation.</p>
+          <h2 class="display h2" id="check-title">A free website check.</h2>
+          <p class="lead">See how customers find you online. Send me your website or Facebook page. No website yet? Your business name and town is enough. I'll reply with 3 quick suggestions, with no obligation.</p>
         </div>
         <div class="contact-side">
-          <form class="card check" id="check-form" novalidate data-reveal aria-labelledby="check-title">
+          <form class="card check" id="check-form" novalidate aria-labelledby="check-title">
             <div class="row2">
               <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name" required /></label>
               <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required /></label>
@@ -263,7 +269,7 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
             <div class="hp-field" aria-hidden="true">
               <label for="c-website">Leave this empty<input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore /></label>
             </div>
-            <button class="btn btn-ghost" type="submit" style="justify-self:start">Send my free check <span aria-hidden="true">→</span></button>
+            <button class="btn btn-jac" type="submit" style="justify-self:start">Send my free check</button>
             <p class="form-note" id="check-status" role="status"></p>
           </form>
         </div>
@@ -271,26 +277,25 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
     </section>
 
     <!-- About -->
-    <section id="about" class="block" data-formation="9" data-scene="0.2">
+    <section id="about" class="block" data-formation="9" data-scene="0.1">
       <div class="wrap about">
         <div class="photo has-img" data-reveal>
           <img src="/images/shasank-720.webp" alt="Shasank Ghimire, founder of Gurk Studio" width="720" height="900" loading="lazy" decoding="async" />
         </div>
         <div>
-          <p class="kicker" data-reveal>About me</p>
-          <h2 class="display h2" data-reveal>Based in Grafton, and easy to talk to.</h2>
-          <p class="lead" data-reveal>
+          <h2 class="display h2">Based in Grafton, and easy to talk to.</h2>
+          <p class="lead">
             Gurk Studio is me, Shasank. I run a small business too, so I know what it's like to juggle stock,
             orders and customers. You might already know the name from my collectibles shop.
           </p>
           <ul class="why">
-            {diffs.map((d) => <li data-reveal><b>{d.h}</b><span>{d.p}</span></li>)}
+            {diffs.map((d) => <li><b>{d.h}</b><span>{d.p}</span></li>)}
           </ul>
           <ul class="quals">
-            {quals.map((q) => <li data-reveal>{q}</li>)}
+            {quals.map((q) => <li>{q}</li>)}
           </ul>
-          <p data-reveal>My research tested six machine learning models on 4,424 student records. <a class="more" href="/research/">What it taught me about business →</a></p>
-          <div class="online" data-reveal>
+          <p>My research tested six machine learning models on 4,424 student records. <a class="more" href="/research/">What it taught me about business</a></p>
+          <div class="online">
             <p class="who-h">Find me online</p>
             <ul class="who-list">
               <li><a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
@@ -306,14 +311,13 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
     <section id="questions" class="block night" data-formation="5" data-scene="0.5">
       <div class="wrap qa">
         <div>
-          <p class="kicker" data-reveal>What happens next</p>
-          <h2 class="display h2" data-reveal>From first message to finished job.</h2>
+          <h2 class="display h2">From first message to finished job.</h2>
           <ol class="steps">
-            {steps.map((s) => <li data-reveal><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}
+            {steps.map((s) => <li><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}
           </ol>
         </div>
         <div>
-          <h3 class="sub" data-reveal>Common questions</h3>
+          <h3 class="sub">Common questions</h3>
           <div class="faqs">
             {faqs.map((f, i) => (
               <details open={i === 0}>
@@ -330,17 +334,16 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
     <section id="contact" class="block" data-formation="0" data-scene="1">
       <div class="wrap contact">
         <div>
-          <p class="kicker" data-reveal>Contact</p>
-          <h2 class="display h2" data-reveal>Tell me about your business.</h2>
-          <p class="lead" data-reveal>What do you do, and what's slowing you down? I'll come back with a first idea that fits.</p>
-          <ul class="details" data-reveal>
+          <h2 class="display h2">Tell me about your business.</h2>
+          <p class="lead">What do you do, and what's slowing you down? I'll come back with a first idea that fits.</p>
+          <ul class="details">
             {contact.phone && <li><small>Call or text</small><span><a href={telHref}>{contact.phone}</a> · <a href={smsHref}>Text me</a></span></li>}
             {contact.email && <li><small>Email</small><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
             <li><small>Where</small><span>Grafton and the Clarence Valley, NSW</span></li>
           </ul>
         </div>
         <div class="contact-side">
-        <form class="card" id="contact-form" novalidate data-reveal>
+        <form class="card" id="contact-form" novalidate>
           <div class="row2">
             <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required /></label>
             <label for="f-biz">Business name<input id="f-biz" name="business" autocomplete="organization" /></label>
@@ -381,7 +384,7 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
               <option>Somewhere else</option>
             </select>
           </label>
-          <button class="btn btn-sun" type="submit" data-magnetic style="justify-self:start">Send <span aria-hidden="true">→</span></button>
+          <button class="btn btn-sun" type="submit" data-magnetic style="justify-self:start">Send message</button>
           <p class="form-note" id="form-status" role="status"></p>
           <p class="form-note">Your message comes straight to me. <a href="/privacy/">How I handle your details</a>.</p>
         </form>

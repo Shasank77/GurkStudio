@@ -1,4 +1,5 @@
 ---
+import Arrow from '../../components/Arrow.astro';
 import Base from '../../layouts/Base.astro';
 import KinrootFooter from '../../components/KinrootFooter.astro';
 import { KINROOT_EMAIL as email } from '../../data/kinroot';
@@ -10,7 +11,7 @@ const effective = '28 December 2026';
 <Base title={title} description={description}>
   <main class="legal">
     <div class="wrap">
-      <a class="back" href="/kinroot/">← Back to Kinroot</a>
+      <a class="back" href="/kinroot/"><Arrow back /> Back to Kinroot</a>
       <h1 class="display">Kinroot privacy policy</h1>
       <p class="lead">This policy explains, in plain English, what the Kinroot app collects, why, where it&rsquo;s kept and how you can see, fix or delete it. It takes effect on {effective}.</p>
 
