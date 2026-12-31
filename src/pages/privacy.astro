@@ -1,4 +1,5 @@
 ---
+import Arrow from '../components/Arrow.astro';
 import Base from '../layouts/Base.astro';
 
 const title = 'Privacy · Gurk Studio';
@@ -8,7 +9,7 @@ const updated = '27 December 2026';
 <Base title={title} description={description}>
   <main class="legal">
     <div class="wrap">
-      <a class="back" href="/">← Back to Gurk Studio</a>
+      <a class="back" href="/"><Arrow back /> Back to Gurk Studio</a>
       <h1 class="display">Privacy</h1>
       <p class="lead">This page explains, in plain English, what happens to the details you send me through this website. Last updated {updated}.</p>
 

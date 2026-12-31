@@ -112,7 +112,7 @@ export const services: (InfoPage & { short: string; chips: string[]; icon: strin
     description: 'Monthly website care for small businesses: updates, fixes, Google listing and speed checks from someone local in Grafton.',
     heading: 'Someone local to look after it.',
     lead: 'Websites need small jobs done: new hours, new prices, a broken link, a photo swapped. Care means you message me and it gets done.',
-    art: art.me,
+    art: art.care,
     tone: 'purple',
     problemsTitle: 'What care takes off your list',
     problems: [

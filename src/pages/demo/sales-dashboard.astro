@@ -1,4 +1,5 @@
 ---
+import Arrow from '../../components/Arrow.astro';
 import Base from '../../layouts/Base.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -7,8 +8,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
   <SiteNav />
   <main class="page">
     <div class="wrap">
-      <a class="back" href="/services/dashboards/">← Dashboards and reports</a>
-      <p class="kicker">Sample dashboard</p>
+      <p class="crumbs"><a class="back" href="/services/dashboards/"><Arrow back /> Dashboards and reports</a><span>Sample dashboard</span></p>
       <h1 class="display">A café's week on one screen.</h1>
       <p class="lead"><b>These numbers are made up.</b> The café isn't real, but the dashboard works: pick a week, then hover over or tap a bar to see its value.</p>
 
@@ -39,7 +39,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
         <p>An export from your till, booking system or spreadsheet is enough to start. We pick the few numbers you'd check each week and leave the rest out.</p>
       </section>
       <div class="s-btns">
-        <a class="btn btn-sun" href="/#contact">Ask about a dashboard <span aria-hidden="true">→</span></a>
+        <a class="btn btn-sun" href="/#contact">Ask about a dashboard <Arrow /></a>
       </div>
     </div>
   </main>

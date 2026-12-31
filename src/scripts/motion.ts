@@ -86,15 +86,21 @@ function wireForm(
   const form = document.getElementById(formId) as HTMLFormElement | null;
   const status = document.getElementById(statusId);
   if (!form || !status) return;
+  const clear = (el: Element) => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); };
+  form.addEventListener('input', (e) => clear(e.target as Element));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    form.querySelectorAll('[aria-invalid]').forEach(clear);
     const values: Record<string, string> = {};
     new FormData(form).forEach((v, k) => { values[k] = String(v).trim(); });
     const ready = prepare(values);
     if ('problem' in ready) {
       status.textContent = ready.problem;
       status.className = 'form-note form-error';
-      form.querySelector<HTMLElement>(`[name="${ready.field}"]`)?.focus();
+      const field = form.querySelector<HTMLElement>(`[name="${ready.field}"]`);
+      field?.setAttribute('aria-invalid', 'true');
+      field?.setAttribute('aria-describedby', statusId);
+      field?.focus();
       return;
     }
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -188,7 +194,7 @@ if (!isLite()) {
   intro
     .from('.hero h1 .ln > span', { yPercent: 115, duration: 1.2, stagger: 0.12 }, 0.15)
     .from('[data-intro]', { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, 0.45)
-    .from('.hero .s-art .a1, .hero .s-art .a2, .hero .s-art .a3', { y: 40, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(1.6)' }, 0.3);
+    .from('.hero .s-art .a1, .hero .s-art .a2, .hero .s-art .a3', { y: 40, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power4.out' }, 0.3);
 
   // Section headings rise word by word
   $$('h2.display').forEach((h) => {
@@ -200,7 +206,7 @@ if (!isLite()) {
     });
   });
 
-  // Fade and lift things in as they arrive
+  // Pictures and project cards lift in as they arrive. Text is always there to read.
   $$('[data-reveal]').forEach((el) => {
     gsap.from(el, {
       y: 40, opacity: 0, duration: 0.9, ease: 'power3.out',
@@ -216,7 +222,7 @@ if (!isLite()) {
         const next = cards[i + 1];
         if (!next) return;
         gsap.to(card, {
-          scale: 0.92, rotate: i % 2 ? 1.6 : -1.6, filter: 'brightness(.94)', ease: 'none',
+          scale: 0.92, rotate: i % 2 ? 1.6 : -1.6, ease: 'none',
           scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 30%', scrub: true },
         });
       });
@@ -241,7 +247,7 @@ if (!isLite()) {
         const r = el.getBoundingClientRect();
         gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.4 });
       });
-      el.addEventListener('pointerleave', () => gsap.to(el, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1,0.4)' }));
+      el.addEventListener('pointerleave', () => gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'power4.out' }));
     });
   }
 
@@ -279,7 +285,7 @@ if (!isLite()) {
       };
       walk(big);
       gsap.from(big.querySelectorAll('.ch'), {
-        yPercent: 120, rotate: () => gsap.utils.random(-25, 25), opacity: 0, stagger: 0.04, duration: 1, ease: 'back.out(1.8)',
+        yPercent: 120, rotate: () => gsap.utils.random(-25, 25), opacity: 0, stagger: 0.04, duration: 1, ease: 'power4.out',
         scrollTrigger: { trigger: big, start: 'top 85%', once: true },
       });
     }
