@@ -9,22 +9,6 @@ const browser = (x: number, y: number, w: number, h: number, bar = J) => `
     <circle cx="18" cy="15" r="4.5" fill="${W}" opacity=".8"/><circle cx="33" cy="15" r="4.5" fill="${W}" opacity=".55"/><circle cx="48" cy="15" r="4.5" fill="${W}" opacity=".35"/>
   </g>`;
 export const art = {
-  me: `<svg viewBox="0 0 480 380" role="img" aria-label="A website, a chart and a phone app, drawn together">
-    <g class="a1">${browser(34, 58, 270, 196)}
-      <rect x="58" y="112" width="132" height="16" rx="8" fill="${INK}"/>
-      <rect x="58" y="140" width="190" height="10" rx="5" fill="${LI}"/><rect x="58" y="158" width="160" height="10" rx="5" fill="${LI}"/>
-      <rect x="58" y="190" width="104" height="34" rx="17" fill="${SUN}"/></g>
-    <g class="a2"><g transform="translate(250 176) rotate(6)">
-      <rect width="176" height="150" rx="18" fill="${SUN}"/>
-      <rect x="22" y="96" width="20" height="32" rx="4" fill="${INK}"/><rect x="52" y="72" width="20" height="56" rx="4" fill="${INK}"/>
-      <rect x="82" y="84" width="20" height="44" rx="4" fill="${INK}"/><rect x="112" y="40" width="20" height="88" rx="4" fill="${W}"/>
-      <rect x="22" y="22" width="70" height="10" rx="5" fill="${INK}" opacity=".35"/></g></g>
-    <g class="a3"><g transform="translate(330 30) rotate(-8)">
-      <rect width="104" height="190" rx="22" fill="${INK}"/><rect x="9" y="12" width="86" height="166" rx="15" fill="${LI}"/>
-      <rect x="22" y="34" width="60" height="38" rx="8" fill="${J}"/>
-      <rect x="22" y="84" width="60" height="9" rx="4.5" fill="${W}"/><rect x="22" y="101" width="44" height="9" rx="4.5" fill="${W}"/>
-      <rect x="22" y="140" width="60" height="22" rx="11" fill="${SUN}"/></g></g>
-  </svg>`,
   care: `<svg viewBox="0 0 480 380" role="img" aria-label="A website with its regular checks ticked off">
     <g class="a1"><g transform="translate(60 62)"><rect width="310" height="236" rx="16" fill="#fff"/><path d="M0 16A16 16 0 0 1 16 0h278a16 16 0 0 1 16 16v18H0z" fill="#16121f"/><circle cx="20" cy="17" r="4" fill="#ffc845"/><circle cx="35" cy="17" r="4" fill="#cbbdf7"/><circle cx="50" cy="17" r="4" fill="#cbbdf7"/>
       <g fill="#efecf6"><rect x="24" y="58" width="262" height="44" rx="12"/><rect x="24" y="114" width="262" height="44" rx="12"/><rect x="24" y="170" width="262" height="44" rx="12"/></g>

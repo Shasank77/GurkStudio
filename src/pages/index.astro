@@ -105,10 +105,8 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
       <div class="wrap">
         <div class="meta" data-intro>
           <span class="meta-brand"><img class="meta-logo" src="/brand/gurk-studio-icon-gradient.svg" alt="" width="38" height="38" /><b>Gurk Studio</b></span>
-          <span class="status"><span class="dot" aria-hidden="true"></span><b>Open for local projects</b></span>
-          <span class="hide-sm">Replies within 1 business day</span>
         </div>
-        <div class="hero-grid t-purple">
+        <div class="hero-grid">
           <div class="s-copy">
             <h1 class="display">
               <span class="ln"><span>Websites and</span></span>
@@ -118,12 +116,19 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
             </h1>
             <p class="lead" data-intro>I'm Shasank, and I live in Grafton. I build websites, sales dashboards and small apps, shaped to how your business really works.</p>
             <div class="s-btns" data-intro>
-              <a class="btn btn-sun" href="#contact" data-magnetic>Tell me about your business <Arrow /></a>
+              <a class="btn btn-sun" href="#contact" data-magnetic>Tell me about your business</a>
               <a class="btn btn-ghost" href="#check">Get a free website check</a>
             </div>
-            {contact.phone && <p class="hero-call" data-intro>Or call or text <a href={telHref}>{contact.phone}</a></p>}
+            {contact.phone && <p class="hero-call" data-intro>Or call or text <a href={telHref}>{contact.phone}</a>. I reply within 1 business day.</p>}
           </div>
-          <div class="s-art" set:html={art.me} />
+          <figure class="hero-work">
+            <div class="hero-screens">
+              <img class="hs-shop" src="/images/gurk-collectibles-desktop.webp" alt="Home page of my online shop, Gurk Collectibles" width="1440" height="669" fetchpriority="high" decoding="async" />
+              <img class="hs-dash" src="/images/hero-dashboard.webp" alt="Chart of a week of café sales, with Saturday the busiest day" width="880" height="484" decoding="async" />
+              <img class="hs-phone" src="/images/hero-cafe-phone.webp" alt="Sample café website on a phone" width="480" height="935" decoding="async" />
+            </div>
+            <figcaption>My own shop, plus a sample café site and sales dashboard.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -155,7 +160,7 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
                 </span>{s.name}</h3>
               <p>{s.short}</p>
               <ul class="chips">{s.chips.map((c) => <li>{c}</li>)}</ul>
-              <a class="more" href={`/services/${s.slug}/`} >What's included<span class="sr"> in {s.name.toLowerCase()}</span> <Arrow /></a>
+              <a class="more" href={`/services/${s.slug}/`} >What's included<span class="sr"> in {s.name.toLowerCase()}</span></a>
               </div>
               <div class={`svc-art t-${s.tone}`} aria-hidden="true"><div class="s-art" set:html={s.art} /></div>
             </article>
@@ -178,7 +183,7 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
             <div>
               <h4>Not sure?</h4>
               <p>Tell me what's slowing you down and I'll suggest the smallest thing that would help.</p>
-              <a class="more" href="#contact">Ask me <Arrow /></a>
+              <a class="more" href="#contact">Ask me</a>
             </div>
           </li>
         </ul>
@@ -207,8 +212,11 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
           {samples.map((s) => (
             <li data-reveal>
               <a href={`/samples/${s.slug}/`}>
-                <img src={`/images/sample-${s.slug}.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" />
-                <b>{s.name} <Arrow /></b>
+                <picture>
+                  {s.slug === 'cafe' && <source media="(min-width: 900px)" srcset="/images/sample-cafe-large.webp" width="1200" height="1045" />}
+                  <img src={`/images/sample-${s.slug}.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" />
+                </picture>
+                <b>{s.name}</b>
                 <span>{s.text}</span>
               </a>
             </li>
@@ -228,7 +236,7 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
               <div class="body">
                 <h4>{w.name} <span class="tag">{w.status}</span></h4>
                 <p><b>{w.kind}.</b> {w.text}</p>
-                {w.link && <a class="more" href={w.link}>{w.linkText} <Arrow /></a>}
+                {w.link && <a class="more" href={w.link}>{w.linkText}</a>}
               </div>
             </article>
           ))}
@@ -261,7 +269,7 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
             <div class="hp-field" aria-hidden="true">
               <label for="c-website">Leave this empty<input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore /></label>
             </div>
-            <button class="btn btn-jac" type="submit" style="justify-self:start">Send my free check <Arrow /></button>
+            <button class="btn btn-jac" type="submit" style="justify-self:start">Send my free check</button>
             <p class="form-note" id="check-status" role="status"></p>
           </form>
         </div>
@@ -286,7 +294,7 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
           <ul class="quals">
             {quals.map((q) => <li>{q}</li>)}
           </ul>
-          <p>My research tested six machine learning models on 4,424 student records. <a class="more" href="/research/">What it taught me about business <Arrow /></a></p>
+          <p>My research tested six machine learning models on 4,424 student records. <a class="more" href="/research/">What it taught me about business</a></p>
           <div class="online">
             <p class="who-h">Find me online</p>
             <ul class="who-list">
@@ -376,7 +384,7 @@ const testimonials: { quote: string; name: string; business: string }[] = [];
               <option>Somewhere else</option>
             </select>
           </label>
-          <button class="btn btn-sun" type="submit" data-magnetic style="justify-self:start">Send <Arrow /></button>
+          <button class="btn btn-sun" type="submit" data-magnetic style="justify-self:start">Send message</button>
           <p class="form-note" id="form-status" role="status"></p>
           <p class="form-note">Your message comes straight to me. <a href="/privacy/">How I handle your details</a>.</p>
         </form>

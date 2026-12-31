@@ -180,7 +180,7 @@ $$('[data-lite-toggle]').forEach((b) =>
     if (next) {
       ScrollTrigger.getAll().forEach((t) => t.kill());
       gsap.killTweensOf('*');
-      gsap.set('[data-reveal],[data-intro],.hero h1 .ln > span,.hero .s-art g,.svc,.work,.wd > span,.big .ch,.photo,.work .art svg', { clearProps: 'all' });
+      gsap.set('[data-reveal],[data-intro],.hero h1 .ln > span,.hero-screens img,.svc,.work,.wd > span,.big .ch,.photo,.work .art svg', { clearProps: 'all' });
     }
     syncLiteButtons();
   }),
@@ -194,7 +194,7 @@ if (!isLite()) {
   intro
     .from('.hero h1 .ln > span', { yPercent: 115, duration: 1.2, stagger: 0.12 }, 0.15)
     .from('[data-intro]', { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, 0.45)
-    .from('.hero .s-art .a1, .hero .s-art .a2, .hero .s-art .a3', { y: 40, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power4.out' }, 0.3);
+    .from('.hero-screens img', { y: 40, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power4.out' }, 0.3);
 
   // Section headings rise word by word
   $$('h2.display').forEach((h) => {
