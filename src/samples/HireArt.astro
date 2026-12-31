@@ -1,0 +1,29 @@
+---
+// Simple drawings for the hire sample.
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<svg viewBox="0 0 240 160" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  {id === 'trailer' && <g>
+    <path d="M40 60H190V108H40z" fill="#1f6b45"/><path d="M40 76H190M78 60V108M115 60V108M152 60V108" stroke="#17201b" stroke-width="4"/>
+    <path d="M26 108H232" stroke="#17201b" stroke-width="8"/><path d="M190 108 222 104" stroke="#17201b" stroke-width="6"/><path d="M212 108V136" stroke="#17201b" stroke-width="6"/><circle cx="232" cy="106" r="6" fill="#17201b"/>
+    <path d="M74 106a40 34 0 0 1 80 0z" fill="#17201b"/><circle cx="114" cy="120" r="23" fill="#17201b"/><circle cx="114" cy="120" r="10" fill="#fff"/></g>}
+  {id === 'generator' && <g>
+    <rect x="48" y="26" width="146" height="108" rx="12" stroke="#17201b" stroke-width="9"/><rect x="66" y="40" width="110" height="32" rx="8" fill="#d8402a"/><rect x="100" y="33" width="26" height="10" rx="4" fill="#17201b"/>
+    <rect x="62" y="80" width="54" height="42" rx="6" fill="#17201b"/><path d="M72 92H106M72 101H106M72 110H106" stroke="#f7c600" stroke-width="4"/>
+    <rect x="124" y="80" width="56" height="42" rx="6" fill="#f3f3ee" stroke="#17201b" stroke-width="4"/><circle cx="140" cy="97" r="7" fill="#17201b"/><circle cx="162" cy="97" r="7" fill="#17201b"/><path d="M136 113H168" stroke="#d8402a" stroke-width="5"/><path d="M64 140V146M178 140V146" stroke="#17201b" stroke-width="10"/></g>}
+  {id === 'washer' && <g>
+    <path d="M92 20V118M138 20V118M92 22H138" stroke="#17201b" stroke-width="8"/><rect x="78" y="66" width="74" height="54" rx="10" fill="#2467c9"/><rect x="90" y="78" width="30" height="20" rx="4" fill="#fff"/>
+    <circle cx="96" cy="130" r="18" fill="#17201b"/><circle cx="96" cy="130" r="7" fill="#fff"/><path d="M136 120V146H154" stroke="#17201b" stroke-width="8"/>
+    <path d="M150 92C196 92 170 40 190 44" stroke="#17201b" stroke-width="5"/><path d="M182 56 222 24" stroke="#17201b" stroke-width="8"/><path d="M226 20 236 6M230 24 240 18" stroke="#2467c9" stroke-width="4"/></g>}
+  {id === 'mixer' && <g>
+    <path d="M70 142 112 76 154 142M112 76V142" stroke="#17201b" stroke-width="8"/><g transform="rotate(-24 116 64)"><path d="M74 30H132L168 46V82L132 98H74C58 88 58 40 74 30z" fill="#f08a1c"/><path d="M168 42V86" stroke="#17201b" stroke-width="9"/><path d="M104 30V98" stroke="#17201b" stroke-width="7"/></g>
+    <circle cx="70" cy="140" r="13" fill="#17201b"/><circle cx="70" cy="140" r="5" fill="#fff"/><rect x="40" y="62" width="26" height="34" rx="5" fill="#17201b"/></g>}
+  {id === 'ladder' && <g>
+    <path d="M84 150 118 10M122 150 156 10" stroke="#d8402a" stroke-width="9"/>{Array.from({ length: 6 }, (_, i) => <path d={`M${90 + i * 5} ${128 - i * 21}H${128 + i * 5}`} stroke="#17201b" stroke-width="6"/>)}
+    <path d="M70 150H136" stroke="#17201b" stroke-width="7"/></g>}
+  {id === 'marquee' && <g>
+    <path d="M30 70 120 18 210 70z" fill="#fff" stroke="#17201b" stroke-width="6"/><path d="M75 44 80 70M120 18V70M165 44 160 70" stroke="#17201b" stroke-width="4"/>
+    <path d="M30 70h30a15 13 0 0 1-30 0zM90 70h30a15 13 0 0 1-30 0zM150 70h30a15 13 0 0 1-30 0z" fill="#d8402a"/><path d="M60 70h30a15 13 0 0 1-30 0zM120 70h30a15 13 0 0 1-30 0zM180 70h30a15 13 0 0 1-30 0z" fill="#1f6b45"/>
+    <path d="M34 76V146M206 76V146" stroke="#17201b" stroke-width="7"/><path d="M84 112H156M94 114V146M146 114V146" stroke="#17201b" stroke-width="7"/></g>}
+</svg>

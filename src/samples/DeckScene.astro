@@ -1,0 +1,52 @@
+---
+// The same back deck drawn twice: worn out, then rebuilt. Used by the before and after slider.
+interface Props { after?: boolean }
+const { after = false } = Astro.props;
+const N = 16;
+const x = (i: number, y: number) => { const t = (y - 292) / 208; const l = 60 - 130 * t, r = 740 + 130 * t; return l + ((r - l) * i) / N; };
+const tones = after ? ['#b8703a', '#c27a42', '#ad6833', '#c98249'] : ['#8d8a84', '#a19d95', '#7f7c77', '#97938b'];
+const gone = after ? [] : [4, 11];
+const short = after ? [] : [7];
+const planks = Array.from({ length: N }, (_, i) => {
+  const b = short.includes(i) ? 400 : 500;
+  return { d: `M${x(i, 292) + 1} 292L${x(i + 1, 292) - 1} 292L${x(i + 1, b) - 2} ${b}L${x(i, b) + 2} ${b}Z`, fill: tones[(i * 7) % 4], gone: gone.includes(i) };
+});
+---
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label={after ? 'After: a new timber deck with a rail, a pergola and lights' : 'Before: a grey, broken deck with missing boards'}>
+  <rect width="800" height="500" fill={after ? '#bfe3f5' : '#c9d3d8'} />
+  <rect x="60" y="70" width="680" height="224" fill={after ? '#f4f1ea' : '#d9d6cd'} />
+  {Array.from({ length: 10 }, (_, i) => <path d={`M60 ${92 + i * 22}H740`} stroke={after ? '#ddd8cc' : '#bfbab0'} stroke-width="2" />)}
+  <path d="M30 74 90 18H710L770 74z" fill={after ? '#0f2740' : '#77736d'} />
+  <rect x="330" y="128" width="140" height="166" fill={after ? '#0f2740' : '#8a7f70'} />
+  <rect x="340" y="138" width="58" height="156" fill={after ? '#8fc4dd' : '#9fb0b5'} /><rect x="402" y="138" width="58" height="156" fill={after ? '#8fc4dd' : '#9fb0b5'} />
+  <rect x="130" y="136" width="130" height="88" fill={after ? '#8fc4dd' : '#9fb0b5'} stroke={after ? '#fff' : '#a8a297'} stroke-width="9" />
+  <rect x="540" y="136" width="130" height="88" fill={after ? '#8fc4dd' : '#9fb0b5'} stroke={after ? '#fff' : '#a8a297'} stroke-width="9" />
+  <path d="M60 292H740L870 500H-70z" fill={after ? '#5e3516' : '#33312e'} />
+  {planks.map((p) => !p.gone && <path d={p.d} fill={p.fill} />)}
+  {!after && (
+    <Fragment>
+      <g fill="none" stroke="#5f8a3a" stroke-width="6" stroke-linecap="round">
+        <path d="M222 424q-6-40-28-52M226 424q2-46 14-62M232 424q10-30 30-38" /><path d="M590 398q-8-34-24-44M596 398q0-38 14-52M602 398q12-24 26-28" />
+      </g>
+      <path d="M98 286 92 214M702 286 712 236" stroke="#6f6b65" stroke-width="13" />
+      <path d="M94 226 176 270" stroke="#7f7c77" stroke-width="10" />
+      <path d="M150 158 200 200M570 150 610 214" stroke="#fff" stroke-width="2" opacity=".6" />
+    </Fragment>
+  )}
+  {after && (
+    <Fragment>
+      <g fill="#8a4f22">
+        <rect x="44" y="96" width="712" height="16" /><rect x="60" y="96" width="15" height="204" /><rect x="725" y="96" width="15" height="204" />
+        {Array.from({ length: 15 }, (_, i) => <rect x={70 + i * 46} y="82" width="11" height="30" />)}
+      </g>
+      <path d="M68 122q83 38 166 0t166 0 166 0 166 0" fill="none" stroke="#3b2a1d" stroke-width="2" />
+      {Array.from({ length: 13 }, (_, i) => <circle cx={92 + i * 51.5} cy={[131, 141, 130][i % 3]} r="5.500" fill="#ffd35c" />)}
+      <g stroke="#8a4f22" stroke-width="9">
+        <path d="M75 236H318M482 236H725" />
+        {Array.from({ length: 8 }, (_, i) => <path d={`M${96 + i * 29} 240V290M${502 + i * 29} 240V290`} stroke-width="5" />)}
+      </g>
+      <g transform="translate(560 330)"><path d="M0 0h96l12 14H-10z" fill="#d99a5e" /><path d="M2 14v60M96 14v60" stroke="#7a451d" stroke-width="8" /><path d="M-44 34h34M-42 34v44M-12 34v44M108 34h36M112 34v44M140 34v44" stroke="#0f2740" stroke-width="8" /></g>
+      <g transform="translate(150 356)"><path d="M-26 0h52l-8 50h-36z" fill="#ff6a13" /><path d="M0 0C-44-20-50-62-24-76-22-40-10-20 0 0 2-40 10-70 38-80 48-44 30-16 0 0z" fill="#3d8b52" /></g>
+    </Fragment>
+  )}
+</svg>

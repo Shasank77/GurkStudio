@@ -16,6 +16,7 @@ How it works
 - All scroll motion is in src/scripts/motion.ts.
 - Lite mode: no 3D (it isn't even downloaded) and no scroll animation on slow devices, data saver, no WebGL, or reduced motion. The switch is on the right edge on computers and in the footer on phones.
 - Contact details and links: src/data/site.ts. Service pages (/services/...) and business pages (/for/...): src/data/pages.ts. Packages, questions, reviews: top of src/pages/index.astro.
+- Sample sites (/samples/cafe, /samples/tradie, /samples/hire) are made-up businesses. They are marked as samples, kept out of search and never send anything. Code: src/pages/samples/ and src/samples/.
 - The sample dashboard (/demo/sales-dashboard/) uses made-up numbers.
 
 Still to fill in

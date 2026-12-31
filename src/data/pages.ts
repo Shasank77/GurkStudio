@@ -145,7 +145,7 @@ export const audiences: (InfoPage & { short: string })[] = [
     ],
     includesTitle: 'A good first version',
     includes: ['One page with your menu, hours, map and phone number', 'Tap to call and tap for directions', 'Your Google listing matched to the site', 'Room to add ordering or a sales dashboard later'],
-    proof: { text: 'Curious which days and items earn the most? Here is a sample using made-up café sales.', href: '/demo/sales-dashboard/', link: 'Open the sample dashboard' },
+    proof: { text: 'See what yours could look like. This sample café has a menu, opening hours and order ahead, all working.', href: '/samples/cafe/', link: 'Open the sample café site' },
   },
   {
     slug: 'trades',
@@ -165,6 +165,13 @@ export const audiences: (InfoPage & { short: string })[] = [
     ],
     includesTitle: 'A good first version',
     includes: ['One page with your services, area and licence number', 'A phone button that is always in reach', 'A quote form that takes photos', 'A small gallery you can add to'],
-    proof: { text: 'Send me your website, Facebook page or business name and I\u2019ll reply with three quick suggestions, free.', href: '/#check', link: 'Get a free check' },
+    proof: { text: 'See what yours could look like. This sample deck builder has a before and after slider and a quote form that takes photos.', href: '/samples/tradie/', link: 'Open the sample tradie site' },
   },
+];
+
+// Made-up businesses that show what a finished site can do. Pages are in src/pages/samples/.
+export const samples = [
+  { slug: 'cafe', name: 'Café', text: 'Menu, opening hours and order ahead' },
+  { slug: 'tradie', name: 'Deck builder', text: 'Before and after, and quotes with photos' },
+  { slug: 'hire', name: 'Hire shop', text: 'Pick dates, see prices, pay a deposit' },
 ];

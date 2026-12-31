@@ -1,0 +1,53 @@
+---
+// Shell for the sample sites under /samples/. They are made-up businesses, so every page
+// says so at the top and bottom, stays out of search results and never sends anything.
+import './sample.css';
+interface Props { title: string; description: string; shows: string[]; themeColor: string }
+const { title, description, shows, themeColor } = Astro.props;
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <aside class="gs-bar" aria-label="About this sample">
+      <span><b>Sample site.</b> <span class="gs-long">Not a real business. </span>Made by Gurk Studio.</span>
+      <a href="/#work">Back<span class="gs-long"> to Gurk Studio</span></a>
+    </aside>
+    <slot />
+    <aside class="gs-end" aria-labelledby="gs-end-h">
+      <div class="gs-in">
+        <div>
+          <h2 id="gs-end-h">Picture your business here.</h2>
+          <p>This is a sample, so the business, prices and details are made up and nothing you enter is sent. Yours would use your own words, photos and colours.</p>
+          <p class="gs-btns"><a class="gs-btn" href="/#contact">Tell me about your business →</a> <a href="/#check">Get a free website check</a></p>
+        </div>
+        <div>
+          <h3>What this sample shows</h3>
+          <ul>{shows.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      </div>
+    </aside>
+    <div class="gs-toast" id="gs-toast" role="status"></div>
+    <script>
+      // Phone, directions and send buttons explain what they would do instead of doing it.
+      const toast = document.getElementById('gs-toast')!;
+      let timer: number | undefined;
+      const say = (text: string) => {
+        toast.textContent = text;
+        toast.classList.add('on');
+        clearTimeout(timer);
+        timer = window.setTimeout(() => toast.classList.remove('on'), 4500);
+      };
+      document.querySelectorAll<HTMLElement>('[data-sample]').forEach((el) =>
+        el.addEventListener('click', (e) => { e.preventDefault(); say(el.dataset.sample!); }));
+    </script>
+  </body>
+</html>
