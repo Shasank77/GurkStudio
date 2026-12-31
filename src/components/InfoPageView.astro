@@ -1,0 +1,66 @@
+---
+// Shared layout for the service pages and the business pages.
+import Base from '../layouts/Base.astro';
+import SiteNav from './SiteNav.astro';
+import SiteFooter from './SiteFooter.astro';
+import type { InfoPage } from '../data/pages';
+import { siteUrl } from '../data/site';
+interface Props { page: InfoPage; more: { title: string; items: { name: string; href: string }[] }; isService?: boolean }
+const { page, more, isService = false } = Astro.props;
+const jsonLd = isService ? {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: page.name,
+  description: page.description,
+  areaServed: 'Clarence Valley, NSW',
+  provider: { '@id': `${siteUrl}#business`, '@type': 'ProfessionalService', name: 'Gurk Studio', url: siteUrl },
+} : undefined;
+---
+<Base title={page.title} description={page.description} jsonLd={jsonLd}>
+  <SiteNav />
+  <main class="page">
+    <div class="wrap">
+      <a class="back" href="/">← Gurk Studio</a>
+      <header class="page-top">
+        <div>
+          <p class="kicker">{page.name}</p>
+          <h1 class="display">{page.heading}</h1>
+          <p class="lead">{page.lead}</p>
+          <div class="s-btns">
+            <a class="btn btn-sun" href="/#contact">Tell me about your business <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="/#check">Get a free check</a>
+          </div>
+        </div>
+        <div class={`t-${page.tone}`}><div class="s-art" set:html={page.art} /></div>
+      </header>
+
+      <section>
+        <h2 class="display">{page.problemsTitle}</h2>
+        <div class="cards3">
+          {page.problems.map((p) => <article class="mini"><h3>{p.h}</h3><p>{p.p}</p></article>)}
+        </div>
+      </section>
+
+      <section class="split">
+        <div>
+          <h2 class="display">{page.includesTitle}</h2>
+          <ul class="quals">{page.includes.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <aside class="callout">
+          <p>{page.proof.text}</p>
+          <a class="more" href={page.proof.href}>{page.proof.link} →</a>
+        </aside>
+      </section>
+
+      <section class="price-row">
+        <p><b>How pricing works:</b> we have a free 20-minute chat, then you get a fixed quote before any work starts.</p>
+      </section>
+
+      <nav class="more-links" aria-label={more.title}>
+        <h2>{more.title}</h2>
+        <ul class="who-list">{more.items.map((m) => <li><a href={m.href}>{m.name}</a></li>)}</ul>
+      </nav>
+    </div>
+  </main>
+  <SiteFooter />
+</Base>

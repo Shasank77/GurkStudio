@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+---
+<Base title="Sample sales dashboard for a café · Gurk Studio" description="Try a working sample dashboard with made-up café sales: best days, busy hours and top items on one screen.">
+  <SiteNav />
+  <main class="page">
+    <div class="wrap">
+      <a class="back" href="/services/dashboards/">← Dashboards and reports</a>
+      <p class="kicker">Sample dashboard</p>
+      <h1 class="display">A café's week on one screen.</h1>
+      <p class="lead"><b>These numbers are made up.</b> The café isn't real, but the dashboard works: pick a week, then hover over or tap a bar to see its value.</p>
+
+      <div class="dash" id="dash">
+        <div class="seg" role="group" aria-label="Week">
+          <button type="button" data-week="0" aria-pressed="true">This week</button>
+          <button type="button" data-week="1" aria-pressed="false">Last week</button>
+          <button type="button" data-week="2" aria-pressed="false">Two weeks ago</button>
+        </div>
+        <p class="dash-line" id="d-line" aria-live="polite"></p>
+        <div class="tiles">
+          <div class="tile"><span>Sales</span><b id="k-sales"></b><small id="k-sales-d"></small></div>
+          <div class="tile"><span>Orders</span><b id="k-orders"></b><small id="k-orders-d"></small></div>
+          <div class="tile"><span>Average order</span><b id="k-avg"></b><small id="k-avg-d"></small></div>
+        </div>
+        <div class="dash-grid">
+          <section class="panel wide"><h2>Sales by day</h2><div class="cols" id="c-days"></div></section>
+          <section class="panel"><h2>Top items by sales</h2><div class="hbars" id="c-items"></div></section>
+          <section class="panel"><h2>Orders by time of day</h2><div class="cols" id="c-hours"></div></section>
+        </div>
+        <details class="dash-table"><summary>See the numbers as a table</summary><div id="d-table"></div></details>
+        <div class="dash-tip" id="d-tip" role="status" hidden></div>
+        <noscript><p>The sample needs JavaScript to draw the charts.</p></noscript>
+      </div>
+
+      <section class="prose">
+        <h2 class="display">What yours would need</h2>
+        <p>An export from your till, booking system or spreadsheet is enough to start. We pick the few numbers you'd check each week and leave the rest out.</p>
+      </section>
+      <div class="s-btns">
+        <a class="btn btn-sun" href="/#contact">Ask about a dashboard <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</Base>
+<script>
+  // Made-up data for a café that doesn't exist. Newest week first, with one extra week to compare against.
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const HOURS = ['7am', '8am', '9am', '10am', '11am', '12pm', '1pm', '2pm'];
+  const ITEMS = ['Coffee', 'Breakfast', 'Toasties', 'Cakes', 'Cold drinks'];
+  const HOUR_SHARE = [0.11, 0.19, 0.17, 0.14, 0.11, 0.14, 0.09, 0.05];
+  const WEEKS = [
+    { days: [1180, 1090, 1240, 1310, 1620, 2140, 1760], orders: 612, items: [0.41, 0.24, 0.14, 0.12, 0.09] },
+    { days: [1120, 1150, 1190, 1280, 1540, 1980, 1690], orders: 598, items: [0.42, 0.23, 0.15, 0.12, 0.08] },
+    { days: [1210, 1060, 1150, 1230, 1490, 2060, 1580], orders: 581, items: [0.43, 0.22, 0.15, 0.13, 0.07] },
+    { days: [1090, 1040, 1160, 1200, 1510, 1930, 1600], orders: 566, items: [0.43, 0.23, 0.14, 0.13, 0.07] },
+  ];
+  const $ = (id: string) => document.getElementById(id)!;
+  const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+  const aud = (n: number, d = 0) => n.toLocaleString('en-AU', { style: 'currency', currency: 'AUD', minimumFractionDigits: d, maximumFractionDigits: d });
+  const FULL: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+  type Row = { label: string; v: number };
+
+  // Hour counts are rounded so they always add up to the week's orders.
+  function hoursFor(orders: number): Row[] {
+    const rows = HOURS.map((label, i) => ({ label, v: Math.round(orders * HOUR_SHARE[i]) }));
+    rows[1].v += orders - sum(rows.map((r) => r.v));
+    return rows;
+  }
+  const el = (tag: string, cls = '', text = '') => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+  const tip = $('d-tip');
+  function hook(bar: HTMLElement, label: string, value: string) {
+    bar.tabIndex = 0;
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', `${label}: ${value}`);
+    const show = () => {
+      tip.replaceChildren(el('b', '', value), el('span', '', label));
+      tip.hidden = false;
+      const box = $('dash').getBoundingClientRect();
+      const r = (bar.querySelector('i') ?? bar).getBoundingClientRect();
+      const half = tip.offsetWidth / 2;
+      tip.style.left = `${Math.min(Math.max(r.left + r.width / 2 - box.left, half), box.width - half)}px`;
+      tip.style.top = `${r.top - box.top - 8}px`;
+    };
+    const hide = () => { tip.hidden = true; };
+    bar.addEventListener('pointerenter', show);
+    bar.addEventListener('focus', show);
+    bar.addEventListener('click', show);
+    bar.addEventListener('pointerleave', hide);
+    bar.addEventListener('blur', hide);
+  }
+  function columns(host: HTMLElement, rows: Row[], fmt: (n: number) => string, top: number) {
+    host.replaceChildren();
+    const best = Math.max(...rows.map((r) => r.v));
+    rows.forEach((r) => {
+      const c = el('div', 'col');
+      const plot = el('div', 'plot');
+      const bar = el('i');
+      bar.style.height = `${(r.v / top) * 100}%`;
+      if (r.v === best) bar.append(el('em', '', fmt(r.v)));
+      plot.append(bar);
+      c.append(plot, el('span', '', r.label));
+      hook(c, FULL[r.label] ?? r.label, fmt(r.v));
+      host.append(c);
+    });
+  }
+  function hbars(host: HTMLElement, rows: Row[], fmt: (n: number) => string) {
+    host.replaceChildren();
+    const max = Math.max(...rows.map((r) => r.v));
+    rows.forEach((r) => {
+      const row = el('div', 'hb');
+      const track = el('div', 'hb-track');
+      const bar = el('i');
+      bar.style.width = `${(r.v / max) * 100}%`;
+      track.append(bar);
+      row.append(el('span', '', r.label), track, el('b', '', fmt(r.v)));
+      host.append(row);
+    });
+  }
+  function table(host: HTMLElement, groups: { name: string; rows: Row[]; fmt: (n: number) => string }[]) {
+    host.replaceChildren(...groups.map((g) => {
+      const t = el('table');
+      t.append(el('caption', '', g.name));
+      const body = el('tbody');
+      g.rows.forEach((r) => {
+        const tr = el('tr');
+        const th = el('th', '', FULL[r.label] ?? r.label);
+        th.setAttribute('scope', 'row');
+        tr.append(th, el('td', '', g.fmt(r.v)));
+        body.append(tr);
+      });
+      t.append(body);
+      return t;
+    }));
+  }
+  function change(id: string, now: number, before: number) {
+    const p = ((now - before) / before) * 100;
+    $(id).textContent = `${p >= 0 ? '▲' : '▼'} ${Math.abs(p).toFixed(1)}% on the week before`;
+  }
+  function draw(w: number) {
+    const now = WEEKS[w], prev = WEEKS[w + 1];
+    const sales = sum(now.days), before = sum(prev.days);
+    const days = DAYS.map((label, i) => ({ label, v: now.days[i] }));
+    const items = ITEMS.map((label, i) => ({ label, v: Math.round(sales * now.items[i]) }));
+    const hours = hoursFor(now.orders);
+    const count = (n: number) => `${n} orders`;
+    $('k-sales').textContent = aud(sales);
+    $('k-orders').textContent = String(now.orders);
+    $('k-avg').textContent = aud(sales / now.orders, 2);
+    change('k-sales-d', sales, before);
+    change('k-orders-d', now.orders, prev.orders);
+    change('k-avg-d', sales / now.orders, before / prev.orders);
+    const bestDay = days.reduce((a, b) => (b.v > a.v ? b : a));
+    const slowDay = days.reduce((a, b) => (b.v < a.v ? b : a));
+    $('d-line').textContent = `${FULL[bestDay.label]} was the best day at ${aud(bestDay.v)}, and ${FULL[slowDay.label]} was the quietest at ${aud(slowDay.v)}.`;
+    columns($('c-days'), days, (n) => aud(n), 2400);
+    columns($('c-hours'), hours, (n) => String(n), 135);
+    hbars($('c-items'), items, (n) => aud(n));
+    table($('d-table'), [
+      { name: 'Sales by day', rows: days, fmt: (n) => aud(n) },
+      { name: 'Top items by sales', rows: items, fmt: (n) => aud(n) },
+      { name: 'Orders by time of day', rows: hours, fmt: count },
+    ]);
+    document.querySelectorAll<HTMLButtonElement>('[data-week]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.week) === w)));
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-week]').forEach((b) => b.addEventListener('click', () => { tip.hidden = true; draw(Number(b.dataset.week)); }));
+  draw(0);
+</script>

@@ -14,14 +14,16 @@ npm run build    # static site in dist/
 How it works
 - One fixed 3D scene (src/components/Scene.tsx) of 180 blocks. Each section sets `data-formation`, and the blocks rebuild into a new shape (src/components/formations.ts).
 - All scroll motion is in src/scripts/motion.ts.
-- Lite mode: no 3D and no scroll animation on slow devices, data saver, no WebGL, or reduced motion. Visitors can switch it in the footer.
+- Lite mode: no 3D (it isn't even downloaded) and no scroll animation on slow devices, data saver, no WebGL, or reduced motion. The switch is on the right edge on computers and in the footer on phones.
+- Contact details and links: src/data/site.ts. Service pages (/services/...) and business pages (/for/...): src/data/pages.ts. Packages, questions, reviews: top of src/pages/index.astro.
+- The sample dashboard (/demo/sales-dashboard/) uses made-up numbers.
 
 Still to fill in
-- Photo, email, phone, real project screenshots.
+- Prices (`from` on each package), client reviews, screenshots of the apps.
 
 Deploy (Cloudflare Workers Builds)
 - Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
-- wrangler.jsonc serves dist/ and runs worker/index.js only for /api/*.
+- wrangler.jsonc serves dist/ and runs worker/index.js for /api/* and to redirect www.
 
 Contact form setup (once)
 1. Cloudflare dashboard > Email Service > Email Routing: turn it on for gurkstudio.com.au, and add and verify your Gmail as a destination address.

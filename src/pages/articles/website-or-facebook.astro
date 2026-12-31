@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { siteUrl } from '../../data/site';
+const title = 'Do I need a website if I have Facebook?';
+const description = 'A short, honest answer for small businesses: when a Facebook page is enough, when a website pays off, and what to do first.';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: title, description,
+  datePublished: '2026-12-27', author: { '@type': 'Person', name: 'Shasank Ghimire' },
+  publisher: { '@type': 'Organization', name: 'Gurk Studio', url: siteUrl },
+};
+---
+<Base title={`${title} · Gurk Studio`} description={description} jsonLd={jsonLd}>
+  <SiteNav />
+  <main class="page">
+    <div class="wrap">
+      <a class="back" href="/">← Gurk Studio</a>
+      <p class="kicker">A two-minute read</p>
+      <h1 class="display">{title}</h1>
+      <article class="prose">
+        <p class="lead">Not always. If your regulars already find you and you're as busy as you want to be, Facebook may be enough. A website starts to pay off when new people are looking for you.</p>
+        <h2 class="display">What Facebook does well</h2>
+        <p>It's free, your customers are already there, and it's good for news: today's special, a market this weekend, a photo of a finished job.</p>
+        <h2 class="display">Where it falls short</h2>
+        <ul>
+          <li><b>Answers get buried.</b> Hours, prices and menus sit under newer posts.</li>
+          <li><b>Not everyone uses it.</b> Some people don't have an account, and the page can ask them to log in.</li>
+          <li><b>You don't control it.</b> The layout, the rules and who sees your posts can change without you.</li>
+        </ul>
+        <h2 class="display">What a small website adds</h2>
+        <p>One page can say what you do, where you are, when you're open and how to book or call. It's yours, it gives Google something clear to show, and you can still post on Facebook as you do now.</p>
+        <h2 class="display">What to do first</h2>
+        <ol>
+          <li>Search for your business on your phone, as a stranger would.</li>
+          <li>Check that your hours, phone number and address are right on your Google listing. Setting one up is free.</li>
+          <li>Ask your next few new customers how they found you.</li>
+        </ol>
+        <p>If those three turn up a gap, a website is worth a look. If you'd like a second opinion, <a href="/#check">send me your page or business name</a> and I'll reply with three suggestions, free.</p>
+      </article>
+    </div>
+  </main>
+  <SiteFooter />
+</Base>

@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ShopShots from '../../components/ShopShots.astro';
+import { links } from '../../data/site';
+---
+<Base title="Case study: the Gurk Collectibles online shop · Gurk Studio" description="How I built my own online shop with card payments and stock that comes straight from a Google Sheet.">
+  <SiteNav />
+  <main class="page">
+    <div class="wrap">
+      <a class="back" href="/#work">← Gurk Studio</a>
+      <p class="kicker">Case study</p>
+      <h1 class="display">One spreadsheet runs the whole shop.</h1>
+      <p class="lead">Gurk Collectibles is my own trading card and collectibles business in Grafton. It sells on eBay and on a website I designed, built and look after.</p>
+      <ShopShots />
+      <section class="prose">
+        <h2 class="display">The problem</h2>
+        <p>I kept stock in a spreadsheet, then typed it all again for the shop. Every sale meant changing it in two places, and it was easy to miss one.</p>
+        <h2 class="display">What I built</h2>
+        <ul>
+          <li><b>Stock from the sheet.</b> The website reads items straight from the Google Sheet I already used, so there is one list to keep.</li>
+          <li><b>Card payments.</b> Customers pay through Stripe on the site.</li>
+          <li><b>Easy to look through.</b> Search, categories and a gift guide help people find a card without knowing its exact name.</li>
+          <li><b>Made for phones.</b> A menu along the bottom keeps the shop, search and cart in reach of a thumb.</li>
+        </ul>
+        <h2 class="display">Where it is now</h2>
+        <p>The shop is live at gurkcollectibles.com.au, next to my eBay store. The business has 100% positive feedback on eBay and more than 259 orders shipped.</p>
+        <h2 class="display">What could work for you</h2>
+        <p>The same idea suits any business that keeps a list: hire gear, market stock, a menu or bookings. You keep your spreadsheet, and the website follows it.</p>
+      </section>
+      <div class="s-btns">
+        <a class="btn btn-sun" href="/#contact">Tell me about your business <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={links.shop} target="_blank" rel="noopener">Visit the shop</a>
+        <a class="btn btn-ghost" href={links.ebay} target="_blank" rel="noopener">See the eBay store</a>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</Base>

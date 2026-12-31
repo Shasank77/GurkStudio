@@ -1,0 +1,13 @@
+---
+import InfoPageView from '../../components/InfoPageView.astro';
+import { services, audiences } from '../../data/pages';
+export function getStaticPaths() {
+  return audiences.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+const items = [
+  ...audiences.filter((a) => a.slug !== page.slug).map((a) => ({ name: a.name, href: `/for/${a.slug}/` })),
+  ...services.map((s) => ({ name: s.name, href: `/services/${s.slug}/` })),
+];
+---
+<InfoPageView page={page} more={{ title: 'More ways I can help', items }} />
